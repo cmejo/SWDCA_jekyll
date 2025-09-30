@@ -1,0 +1,112 @@
+{
+  "name": "Spanish Water Dog Club of America",
+  "short_name": "SWD Club",
+  "description": "Official website of the Spanish Water Dog Club of America - promoting and protecting the Spanish Water Dog breed through education, responsible breeding practices, and community support.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#007cba",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en-US",
+  "dir": "ltr",
+  "categories": ["lifestyle", "education", "community"],
+  "icons": [
+    {
+      "src": "/img/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/img/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Breed Information",
+      "short_name": "Breed",
+      "description": "Learn about Spanish Water Dogs",
+      "url": "/breed/",
+      "icons": [
+        {
+          "src": "/img/breed-icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Health Resources",
+      "short_name": "Health",
+      "description": "Health testing and resources",
+      "url": "/health/",
+      "icons": [
+        {
+          "src": "/img/health-icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Club Events",
+      "short_name": "Events",
+      "description": "Upcoming club events and shows",
+      "url": "/events/",
+      "icons": [
+        {
+          "src": "/img/events-icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Membership",
+      "short_name": "Join",
+      "description": "Join the Spanish Water Dog Club",
+      "url": "/membership/",
+      "icons": [
+        {
+          "src": "/img/membership-icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/img/screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Spanish Water Dog Club homepage on desktop"
+    },
+    {
+      "src": "/img/screenshot-mobile.png",
+      "sizes": "375x667",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Spanish Water Dog Club homepage on mobile"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  }
+}

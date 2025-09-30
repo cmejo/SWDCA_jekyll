@@ -1,0 +1,125 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box">
+                <h1>{{ .Title }}</h1>
+                {{ .Content }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Training Categories Grid -->
+    <div class="row">
+        {{ range .Pages.ByWeight }}
+        <div class="col-md-6 col-lg-4">
+            <div class="box training-category">
+                <div class="training-level-badge">
+                    {{ with .Params.training_level }}
+                    <span class="badge badge-{{ . }}">{{ . | title }}</span>
+                    {{ end }}
+                </div>
+                <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+                <p>{{ .Description }}</p>
+                
+                {{ with .Params.duration }}
+                <p><strong>Duration:</strong> {{ . }}</p>
+                {{ end }}
+                
+                {{ with .Params.prerequisites }}
+                <p><strong>Prerequisites:</strong></p>
+                <ul>
+                    {{ range . }}
+                    <li>{{ . }}</li>
+                    {{ end }}
+                </ul>
+                {{ end }}
+                
+                <a href="{{ .Permalink }}" class="btn btn-template-main">Learn More</a>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+
+    <!-- Training Resources Section -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box">
+                <h2>Training Resources</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <h4>Quick Start Guides</h4>
+                        <ul>
+                            <li><a href="/resources/downloads/#training-resources">Basic Training Guide</a></li>
+                            <li><a href="/resources/downloads/#training-resources">Puppy Training Checklist</a></li>
+                            <li><a href="/resources/downloads/#training-resources">Training Progress Tracker</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h4>Video Resources</h4>
+                        <ul>
+                            <li><a href="/resources/educational/#foundation-training-series">Foundation Training Series</a></li>
+                            <li><a href="/resources/educational/#specialized-training-guides">Specialized Training Videos</a></li>
+                            <li><a href="/resources/educational/#webinar-series">Training Webinars</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h4>Professional Help</h4>
+                        <ul>
+                            <li><a href="/resources/links/#training-and-sports-organizations">Find a Trainer</a></li>
+                            <li><a href="/resources/links/#training-and-sports-organizations">Training Organizations</a></li>
+                            <li><a href="/contact/">Club Training Committee</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.training-category {
+    position: relative;
+    margin-bottom: 30px;
+    min-height: 300px;
+}
+
+.training-level-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.badge-beginner {
+    background-color: #5cb85c;
+}
+
+.badge-intermediate {
+    background-color: #f0ad4e;
+}
+
+.badge-advanced {
+    background-color: #d9534f;
+}
+
+.training-category h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.training-category p {
+    margin-bottom: 10px;
+}
+
+.training-category ul {
+    margin-bottom: 20px;
+    padding-left: 20px;
+}
+
+.training-category .btn {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+}
+</style>
+{{ end }}

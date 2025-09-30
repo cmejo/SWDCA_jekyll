@@ -1,0 +1,230 @@
+{{/* 
+Testimonial Shortcode
+Usage: {{< testimonial name="John Doe" title="Club Member" location="California" photo="/img/testimonials/john.jpg" >}}
+This is the testimonial content...
+{{< /testimonial >}}
+
+Parameters:
+- name: Person's name (required)
+- title: Person's title/role (optional)
+- location: Person's location (optional)
+- photo: Path to person's photo (optional)
+- class: Additional CSS classes (optional)
+*/}}
+
+{{ $name := .Get "name" }}
+{{ $title := .Get "title" }}
+{{ $location := .Get "location" }}
+{{ $photo := .Get "photo" }}
+{{ $class := .Get "class" | default "" }}
+
+<div class="testimonial-card {{ $class }}">
+  <div class="testimonial-content">
+    <div class="testimonial-quote">
+      <i class="fas fa-quote-left"></i>
+    </div>
+    <div class="testimonial-text">
+      {{ .Inner | markdownify }}
+    </div>
+  </div>
+  
+  <div class="testimonial-author">
+    {{ if $photo }}
+    <div class="testimonial-photo">
+      <img src="{{ $photo }}" alt="{{ $name }}" loading="lazy">
+    </div>
+    {{ end }}
+    
+    <div class="testimonial-info">
+      {{ if $name }}
+      <div class="testimonial-name">{{ $name }}</div>
+      {{ end }}
+      
+      {{ if $title }}
+      <div class="testimonial-title">{{ $title }}</div>
+      {{ end }}
+      
+      {{ if $location }}
+      <div class="testimonial-location">
+        <i class="fas fa-map-marker-alt"></i> {{ $location }}
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</div>
+
+<style>
+.testimonial-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #007bff;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.testimonial-content {
+  margin-bottom: 1.5rem;
+}
+
+.testimonial-quote {
+  color: #007bff;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+
+.testimonial-text {
+  font-style: italic;
+  line-height: 1.6;
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.testimonial-text p {
+  margin-bottom: 1rem;
+}
+
+.testimonial-text p:last-child {
+  margin-bottom: 0;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.testimonial-photo {
+  flex-shrink: 0;
+}
+
+.testimonial-photo img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #f8f9fa;
+}
+
+.testimonial-info {
+  flex-grow: 1;
+}
+
+.testimonial-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.testimonial-title {
+  color: #007bff;
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.testimonial-location {
+  color: #666;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.testimonial-location i {
+  font-size: 0.8rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .testimonial-card {
+    padding: 1.5rem;
+    margin: 1rem 0;
+  }
+  
+  .testimonial-quote {
+    font-size: 1.5rem;
+  }
+  
+  .testimonial-text {
+    font-size: 1rem;
+  }
+  
+  .testimonial-author {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  
+  .testimonial-photo img {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonial-card {
+    padding: 1rem;
+  }
+  
+  .testimonial-author {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Multiple testimonials container */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.testimonials-grid .testimonial-card {
+  margin: 0;
+  height: fit-content;
+}
+
+/* Featured testimonial variant */
+.testimonial-card.featured {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+  border-left: 4px solid #ffd700;
+}
+
+.testimonial-card.featured .testimonial-quote {
+  color: #ffd700;
+}
+
+.testimonial-card.featured .testimonial-text {
+  color: #f8f9fa;
+}
+
+.testimonial-card.featured .testimonial-name {
+  color: white;
+}
+
+.testimonial-card.featured .testimonial-title {
+  color: #ffd700;
+}
+
+.testimonial-card.featured .testimonial-location {
+  color: #e9ecef;
+}
+
+.testimonial-card.featured .testimonial-author {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+</style>

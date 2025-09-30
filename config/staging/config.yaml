@@ -1,0 +1,75 @@
+# Staging Configuration for Spanish Water Dog Club Website
+
+# Override base URL for staging
+baseURL: "https://staging.swdclub.org"
+
+# Staging-specific parameters
+params:
+  # Analytics (disabled for staging)
+  google_analytics: ""
+  google_tag_manager: ""
+  
+  # Performance optimizations (reduced for debugging)
+  minify_html: false
+  minify_css: false
+  minify_js: false
+  
+  # CDN settings (disabled for staging)
+  use_cdn: false
+  cdn_url: ""
+  
+  # Security headers (relaxed for testing)
+  enable_security_headers: false
+  
+  # Contact information (staging)
+  contact_email: "staging@swdclub.org"
+  contact_phone: "+1-555-TEST-123"
+  
+  # Social media (test accounts)
+  facebook: "https://facebook.com/swdclub-staging"
+  instagram: "https://instagram.com/swdclub-staging"
+  twitter: "https://twitter.com/swdclub-staging"
+  
+  # Form handling (test)
+  formspree_action: "https://formspree.io/f/test-form"
+  contact_form_ajax: false
+  enableRecaptchaInContactForm: false
+  googleRecaptchaKey: ""
+
+# Build settings for staging
+build:
+  writeStats: true
+  useResourceCacheWhen: "fallback"
+
+# Minification settings (disabled for debugging)
+minify:
+  disableCSS: true
+  disableHTML: true
+  disableJS: true
+  disableJSON: true
+  disableSVG: true
+  disableXML: true
+  minifyOutput: false
+
+# Enable draft content for staging
+buildDrafts: true
+buildFuture: true
+buildExpired: true
+
+# Caching (reduced for staging)
+caches:
+  assets:
+    dir: ":cacheDir/:project"
+    maxAge: "10m"
+  getcsv:
+    dir: ":cacheDir/:project"
+    maxAge: "10m"
+  getjson:
+    dir: ":cacheDir/:project"
+    maxAge: "10m"
+  images:
+    dir: ":cacheDir/:project"
+    maxAge: "10m"
+  modules:
+    dir: ":cacheDir/:project"
+    maxAge: "10m"

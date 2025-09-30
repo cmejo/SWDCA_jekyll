@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>CHIC on Spanish Water Dog Club of America</title><link>https://swdclub.org/tags/chic/</link><description>Recent content in CHIC on Spanish Water Dog Club of America</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Mon, 01 Jan 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://swdclub.org/tags/chic/feed.xml" rel="self" type="application/rss+xml"/><item><title>Health Testing Requirements Summary</title><link>https://swdclub.org/health/requirements-summary/</link><pubDate>Mon, 01 Jan 2024 00:00:00 +0000</pubDate><guid>https://swdclub.org/health/requirements-summary/</guid><description>&lt;h1 id="health-testing-requirements-summary"&gt;Health Testing Requirements Summary&lt;/h1&gt;
+&lt;p&gt;This quick reference guide provides essential information about health testing requirements for Spanish Water Dogs, including CHIC requirements, breeding recommendations, and testing timelines.&lt;/p&gt;
+&lt;h2 id="chic-requirements-required-for-chic-number"&gt;CHIC Requirements (Required for CHIC Number)&lt;/h2&gt;
+&lt;p&gt;The Canine Health Information Center (CHIC) requires the following tests for Spanish Water Dogs:&lt;/p&gt;
+
+
+
+
+
+
+
+
+
+&lt;div class="health-test-card required "&gt;
+ &lt;div class="health-test-header"&gt;
+ &lt;div class="health-test-title"&gt;
+ &lt;h4&gt;Hip Dysplasia Evaluation&lt;/h4&gt;
+ &lt;span class="health-test-type"&gt;CHIC Required&lt;/span&gt;
+ &lt;/div&gt;
+ &lt;div class="health-test-status"&gt;
+ 
+ &lt;span class="status-badge required"&gt;
+ &lt;i class="fas fa-exclamation-circle"&gt;&lt;/i&gt; Required
+ &lt;/span&gt;
+ 
+ &lt;/div&gt;
+ &lt;/div&gt;
+ 
+ 
+ &lt;div class="health-test-description"&gt;
+ OFA or PennHIP evaluation of hip joints
+ &lt;/div&gt;
+ 
+ 
+ 
+ &lt;div class="health-test-content"&gt;
+ &lt;p&gt;&lt;strong&gt;Requirements:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Minimum age: 24 months (OFA) or 16 weeks (PennHIP)&lt;/li&gt;
+&lt;li&gt;Results must be submitted to OFA database&lt;/li&gt;
+&lt;li&gt;Acceptable results: OFA Fair/Good/Excellent or PennHIP DI ≤ 0.30&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Frequency:&lt;/strong&gt; Once for breeding evaluation&lt;/li&gt;
+&lt;/ul&gt;
+ &lt;/div&gt;
+ 
+ 
+ 
+&lt;/div&gt;
+
+&lt;style&gt;
+.health-test-card {
+ background: #fff;
+ border-radius: 8px;
+ padding: 1.5rem;
+ margin: 1rem 0;
+ box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+ border-left: 4px solid #28a745;
+ transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.health-test-card:hover {
+ transform: translateY(-1px);
+ box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.health-test-card.required {
+ border-left-color: #dc3545;
+}
+
+.health-test-card.recommended {
+ border-left-color: #28a745;
+}
+
+.health-test-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ margin-bottom: 1rem;
+ gap: 1rem;
+}
+
+.health-test-title h4 {
+ margin: 0 0 0.25rem 0;
+ color: #333;
+ font-size: 1.25rem;
+ font-weight: 600;
+}
+
+.health-test-type {
+ background: #f8f9fa;
+ color: #6c757d;
+ padding: 0.25rem 0.5rem;
+ border-radius: 4px;
+ font-size: 0.85rem;
+ font-weight: 500;
+}
+
+.health-test-status {
+ flex-shrink: 0;
+}
+
+.status-badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.25rem;
+ padding: 0.5rem 0.75rem;
+ border-radius: 20px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+}
+
+.status-badge.required {
+ background: #dc3545;
+ color: white;
+}
+
+.status-badge.recommended {
+ background: #28a745;
+ color: white;
+}
+
+.health-test-description {
+ color: #666;
+ line-height: 1.5;
+ margin-bottom: 1rem;
+}
+
+.health-test-description p {
+ margin-bottom: 0.5rem;
+}
+
+.health-test-content {
+ background: #f8f9fa;
+ padding: 1rem;
+ border-radius: 6px;
+ margin-bottom: 1rem;
+ border-left: 3px solid #007bff;
+}
+
+.health-test-content p {
+ margin-bottom: 0.75rem;
+}
+
+.health-test-content p:last-child {
+ margin-bottom: 0;
+}
+
+.health-test-content ul,
+.health-test-content ol {
+ margin-left: 1.5rem;
+ margin-bottom: 0.75rem;
+}
+
+.health-test-content li {
+ margin-bottom: 0.25rem;
+}
+
+.health-test-link {
+ margin-top: 1rem;
+}
+
+.health-test-link a {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.5rem;
+ color: #007bff;
+ text-decoration: none;
+ font-weight: 500;
+ transition: color 0.2s ease;
+}
+
+.health-test-link a:hover {
+ color: #0056b3;
+ text-decoration: underline;
+}
+
+ 
+.health-tests-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+ gap: 1.5rem;
+ margin: 2rem 0;
+}
+
+.health-tests-grid .health-test-card {
+ margin: 0;
+ height: fit-content;
+}
+
+ 
+@media (max-width: 768px) {
+ .health-test-card {
+ padding: 1rem;
+ }
+ 
+ .health-test-header {
+ flex-direction: column;
+ align-items: flex-start;
+ gap: 0.75rem;
+ }
+ 
+ .health-test-title h4 {
+ font-size: 1.1rem;
+ }
+ 
+ .status-badge {
+ font-size: 0.8rem;
+ padding: 0.4rem 0.6rem;
+ }
+}
+
+@media (max-width: 480px) {
+ .health-tests-grid {
+ grid-template-columns: 1fr;
+ gap: 1rem;
+ }
+ 
+ .health-test-content {
+ padding: 0.75rem;
+ }
+}
+
+ 
+@media print {
+ .health-test-card {
+ break-inside: avoid;
+ box-shadow: none;
+ border: 1px solid #ddd;
+ }
+ 
+ .health-test-link a {
+ color: #000;
+ }
+ 
+ .health-test-link a::after {
+ content: " (" attr(href) ")";
+ font-size: 0.8em;
+ color: #666;
+ }
+}
+&lt;/style&gt;
+
+
+
+
+
+
+
+
+
+&lt;div class="health-test-card required "&gt;
+ &lt;div class="health-test-header"&gt;
+ &lt;div class="health-test-title"&gt;
+ &lt;h4&gt;Elbow Dysplasia Evaluation&lt;/h4&gt;
+ &lt;span class="health-test-type"&gt;CHIC Required&lt;/span&gt;
+ &lt;/div&gt;
+ &lt;div class="health-test-status"&gt;
+ 
+ &lt;span class="status-badge required"&gt;
+ &lt;i class="fas fa-exclamation-circle"&gt;&lt;/i&gt; Required
+ &lt;/span&gt;
+ 
+ &lt;/div&gt;
+ &lt;/div&gt;
+ 
+ 
+ &lt;div class="health-test-description"&gt;
+ OFA evaluation of elbow joints
+ &lt;/div&gt;
+ 
+ 
+ 
+ &lt;div class="health-test-content"&gt;
+ &lt;p&gt;&lt;strong&gt;Requirements:&lt;/strong&gt;&lt;/p&gt;</description></item></channel></rss>

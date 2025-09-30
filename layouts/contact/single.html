@@ -1,0 +1,98 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="heading">
+                <h1>{{ .Title }}</h1>
+                {{ if .Params.description }}
+                <p class="lead">{{ .Params.description }}</p>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="content">
+                {{ .Content }}
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <!-- Quick Contact Info -->
+            <div class="contact-sidebar">
+                <div class="contact-info-box">
+                    <h3>Quick Contact</h3>
+                    <div class="contact-item">
+                        <i class="fa fa-envelope" aria-hidden="true"></i>
+                        <div class="contact-details">
+                            <strong>General Information</strong>
+                            <a href="mailto:info@swdclub.org">info@swdclub.org</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fa fa-user" aria-hidden="true"></i>
+                        <div class="contact-details">
+                            <strong>Membership</strong>
+                            <a href="mailto:membership@swdclub.org">membership@swdclub.org</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fa fa-heart" aria-hidden="true"></i>
+                        <div class="contact-details">
+                            <strong>Health Committee</strong>
+                            <a href="mailto:health@swdclub.org">health@swdclub.org</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fa fa-graduation-cap" aria-hidden="true"></i>
+                        <div class="contact-details">
+                            <strong>Education</strong>
+                            <a href="mailto:education@swdclub.org">education@swdclub.org</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Media Links -->
+                <div class="social-media-box">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        {{ if .Site.Params.facebook }}
+                        <a href="{{ .Site.Params.facebook }}" target="_blank" rel="noopener" aria-label="Follow us on Facebook">
+                            <i class="fa fa-facebook" aria-hidden="true"></i>
+                        </a>
+                        {{ end }}
+                        
+                        {{ if .Site.Params.instagram }}
+                        <a href="{{ .Site.Params.instagram }}" target="_blank" rel="noopener" aria-label="Follow us on Instagram">
+                            <i class="fa fa-instagram" aria-hidden="true"></i>
+                        </a>
+                        {{ end }}
+                        
+                        {{ if .Site.Params.twitter }}
+                        <a href="{{ .Site.Params.twitter }}" target="_blank" rel="noopener" aria-label="Follow us on Twitter">
+                            <i class="fa fa-twitter" aria-hidden="true"></i>
+                        </a>
+                        {{ end }}
+                    </div>
+                </div>
+
+                <!-- Back to Contact -->
+                <div class="contact-nav-box">
+                    <h3>Contact Information</h3>
+                    <ul class="contact-nav-list">
+                        <li><a href="/contact/">Main Contact Page</a></li>
+                        <li><a href="/contact/officers/">Club Officers</a></li>
+                        <li><a href="/contact/meetings/">Meeting Information</a></li>
+                        <li><a href="/contact/location/">Location & Directions</a></li>
+                        <li><a href="/contact/social-media/">Social Media</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{ end }}

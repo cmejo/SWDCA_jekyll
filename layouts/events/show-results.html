@@ -1,0 +1,688 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="show-results-header">
+                <h1>{{ .Title }}</h1>
+                {{ if .Params.description }}
+                <p class="lead">{{ .Params.description }}</p>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-9">
+            <!-- Results Filters -->
+            <div class="results-filters mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fa fa-filter"></i> Filter Results</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label for="year-filter">Year:</label>
+                                <select id="year-filter" class="form-control">
+                                    <option value="">All Years</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021">2021</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="show-type-filter">Show Type:</label>
+                                <select id="show-type-filter" class="form-control">
+                                    <option value="">All Shows</option>
+                                    <option value="specialty">Specialty Shows</option>
+                                    <option value="all-breed">All-Breed Shows</option>
+                                    <option value="match">Fun Matches</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="competition-filter">Competition:</label>
+                                <select id="competition-filter" class="form-control">
+                                    <option value="">All Competitions</option>
+                                    <option value="conformation">Conformation</option>
+                                    <option value="obedience">Obedience</option>
+                                    <option value="rally">Rally</option>
+                                    <option value="agility">Agility</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="search-filter">Search:</label>
+                                <input type="text" id="search-filter" class="form-control" placeholder="Dog name, owner, etc.">
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-12">
+                                <button type="button" class="btn btn-primary" id="apply-filters">Apply Filters</button>
+                                <button type="button" class="btn btn-secondary" id="clear-filters">Clear Filters</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Content -->
+            <div class="results-content">
+                {{ .Content }}
+            </div>
+
+            <!-- Recent Results -->
+            <div class="recent-results">
+                <h2><i class="fa fa-trophy"></i> Recent Show Results</h2>
+                
+                <!-- 2024 National Specialty Results -->
+                <div class="show-result-section mb-5">
+                    <div class="show-header">
+                        <h3>2024 National Specialty Show</h3>
+                        <div class="show-meta">
+                            <span class="show-date"><i class="fa fa-calendar"></i> June 1-2, 2024</span>
+                            <span class="show-location"><i class="fa fa-map-marker"></i> Springfield, IL</span>
+                            <span class="show-judge"><i class="fa fa-gavel"></i> Judge: Mrs. Patricia Wilson</span>
+                        </div>
+                    </div>
+                    
+                    <div class="results-tabs">
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" data-bs-toggle="tab" href="#conformation-2024" role="tab">Conformation</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-bs-toggle="tab" href="#sweepstakes-2024" role="tab">Sweepstakes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-bs-toggle="tab" href="#performance-2024" role="tab">Performance</a>
+                            </li>
+                        </ul>
+                        
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="conformation-2024" role="tabpanel">
+                                <div class="results-table-container">
+                                    <table class="table table-striped results-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Award</th>
+                                                <th>Dog</th>
+                                                <th>Owner</th>
+                                                <th>Handler</th>
+                                                <th>Points</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="best-of-breed">
+                                                <td><strong>Best of Breed</strong></td>
+                                                <td>CH Agua Bella's Thunder Bay</td>
+                                                <td>Sarah & Mike Johnson</td>
+                                                <td>Jane Smith</td>
+                                                <td>5 pts</td>
+                                            </tr>
+                                            <tr class="winners-dog">
+                                                <td><strong>Winners Dog</strong></td>
+                                                <td>Castillo's Morning Star</td>
+                                                <td>Lisa Martinez</td>
+                                                <td>Owner</td>
+                                                <td>3 pts (Major)</td>
+                                            </tr>
+                                            <tr class="winners-bitch">
+                                                <td><strong>Winners Bitch</strong></td>
+                                                <td>Ondas del Mar Esperanza</td>
+                                                <td>David & Carol Thompson</td>
+                                                <td>Owner</td>
+                                                <td>4 pts (Major)</td>
+                                            </tr>
+                                            <tr class="best-of-winners">
+                                                <td><strong>Best of Winners</strong></td>
+                                                <td>Ondas del Mar Esperanza</td>
+                                                <td>David & Carol Thompson</td>
+                                                <td>Owner</td>
+                                                <td>+1 pt (5 total)</td>
+                                            </tr>
+                                            <tr class="best-opposite">
+                                                <td><strong>Best of Opposite Sex</strong></td>
+                                                <td>CH Marisma's Coastal Breeze</td>
+                                                <td>Jennifer Wilson</td>
+                                                <td>Owner</td>
+                                                <td>-</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <div class="tab-pane fade" id="sweepstakes-2024" role="tabpanel">
+                                <div class="results-table-container">
+                                    <table class="table table-striped results-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Award</th>
+                                                <th>Dog</th>
+                                                <th>Age</th>
+                                                <th>Owner</th>
+                                                <th>Breeder</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="best-in-sweeps">
+                                                <td><strong>Best in Sweepstakes</strong></td>
+                                                <td>Agua Clara's Rising Tide</td>
+                                                <td>9 months</td>
+                                                <td>Robert & Susan Davis</td>
+                                                <td>Maria Gonzalez</td>
+                                            </tr>
+                                            <tr class="best-opposite-sweeps">
+                                                <td><strong>Best Opposite Sex</strong></td>
+                                                <td>Castillo's Moonbeam</td>
+                                                <td>8 months</td>
+                                                <td>Michael Brown</td>
+                                                <td>Lisa Martinez</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <div class="tab-pane fade" id="performance-2024" role="tabpanel">
+                                <div class="performance-results">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h5>Obedience - Open B</h5>
+                                            <table class="table table-sm">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Place</th>
+                                                        <th>Dog</th>
+                                                        <th>Score</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>1st</td>
+                                                        <td>CH Marisma's Ocean Wave</td>
+                                                        <td>196.5</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>2nd</td>
+                                                        <td>Agua Bella's Storm Chaser</td>
+                                                        <td>194.0</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>3rd</td>
+                                                        <td>Ondas Azules Navigator</td>
+                                                        <td>192.5</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h5>Rally - Excellent B</h5>
+                                            <table class="table table-sm">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Place</th>
+                                                        <th>Dog</th>
+                                                        <th>Score</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>1st</td>
+                                                        <td>CH Castillo's Sea Breeze</td>
+                                                        <td>98</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>2nd</td>
+                                                        <td>Agua Clara's Tidal Pool</td>
+                                                        <td>96</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>3rd</td>
+                                                        <td>Marisma's Coral Reef</td>
+                                                        <td>95</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regional Specialty Results -->
+                <div class="show-result-section mb-5">
+                    <div class="show-header">
+                        <h3>Regional Specialty - Orlando, FL</h3>
+                        <div class="show-meta">
+                            <span class="show-date"><i class="fa fa-calendar"></i> April 6-7, 2024</span>
+                            <span class="show-location"><i class="fa fa-map-marker"></i> Orlando, FL</span>
+                        </div>
+                    </div>
+                    
+                    <div class="weekend-results">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Saturday Results</h5>
+                                <div class="judge-info">Judge: Mr. Robert Anderson</div>
+                                <table class="table table-sm">
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Best of Breed</strong></td>
+                                            <td>CH Agua Clara's Midnight Storm</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Winners Dog</strong></td>
+                                            <td>Marisma's Thunder Cloud (2 pts)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Winners Bitch</strong></td>
+                                            <td>Castillo's Ocean Mist (2 pts)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Sunday Results</h5>
+                                <div class="judge-info">Judge: Mrs. Carol Thompson</div>
+                                <table class="table table-sm">
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Best of Breed</strong></td>
+                                            <td>CH Ondas Azules Tempest</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Winners Dog</strong></td>
+                                            <td>Agua Bella's Storm Front (3 pts Major)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Winners Bitch</strong></td>
+                                            <td>Marisma's Sea Foam (3 pts Major)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Year-End Statistics -->
+                <div class="statistics-section">
+                    <h2><i class="fa fa-chart-bar"></i> 2024 Year-End Statistics</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Top Winning Dogs - All-Breed</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ol class="top-dogs-list">
+                                        <li>
+                                            <strong>CH Agua Bella's Thunder Bay</strong>
+                                            <span class="wins">45 BOB wins</span>
+                                        </li>
+                                        <li>
+                                            <strong>CH Marisma's Coastal Breeze</strong>
+                                            <span class="wins">38 BOB wins</span>
+                                        </li>
+                                        <li>
+                                            <strong>CH Ondas del Mar Esperanza</strong>
+                                            <span class="wins">32 BOB wins</span>
+                                        </li>
+                                        <li>
+                                            <strong>CH Castillo's Sea Storm</strong>
+                                            <span class="wins">28 BOB wins</span>
+                                        </li>
+                                        <li>
+                                            <strong>CH Agua Clara's Midnight</strong>
+                                            <span class="wins">25 BOB wins</span>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>New Champions 2024</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="new-champions">
+                                        <h6>Dogs</h6>
+                                        <ul class="list-unstyled">
+                                            <li>CH Castillo's Morning Star - March 2024</li>
+                                            <li>CH Agua Clara's Rising Storm - April 2024</li>
+                                            <li>CH Marisma's Thunder Cloud - May 2024</li>
+                                            <li>CH Ondas del Mar Lightning - June 2024</li>
+                                        </ul>
+                                        
+                                        <h6>Bitches</h6>
+                                        <ul class="list-unstyled">
+                                            <li>CH Ondas del Mar Esperanza - February 2024</li>
+                                            <li>CH Castillo's Ocean Mist - April 2024</li>
+                                            <li>CH Marisma's Sea Foam - May 2024</li>
+                                            <li>CH Agua Clara's Tidal Wave - June 2024</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <!-- Results Sidebar -->
+            <div class="results-sidebar">
+                <!-- Submit Results -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Submit Results</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="small">Have show results to share?</p>
+                        <div class="d-grid">
+                            <a href="/events/submit-results/" class="btn btn-primary">Submit Results</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Quick Statistics</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="stat-item">
+                            <div class="stat-number">156</div>
+                            <div class="stat-label">Total Shows 2024</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24</div>
+                            <div class="stat-label">New Champions</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">89</div>
+                            <div class="stat-label">Majors Awarded</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Specialty Shows</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Awards Information -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Annual Awards</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li><strong>Dog of the Year</strong><br>
+                                <small>Most BOB wins in all-breed competition</small>
+                            </li>
+                            <li><strong>Bitch of the Year</strong><br>
+                                <small>Most BOB wins by a bitch</small>
+                            </li>
+                            <li><strong>Specialty Dog</strong><br>
+                                <small>Most specialty BOB wins</small>
+                            </li>
+                            <li><strong>Performance Dog</strong><br>
+                                <small>Outstanding performance achievements</small>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Photography -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Show Photography</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="small">Professional photos available from most specialty events.</p>
+                        <ul class="list-unstyled small">
+                            <li><strong>Sarah's Show Photos</strong><br>Specialties</li>
+                            <li><strong>Canine Captures</strong><br>Performance events</li>
+                            <li><strong>Dog Show Memories</strong><br>All-breed shows</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Contact -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Results Coordinator</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="small"><strong>Jennifer Martinez</strong><br>Results Coordinator</p>
+                        <div class="d-grid gap-2">
+                            <a href="mailto:results@swdclub.org" class="btn btn-outline-primary btn-sm">
+                                <i class="fa fa-envelope"></i> Email Results
+                            </a>
+                            <a href="tel:+15552345678" class="btn btn-outline-secondary btn-sm">
+                                <i class="fa fa-phone"></i> (555) 234-5678
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.show-header {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 0;
+}
+
+.show-header h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.5rem;
+}
+
+.show-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.9rem;
+}
+
+.show-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.results-tabs {
+    background: white;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.results-tabs .nav-tabs {
+    border-bottom: 1px solid #dee2e6;
+    margin: 0;
+    padding: 0 1rem;
+}
+
+.results-tabs .tab-content {
+    padding: 1.5rem;
+}
+
+.results-table {
+    margin: 0;
+}
+
+.results-table th {
+    background: #f8f9fa;
+    border-top: none;
+    font-weight: 600;
+}
+
+.results-table .best-of-breed {
+    background: #fff3cd;
+    font-weight: 600;
+}
+
+.results-table .winners-dog,
+.results-table .winners-bitch {
+    background: #d1ecf1;
+}
+
+.results-table .best-of-winners,
+.results-table .best-opposite {
+    background: #d4edda;
+}
+
+.judge-info {
+    font-style: italic;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+}
+
+.top-dogs-list {
+    padding-left: 1rem;
+}
+
+.top-dogs-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.top-dogs-list li:last-child {
+    border-bottom: none;
+}
+
+.wins {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: normal;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #007bff;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+}
+
+.new-champions h6 {
+    color: #007bff;
+    font-weight: 600;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.new-champions h6:first-child {
+    margin-top: 0;
+}
+
+.new-champions li {
+    padding: 0.25rem 0;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .show-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .results-table-container {
+        overflow-x: auto;
+    }
+    
+    .weekend-results .row {
+        flex-direction: column;
+    }
+    
+    .weekend-results .col-md-6 {
+        margin-bottom: 1rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Filter functionality
+    const applyFiltersBtn = document.getElementById('apply-filters');
+    const clearFiltersBtn = document.getElementById('clear-filters');
+    
+    applyFiltersBtn.addEventListener('click', applyFilters);
+    clearFiltersBtn.addEventListener('click', clearFilters);
+    
+    function applyFilters() {
+        const year = document.getElementById('year-filter').value;
+        const showType = document.getElementById('show-type-filter').value;
+        const competition = document.getElementById('competition-filter').value;
+        const search = document.getElementById('search-filter').value.toLowerCase();
+        
+        const resultSections = document.querySelectorAll('.show-result-section');
+        
+        resultSections.forEach(section => {
+            let show = true;
+            
+            // Year filter
+            if (year) {
+                const sectionText = section.textContent.toLowerCase();
+                if (!sectionText.includes(year)) {
+                    show = false;
+                }
+            }
+            
+            // Search filter
+            if (search) {
+                const sectionText = section.textContent.toLowerCase();
+                if (!sectionText.includes(search)) {
+                    show = false;
+                }
+            }
+            
+            section.style.display = show ? 'block' : 'none';
+        });
+    }
+    
+    function clearFilters() {
+        document.getElementById('year-filter').value = '';
+        document.getElementById('show-type-filter').value = '';
+        document.getElementById('competition-filter').value = '';
+        document.getElementById('search-filter').value = '';
+        
+        const resultSections = document.querySelectorAll('.show-result-section');
+        resultSections.forEach(section => {
+            section.style.display = 'block';
+        });
+    }
+});
+</script>
+{{ end }}

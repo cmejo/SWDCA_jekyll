@@ -1,0 +1,89 @@
+# Development Configuration for Spanish Water Dog Club Website
+
+# Override base URL for development
+baseURL: "http://localhost:1313"
+
+# Development-specific parameters
+params:
+  # Analytics (disabled for development)
+  google_analytics: ""
+  google_tag_manager: ""
+  
+  # Performance optimizations (disabled for development)
+  minify_html: false
+  minify_css: false
+  minify_js: false
+  
+  # CDN settings (disabled for development)
+  use_cdn: false
+  cdn_url: ""
+  
+  # Security headers (disabled for development)
+  enable_security_headers: false
+  
+  # Contact information (development)
+  contact_email: "dev@localhost"
+  contact_phone: "+1-555-DEV-TEST"
+  
+  # Social media (disabled for development)
+  facebook: ""
+  instagram: ""
+  twitter: ""
+  
+  # Form handling (disabled for development)
+  formspree_action: ""
+  contact_form_ajax: false
+  enableRecaptchaInContactForm: false
+  googleRecaptchaKey: ""
+
+# Build settings for development
+build:
+  writeStats: false
+  useResourceCacheWhen: "never"
+
+# Minification settings (all disabled for development)
+minify:
+  disableCSS: true
+  disableHTML: true
+  disableJS: true
+  disableJSON: true
+  disableSVG: true
+  disableXML: true
+  minifyOutput: false
+
+# Enable all content for development
+buildDrafts: true
+buildFuture: true
+buildExpired: true
+
+# Development server settings
+server:
+  headers:
+    - for: "/**"
+      values:
+        X-Frame-Options: "SAMEORIGIN"
+        X-XSS-Protection: "1; mode=block"
+        X-Content-Type-Options: "nosniff"
+        Referrer-Policy: "strict-origin-when-cross-origin"
+
+# Disable caching for development
+disableFastRender: false
+disableLiveReload: false
+
+# Caching (minimal for development)
+caches:
+  assets:
+    dir: ":cacheDir/:project"
+    maxAge: "1m"
+  getcsv:
+    dir: ":cacheDir/:project"
+    maxAge: "1m"
+  getjson:
+    dir: ":cacheDir/:project"
+    maxAge: "1m"
+  images:
+    dir: ":cacheDir/:project"
+    maxAge: "1m"
+  modules:
+    dir: ":cacheDir/:project"
+    maxAge: "1m"

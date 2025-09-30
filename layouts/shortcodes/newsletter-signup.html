@@ -1,0 +1,240 @@
+{{/*
+Newsletter Signup Shortcode
+Usage: {{< newsletter-signup >}}
+Optional parameters:
+- title: Custom title (default: "Stay Connected")
+- description: Custom description
+- button_text: Custom button text (default: "Subscribe")
+- style: "inline" or "box" (default: "box")
+*/}}
+
+{{ $title := .Get "title" | default "Stay Connected" }}
+{{ $description := .Get "description" | default "Get the latest news, events, and Spanish Water Dog information delivered to your inbox." }}
+{{ $buttonText := .Get "button_text" | default "Subscribe" }}
+{{ $style := .Get "style" | default "box" }}
+
+<div class="newsletter-signup {{ if eq $style "inline" }}newsletter-inline{{ else }}newsletter-box{{ end }}" role="region" aria-label="Newsletter subscription">
+    <div class="newsletter-content">
+        <h3 class="newsletter-title">{{ $title }}</h3>
+        <p class="newsletter-description">{{ $description }}</p>
+        
+        <form class="newsletter-form" 
+              id="newsletterForm" 
+              action="#" 
+              method="post" 
+              novalidate
+              data-newsletter="true"
+              data-service="custom"
+              data-endpoint="/api/newsletter/subscribe"
+              data-tracking="true">
+            <div class="newsletter-form-group">
+                <div class="input-group">
+                    <label for="newsletter-email" class="sr-only">Email address</label>
+                    <input type="email" 
+                           class="form-control newsletter-email" 
+                           id="newsletter-email" 
+                           name="email" 
+                           placeholder="Enter your email address"
+                           required 
+                           aria-describedby="newsletter-email-error newsletter-email-help"
+                           autocomplete="email">
+                    <div class="input-group-append">
+                        <button type="submit" 
+                                class="btn btn-primary newsletter-submit" 
+                                id="newsletter-submit">
+                            <span class="submit-text">{{ $buttonText }}</span>
+                            <span class="submit-loading" style="display: none;">
+                                <i class="fa fa-spinner fa-spin" aria-hidden="true"></i>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+                <small id="newsletter-email-help" class="form-text text-muted">
+                    We respect your privacy. Unsubscribe at any time.
+                </small>
+                <div class="invalid-feedback" id="newsletter-email-error" role="alert"></div>
+            </div>
+            
+            <!-- Privacy consent -->
+            <div class="newsletter-privacy">
+                <div class="form-check">
+                    <input type="checkbox" 
+                           class="form-check-input" 
+                           id="newsletter-privacy" 
+                           name="privacy" 
+                           required 
+                           aria-describedby="newsletter-privacy-error">
+                    <label class="form-check-label" for="newsletter-privacy">
+                        I agree to receive newsletters and updates from the Spanish Water Dog Club of America. 
+                        <a href="/privacy-policy/" target="_blank">Privacy Policy</a>
+                    </label>
+                    <div class="invalid-feedback" id="newsletter-privacy-error" role="alert"></div>
+                </div>
+            </div>
+            
+            <!-- Honeypot field for spam protection -->
+            <div class="form-group" style="display: none;" aria-hidden="true">
+                <label for="newsletter-honeypot">Leave this field empty</label>
+                <input type="text" id="newsletter-honeypot" name="honeypot" tabindex="-1">
+            </div>
+        </form>
+        
+        <!-- Success/Error Messages -->
+        <div class="alert alert-success newsletter-success" id="newsletter-success" style="display: none;" role="alert">
+            <strong>Thank you!</strong> You've been successfully subscribed to our newsletter.
+        </div>
+        
+        <div class="alert alert-danger newsletter-error" id="newsletter-error" style="display: none;" role="alert">
+            <strong>Error:</strong> There was a problem with your subscription. Please try again.
+        </div>
+    </div>
+    
+    <!-- Newsletter benefits -->
+    <div class="newsletter-benefits">
+        <h4>What you'll receive:</h4>
+        <ul>
+            <li><i class="fa fa-check" aria-hidden="true"></i> Monthly club newsletter</li>
+            <li><i class="fa fa-check" aria-hidden="true"></i> Event announcements</li>
+            <li><i class="fa fa-check" aria-hidden="true"></i> Health and training tips</li>
+            <li><i class="fa fa-check" aria-hidden="true"></i> Breed-specific news</li>
+            <li><i class="fa fa-check" aria-hidden="true"></i> Member spotlights</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+// Newsletter form handling
+(function() {
+    'use strict';
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        const newsletterForm = document.getElementById('newsletterForm');
+        if (!newsletterForm) return;
+        
+        const emailInput = document.getElementById('newsletter-email');
+        const privacyCheckbox = document.getElementById('newsletter-privacy');
+        const submitButton = document.getElementById('newsletter-submit');
+        const submitText = submitButton.querySelector('.submit-text');
+        const submitLoading = submitButton.querySelector('.submit-loading');
+        const successAlert = document.getElementById('newsletter-success');
+        const errorAlert = document.getElementById('newsletter-error');
+        
+        // Email validation
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        // Validate form
+        function validateForm() {
+            let isValid = true;
+            
+            // Validate email
+            const email = emailInput.value.trim();
+            const emailError = document.getElementById('newsletter-email-error');
+            
+            if (!email) {
+                emailInput.classList.add('is-invalid');
+                emailError.textContent = 'Email address is required';
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                emailInput.classList.add('is-invalid');
+                emailError.textContent = 'Please enter a valid email address';
+                isValid = false;
+            } else {
+                emailInput.classList.remove('is-invalid');
+                emailInput.classList.add('is-valid');
+                emailError.textContent = '';
+            }
+            
+            // Validate privacy checkbox
+            const privacyError = document.getElementById('newsletter-privacy-error');
+            if (!privacyCheckbox.checked) {
+                privacyCheckbox.classList.add('is-invalid');
+                privacyError.textContent = 'You must agree to receive newsletters';
+                isValid = false;
+            } else {
+                privacyCheckbox.classList.remove('is-invalid');
+                privacyError.textContent = '';
+            }
+            
+            return isValid;
+        }
+        
+        // Real-time email validation
+        emailInput.addEventListener('blur', function() {
+            const email = this.value.trim();
+            const emailError = document.getElementById('newsletter-email-error');
+            
+            if (email && !validateEmail(email)) {
+                this.classList.add('is-invalid');
+                emailError.textContent = 'Please enter a valid email address';
+            } else if (email) {
+                this.classList.remove('is-invalid');
+                this.classList.add('is-valid');
+                emailError.textContent = '';
+            }
+        });
+        
+        // Handle form submission
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Hide previous alerts
+            successAlert.style.display = 'none';
+            errorAlert.style.display = 'none';
+            
+            // Validate form
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Check honeypot (spam protection)
+            const honeypot = newsletterForm.querySelector('input[name="honeypot"]');
+            if (honeypot && honeypot.value) {
+                // Likely spam, fail silently
+                showError();
+                return;
+            }
+            
+            // Show loading state
+            submitButton.disabled = true;
+            submitText.style.display = 'none';
+            submitLoading.style.display = 'inline';
+            
+            // Simulate form submission (replace with actual submission logic)
+            setTimeout(function() {
+                // In a real implementation, you would send the form data to your newsletter service
+                showSuccess();
+                newsletterForm.reset();
+                
+                // Reset form validation states
+                const fields = newsletterForm.querySelectorAll('.is-valid, .is-invalid');
+                fields.forEach(function(field) {
+                    field.classList.remove('is-valid', 'is-invalid');
+                });
+                
+                // Reset button state
+                submitButton.disabled = false;
+                submitText.style.display = 'inline';
+                submitLoading.style.display = 'none';
+            }, 2000);
+        });
+        
+        function showSuccess() {
+            successAlert.style.display = 'block';
+            successAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        function showError() {
+            errorAlert.style.display = 'block';
+            errorAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Reset button state
+            submitButton.disabled = false;
+            submitText.style.display = 'inline';
+            submitLoading.style.display = 'none';
+        }
+    });
+})();
+</script>

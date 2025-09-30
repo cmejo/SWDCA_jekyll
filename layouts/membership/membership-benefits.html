@@ -1,0 +1,424 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="benefits-header text-center mb-5">
+                <h1 class="display-4">{{ .Title }}</h1>
+                {{ if .Params.description }}
+                <p class="lead">{{ .Params.description }}</p>
+                {{ end }}
+                
+                <!-- Call to Action -->
+                <div class="cta-buttons mt-4">
+                    <a href="/membership/application/" class="btn btn-primary btn-lg me-3">
+                        <i class="fa fa-user-plus"></i> Join Now
+                    </a>
+                    <a href="/membership/" class="btn btn-outline-primary btn-lg">
+                        <i class="fa fa-info-circle"></i> Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Benefits Overview -->
+    {{ if .Params.benefit_categories }}
+    <div class="benefits-overview mb-5">
+        <h2 class="text-center mb-5">What You Get as a Member</h2>
+        <div class="row">
+            {{ range .Params.benefit_categories }}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 benefit-category-card">
+                    <div class="card-header bg-primary text-white">
+                        <div class="d-flex align-items-center">
+                            <i class="fa {{ .icon }} fa-2x me-3"></i>
+                            <div>
+                                <h5 class="mb-0">{{ .name }}</h5>
+                                <small>{{ .description }}</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            {{ range .benefits }}
+                            <li class="mb-2">
+                                <i class="fa fa-check text-success me-2"></i>{{ . }}
+                            </li>
+                            {{ end }}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+    {{ end }}
+
+    <!-- Membership Levels Comparison -->
+    {{ if .Params.membership_levels }}
+    <div class="membership-comparison mb-5">
+        <h2 class="text-center mb-5">Choose Your Membership Level</h2>
+        <div class="row">
+            {{ range .Params.membership_levels }}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 membership-level-card">
+                    <div class="card-header text-center">
+                        <h4>{{ .name }}</h4>
+                        <div class="price-badge">
+                            <span class="h3 text-primary">{{ .price }}</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            {{ range .features }}
+                            <li class="mb-2">
+                                <i class="fa fa-star text-warning me-2"></i>{{ . }}
+                            </li>
+                            {{ end }}
+                        </ul>
+                    </div>
+                    <div class="card-footer text-center">
+                        <a href="/membership/application/" class="btn btn-primary">
+                            Choose {{ .name }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+    {{ end }}
+
+    <!-- Detailed Benefits Content -->
+    <div class="row">
+        <div class="col-md-8">
+            <div class="benefits-content">
+                {{ .Content }}
+            </div>
+        </div>
+
+        <!-- Benefits Sidebar -->
+        <div class="col-md-4">
+            <div class="benefits-sidebar">
+                <!-- Quick Benefits Summary -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fa fa-star"></i> Top Benefits</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="benefit-highlight mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-graduation-cap fa-2x text-primary me-3"></i>
+                                <div>
+                                    <strong>Education</strong>
+                                    <div class="small text-muted">Expert guidance & resources</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-highlight mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-users fa-2x text-primary me-3"></i>
+                                <div>
+                                    <strong>Community</strong>
+                                    <div class="small text-muted">Connect with 500+ members</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-highlight mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-calendar fa-2x text-primary me-3"></i>
+                                <div>
+                                    <strong>Events</strong>
+                                    <div class="small text-muted">Discounted entry fees</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-highlight">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-heart fa-2x text-primary me-3"></i>
+                                <div>
+                                    <strong>Support</strong>
+                                    <div class="small text-muted">Lifetime breed support</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Membership Value Calculator -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fa fa-calculator"></i> Value Calculator</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="value-item d-flex justify-content-between mb-2">
+                            <span>Annual Dues</span>
+                            <span class="text-primary">$45</span>
+                        </div>
+                        <div class="value-item d-flex justify-content-between mb-2">
+                            <span>Event Discounts</span>
+                            <span class="text-success">-$75</span>
+                        </div>
+                        <div class="value-item d-flex justify-content-between mb-2">
+                            <span>Educational Resources</span>
+                            <span class="text-success">-$100</span>
+                        </div>
+                        <div class="value-item d-flex justify-content-between mb-2">
+                            <span>Newsletter Value</span>
+                            <span class="text-success">-$25</span>
+                        </div>
+                        <hr>
+                        <div class="value-total d-flex justify-content-between">
+                            <strong>Net Value</strong>
+                            <strong class="text-success">+$155</strong>
+                        </div>
+                        <p class="small text-muted mt-2">
+                            Your membership pays for itself with just one event!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Member Testimonial -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fa fa-quote-left"></i> Member Success</h5>
+                    </div>
+                    <div class="card-body">
+                        <blockquote class="blockquote">
+                            <p class="mb-0">"The mentorship program helped me become a successful breeder. The education and support are invaluable."</p>
+                            <footer class="blockquote-footer mt-2">
+                                <cite>Maria Santos, Breeder since 2019</cite>
+                            </footer>
+                        </blockquote>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fa fa-bolt"></i> Get Started</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="/membership/application/" class="btn btn-primary">
+                                <i class="fa fa-user-plus"></i> Apply Now
+                            </a>
+                            <a href="/membership/join/" class="btn btn-outline-primary">
+                                <i class="fa fa-info-circle"></i> Membership Types
+                            </a>
+                            <a href="/contact/" class="btn btn-outline-secondary">
+                                <i class="fa fa-envelope"></i> Ask Questions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Benefits Comparison Modal -->
+<div class="modal fade" id="benefitsComparisonModal" tabindex="-1" aria-labelledby="benefitsComparisonModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="benefitsComparisonModalLabel">Membership Benefits Comparison</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Benefit</th>
+                                <th>Regular</th>
+                                <th>Associate</th>
+                                <th>Junior</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Voting Rights</td>
+                                <td><i class="fa fa-check text-success"></i></td>
+                                <td><i class="fa fa-times text-danger"></i></td>
+                                <td><i class="fa fa-times text-danger"></i></td>
+                            </tr>
+                            <tr>
+                                <td>Newsletter</td>
+                                <td><i class="fa fa-check text-success"></i></td>
+                                <td><i class="fa fa-check text-success"></i></td>
+                                <td><i class="fa fa-check text-success"></i></td>
+                            </tr>
+                            <tr>
+                                <td>Event Discounts</td>
+                                <td><i class="fa fa-check text-success"></i></td>
+                                <td><i class="fa fa-check text-success"></i></td>
+                                <td><i class="fa fa-check text-success"></i></td>
+                            </tr>
+                            <tr>
+                                <td>Directory Access</td>
+                                <td><i class="fa fa-check text-success"></i></td>
+                                <td><i class="fa fa-check text-success"></i></td>
+                                <td><i class="fa fa-times text-danger"></i></td>
+                            </tr>
+                            <tr>
+                                <td>Office Eligibility</td>
+                                <td><i class="fa fa-check text-success"></i></td>
+                                <td><i class="fa fa-times text-danger"></i></td>
+                                <td><i class="fa fa-times text-danger"></i></td>
+                            </tr>
+                            <tr>
+                                <td>Mentorship Program</td>
+                                <td><i class="fa fa-check text-success"></i></td>
+                                <td><i class="fa fa-check text-success"></i></td>
+                                <td><i class="fa fa-check text-success"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <a href="/membership/application/" class="btn btn-primary">Apply for Membership</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Interactive Benefits Explorer -->
+<div class="benefits-explorer mt-5 bg-light py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <h2>Explore Your Benefits</h2>
+                <p class="lead">Click on each category to learn more about what's included</p>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-3 text-center mb-4">
+                <div class="benefit-explorer-item" onclick="showBenefitDetails('education')">
+                    <div class="benefit-icon">
+                        <i class="fa fa-graduation-cap fa-4x text-primary mb-3"></i>
+                    </div>
+                    <h5>Education</h5>
+                    <p class="text-muted">Training resources, webinars, and expert guidance</p>
+                    <button class="btn btn-outline-primary btn-sm">Learn More</button>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="benefit-explorer-item" onclick="showBenefitDetails('community')">
+                    <div class="benefit-icon">
+                        <i class="fa fa-users fa-4x text-primary mb-3"></i>
+                    </div>
+                    <h5>Community</h5>
+                    <p class="text-muted">Connect with fellow enthusiasts nationwide</p>
+                    <button class="btn btn-outline-primary btn-sm">Learn More</button>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="benefit-explorer-item" onclick="showBenefitDetails('events')">
+                    <div class="benefit-icon">
+                        <i class="fa fa-calendar fa-4x text-primary mb-3"></i>
+                    </div>
+                    <h5>Events</h5>
+                    <p class="text-muted">Shows, matches, and educational seminars</p>
+                    <button class="btn btn-outline-primary btn-sm">Learn More</button>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="benefit-explorer-item" onclick="showBenefitDetails('support')">
+                    <div class="benefit-icon">
+                        <i class="fa fa-heart fa-4x text-primary mb-3"></i>
+                    </div>
+                    <h5>Support</h5>
+                    <p class="text-muted">Lifetime support for you and your dog</p>
+                    <button class="btn btn-outline-primary btn-sm">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Benefits explorer functionality
+function showBenefitDetails(category) {
+    const details = {
+        education: {
+            title: 'Educational Benefits',
+            content: 'Access comprehensive breed education, training guides, health information, and member-only webinars. Our mentorship program connects you with experienced members.'
+        },
+        community: {
+            title: 'Community Benefits',
+            content: 'Join our network of 500+ members nationwide. Access the member directory, participate in regional meetups, and connect through online forums.'
+        },
+        events: {
+            title: 'Event Benefits',
+            content: 'Enjoy discounted entry fees for all club events, priority registration, member-only gatherings, and access to educational seminars and workshops.'
+        },
+        support: {
+            title: 'Support Benefits',
+            content: 'Receive lifetime support for you and your Spanish Water Dog, including health resources, training assistance, and professional referrals.'
+        }
+    };
+    
+    const detail = details[category];
+    if (detail) {
+        alert(`${detail.title}\n\n${detail.content}`);
+    }
+}
+
+// Smooth scrolling for anchor links
+document.addEventListener('DOMContentLoaded', function() {
+    // Add any additional interactive functionality here
+    console.log('Membership benefits page loaded');
+});
+</script>
+
+<style>
+.benefit-category-card {
+    transition: transform 0.2s ease-in-out;
+}
+
+.benefit-category-card:hover {
+    transform: translateY(-5px);
+}
+
+.membership-level-card {
+    transition: transform 0.2s ease-in-out;
+    border: 2px solid transparent;
+}
+
+.membership-level-card:hover {
+    transform: translateY(-5px);
+    border-color: #007bff;
+}
+
+.benefit-explorer-item {
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.benefit-explorer-item:hover {
+    transform: translateY(-5px);
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.price-badge {
+    margin: 10px 0;
+}
+
+.value-item {
+    font-size: 0.9em;
+}
+
+.value-total {
+    font-size: 1.1em;
+    border-top: 2px solid #dee2e6;
+    padding-top: 10px;
+}
+</style>
+{{ end }}

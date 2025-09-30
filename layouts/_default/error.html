@@ -1,0 +1,249 @@
+{{ define "main" }}
+<div class="container" id="error-page">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1">
+            <div class="box text-center">
+                <!-- Error Header -->
+                <div class="error-header">
+                    <h1 class="error-code">{{ .Params.error_code | default "Error" }}</h1>
+                    <h2 class="error-title">{{ .Title | default "Something went wrong" }}</h2>
+                    <p class="error-message">
+                        {{ .Content | default "We're sorry, but something unexpected happened. Please try again or contact us if the problem persists." }}
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="error-actions">
+                    <a href="/" class="btn btn-template-main btn-lg" aria-label="Go to homepage">
+                        <i class="fas fa-home" aria-hidden="true"></i>
+                        Go to Homepage
+                    </a>
+                    <a href="javascript:history.back()" class="btn btn-template-transparent-primary btn-lg" aria-label="Go back to previous page">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        Go Back
+                    </a>
+                    <a href="/contact/" class="btn btn-template-transparent-primary btn-lg" aria-label="Contact us for help">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        Contact Us
+                    </a>
+                </div>
+
+                <!-- Quick Navigation -->
+                <div class="error-navigation">
+                    <h3>Popular Pages</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="error-nav-list">
+                                <li><a href="/breed/" aria-label="Learn about Spanish Water Dogs">
+                                    <i class="fas fa-dog" aria-hidden="true"></i>
+                                    About the Breed
+                                </a></li>
+                                <li><a href="/health/" aria-label="Health testing and resources">
+                                    <i class="fas fa-heartbeat" aria-hidden="true"></i>
+                                    Health Information
+                                </a></li>
+                                <li><a href="/training/" aria-label="Training guides and tips">
+                                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                                    Training Resources
+                                </a></li>
+                                <li><a href="/membership/" aria-label="Join our club">
+                                    <i class="fas fa-users" aria-hidden="true"></i>
+                                    Membership
+                                </a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="error-nav-list">
+                                <li><a href="/events/" aria-label="Upcoming club events">
+                                    <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                    Events & Shows
+                                </a></li>
+                                <li><a href="/breeders/" aria-label="Find responsible breeders">
+                                    <i class="fas fa-home" aria-hidden="true"></i>
+                                    Breeder Directory
+                                </a></li>
+                                <li><a href="/resources/" aria-label="Additional resources">
+                                    <i class="fas fa-book" aria-hidden="true"></i>
+                                    Resources
+                                </a></li>
+                                <li><a href="/contact/" aria-label="Contact the club">
+                                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                                    Contact Us
+                                </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help Section -->
+                <div class="error-help">
+                    <h4>Need Help?</h4>
+                    <p>If you continue to experience problems, please:</p>
+                    <ul class="help-options">
+                        <li>Check your internet connection</li>
+                        <li>Try refreshing the page</li>
+                        <li>Clear your browser cache and cookies</li>
+                        <li><a href="/contact/">Contact us</a> for technical support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS for generic error page -->
+<style>
+#error-page {
+    padding: 60px 0;
+}
+
+.error-header {
+    margin-bottom: 40px;
+}
+
+.error-code {
+    font-size: 120px;
+    font-weight: bold;
+    color: #6c757d;
+    margin: 0;
+    line-height: 1;
+}
+
+.error-title {
+    font-size: 36px;
+    color: #333;
+    margin: 20px 0 10px;
+}
+
+.error-message {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 0;
+}
+
+.error-actions {
+    margin: 40px 0;
+}
+
+.error-actions .btn {
+    margin: 0 10px 10px;
+}
+
+.error-navigation {
+    margin: 40px 0;
+}
+
+.error-navigation h3 {
+    color: #007cba;
+    margin-bottom: 20px;
+}
+
+.error-nav-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+.error-nav-list li {
+    margin-bottom: 10px;
+}
+
+.error-nav-list a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.error-nav-list a:hover {
+    background: #007cba;
+    color: white;
+    text-decoration: none;
+    border-color: #007cba;
+}
+
+.error-nav-list i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+.error-help {
+    margin: 40px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+}
+
+.error-help h4 {
+    color: #495057;
+    margin-bottom: 15px;
+}
+
+.help-options {
+    text-align: left;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.help-options li {
+    margin-bottom: 5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .error-code {
+        font-size: 80px;
+    }
+    
+    .error-title {
+        font-size: 28px;
+    }
+    
+    .error-actions .btn {
+        display: block;
+        margin: 10px auto;
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .error-nav-list {
+        text-align: center;
+    }
+}
+
+/* Focus styles for accessibility */
+.error-nav-list a:focus,
+.error-actions .btn:focus {
+    outline: 2px solid #007cba;
+    outline-offset: 2px;
+}
+</style>
+
+<!-- JavaScript for error tracking -->
+<script>
+(function() {
+    'use strict';
+    
+    // Track generic errors for analytics (if available)
+    if (typeof gtag === 'function') {
+        gtag('event', 'page_view', {
+            page_title: 'Error Page',
+            page_location: window.location.href,
+            custom_map: {
+                'custom_parameter_1': 'error_page'
+            }
+        });
+    }
+    
+    // Log error for debugging (in development)
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        console.log('Error page accessed:', window.location.href);
+    }
+})();
+</script>
+{{ end }}

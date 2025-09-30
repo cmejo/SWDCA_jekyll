@@ -1,0 +1,438 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <article class="event-article">
+                <header class="event-header">
+                    <h1>{{ .Title }}</h1>
+                    {{ if .Params.description }}
+                    <p class="lead">{{ .Params.description }}</p>
+                    {{ end }}
+                    
+                    <!-- Event Status Badge -->
+                    {{ if .Params.event_date }}
+                    {{ $eventDate := time .Params.event_date }}
+                    {{ $now := now }}
+                    <div class="event-status mb-3">
+                        {{ if $eventDate.After $now }}
+                        <span class="badge badge-success badge-lg">Upcoming Event</span>
+                        {{ else }}
+                        <span class="badge badge-secondary badge-lg">Past Event</span>
+                        {{ end }}
+                        {{ if .Params.event_type }}
+                        <span class="badge badge-primary badge-lg">{{ .Params.event_type | title }}</span>
+                        {{ end }}
+                        {{ if .Params.registration_required }}
+                        <span class="badge badge-warning badge-lg">Registration Required</span>
+                        {{ end }}
+                    </div>
+                    {{ end }}
+                </header>
+
+                <!-- Event Quick Info -->
+                <div class="event-quick-info mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                {{ if .Params.event_date }}
+                                <div class="col-md-6">
+                                    <h6><i class="fa fa-calendar"></i> Date & Time</h6>
+                                    {{ $eventDate := time .Params.event_date }}
+                                    <p><strong>{{ $eventDate.Format "Monday, January 2, 2006" }}</strong></p>
+                                    {{ if .Params.event_end_date }}
+                                    {{ $endDate := time .Params.event_end_date }}
+                                    <p>Through {{ $endDate.Format "Monday, January 2, 2006" }}</p>
+                                    {{ end }}
+                                    {{ if .Params.event_time }}
+                                    <p>{{ .Params.event_time }}{{ if .Params.end_time }} - {{ .Params.end_time }}{{ end }}</p>
+                                    {{ end }}
+                                </div>
+                                {{ end }}
+                                
+                                {{ if or .Params.venue .Params.location }}
+                                <div class="col-md-6">
+                                    <h6><i class="fa fa-map-marker"></i> Location</h6>
+                                    {{ if .Params.venue }}
+                                    <p><strong>{{ .Params.venue }}</strong></p>
+                                    {{ end }}
+                                    {{ if .Params.location }}
+                                    <p>{{ .Params.location }}</p>
+                                    {{ end }}
+                                    {{ if .Params.address }}
+                                    <p><small>{{ .Params.address }}</small></p>
+                                    {{ end }}
+                                </div>
+                                {{ end }}
+                            </div>
+                            
+                            {{ if or .Params.cost .Params.organizer }}
+                            <div class="row mt-3">
+                                {{ if .Params.cost }}
+                                <div class="col-md-6">
+                                    <h6><i class="fa fa-dollar"></i> Cost</h6>
+                                    <p>{{ .Params.cost }}</p>
+                                </div>
+                                {{ end }}
+                                
+                                {{ if .Params.organizer }}
+                                <div class="col-md-6">
+                                    <h6><i class="fa fa-users"></i> Organizer</h6>
+                                    <p>{{ .Params.organizer }}</p>
+                                </div>
+                                {{ end }}
+                            </div>
+                            {{ end }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Content -->
+                <div class="event-content">
+                    {{ .Content }}
+                </div>
+
+                <!-- Registration Information -->
+                {{ if .Params.registration_required }}
+                <div class="registration-info mt-5">
+                    <h3><i class="fa fa-clipboard"></i> Registration Information</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            {{ if .Params.registration_deadline }}
+                            <div class="alert alert-warning">
+                                <strong>Registration Deadline:</strong> 
+                                {{ $regDeadline := time .Params.registration_deadline }}
+                                {{ $regDeadline.Format "Monday, January 2, 2006" }}
+                            </div>
+                            {{ end }}
+                            
+                            <div class="row">
+                                {{ if .Params.max_participants }}
+                                <div class="col-md-6">
+                                    <p><strong>Maximum Participants:</strong> {{ .Params.max_participants }}</p>
+                                </div>
+                                {{ end }}
+                                
+                                {{ if .Params.age_restrictions }}
+                                <div class="col-md-6">
+                                    <p><strong>Age Restrictions:</strong> {{ .Params.age_restrictions }}</p>
+                                </div>
+                                {{ end }}
+                            </div>
+                            
+                            {{ if .Params.registration_url }}
+                            <div class="registration-actions mt-3">
+                                <a href="{{ .Params.registration_url }}" class="btn btn-success btn-lg" target="_blank">
+                                    <i class="fa fa-external-link"></i> Register Now
+                                </a>
+                            </div>
+                            {{ end }}
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Equipment and Prerequisites -->
+                {{ if or .Params.equipment_needed .Params.prerequisites }}
+                <div class="event-requirements mt-5">
+                    <h3><i class="fa fa-list-check"></i> Requirements</h3>
+                    <div class="row">
+                        {{ if .Params.equipment_needed }}
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header bg-info text-white">
+                                    <h5 class="mb-0">Equipment Needed</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled">
+                                        {{ range .Params.equipment_needed }}
+                                        <li><i class="fa fa-check text-success"></i> {{ . }}</li>
+                                        {{ end }}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        {{ end }}
+                        
+                        {{ if .Params.prerequisites }}
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header bg-warning text-dark">
+                                    <h5 class="mb-0">Prerequisites</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled">
+                                        {{ range .Params.prerequisites }}
+                                        <li><i class="fa fa-arrow-right text-warning"></i> {{ . }}</li>
+                                        {{ end }}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Contact Information -->
+                {{ if or .Params.contact_email .Params.contact_phone }}
+                <div class="event-contact mt-5">
+                    <h3><i class="fa fa-envelope"></i> Contact Information</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    {{ if .Params.contact_email }}
+                                    <p><i class="fa fa-envelope"></i> <a href="mailto:{{ .Params.contact_email }}">{{ .Params.contact_email }}</a></p>
+                                    {{ end }}
+                                    {{ if .Params.contact_phone }}
+                                    <p><i class="fa fa-phone"></i> {{ .Params.contact_phone }}</p>
+                                    {{ end }}
+                                </div>
+                                <div class="col-md-6">
+                                    {{ if .Params.website }}
+                                    <p><i class="fa fa-globe"></i> <a href="{{ .Params.website }}" target="_blank">Event Website</a></p>
+                                    {{ end }}
+                                    {{ if .Params.facebook_event }}
+                                    <p><i class="fa fa-facebook"></i> <a href="{{ .Params.facebook_event }}" target="_blank">Facebook Event</a></p>
+                                    {{ end }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Additional Information -->
+                {{ if or .Params.parking_info .Params.accessibility_info .Params.weather_considerations .Params.cancellation_policy }}
+                <div class="additional-info mt-5">
+                    <h3><i class="fa fa-info-circle"></i> Additional Information</h3>
+                    
+                    {{ if .Params.parking_info }}
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h6><i class="fa fa-car"></i> Parking Information</h6>
+                        </div>
+                        <div class="card-body">
+                            <p>{{ .Params.parking_info }}</p>
+                        </div>
+                    </div>
+                    {{ end }}
+                    
+                    {{ if .Params.accessibility_info }}
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h6><i class="fa fa-wheelchair"></i> Accessibility</h6>
+                        </div>
+                        <div class="card-body">
+                            <p>{{ .Params.accessibility_info }}</p>
+                        </div>
+                    </div>
+                    {{ end }}
+                    
+                    {{ if .Params.weather_considerations }}
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h6><i class="fa fa-cloud"></i> Weather Considerations</h6>
+                        </div>
+                        <div class="card-body">
+                            <p>{{ .Params.weather_considerations }}</p>
+                        </div>
+                    </div>
+                    {{ end }}
+                    
+                    {{ if .Params.cancellation_policy }}
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h6><i class="fa fa-exclamation-triangle"></i> Cancellation Policy</h6>
+                        </div>
+                        <div class="card-body">
+                            <p>{{ .Params.cancellation_policy }}</p>
+                        </div>
+                    </div>
+                    {{ end }}
+                </div>
+                {{ end }}
+
+                <!-- Action Buttons -->
+                <div class="event-actions mt-5">
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                        {{ if .Params.registration_url }}
+                        <a href="{{ .Params.registration_url }}" class="btn btn-success btn-lg" target="_blank">Register Now</a>
+                        {{ end }}
+                        <a href="/events/" class="btn btn-outline-secondary">Back to Events</a>
+                        <button type="button" class="btn btn-outline-primary" onclick="window.print()">Print Event</button>
+                        <button type="button" class="btn btn-outline-info" onclick="addToCalendar()">Add to Calendar</button>
+                    </div>
+                </div>
+
+                <!-- Metadata -->
+                <div class="event-meta mt-4 pt-4 border-top">
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ if .Date }}
+                            <small class="text-muted">Event posted: {{ .Date.Format "January 2, 2006" }}</small>
+                            {{ end }}
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            {{ if .Params.categories }}
+                            {{ range .Params.categories }}
+                            <span class="badge badge-secondary">{{ . }}</span>
+                            {{ end }}
+                            {{ end }}
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <!-- Event Sidebar -->
+            <div class="event-sidebar">
+                <!-- Quick Info -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Event Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ if .Params.event_date }}
+                        {{ $eventDate := time .Params.event_date }}
+                        <p><strong>Date:</strong> {{ $eventDate.Format "Jan 2, 2006" }}</p>
+                        {{ end }}
+                        {{ if .Params.event_time }}
+                        <p><strong>Time:</strong> {{ .Params.event_time }}</p>
+                        {{ end }}
+                        {{ if .Params.location }}
+                        <p><strong>Location:</strong> {{ .Params.location }}</p>
+                        {{ end }}
+                        {{ if .Params.cost }}
+                        <p><strong>Cost:</strong> {{ .Params.cost }}</p>
+                        {{ end }}
+                        {{ if .Params.registration_required }}
+                        <div class="alert alert-warning">
+                            <small><strong>Registration Required</strong></small>
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+
+                <!-- Share Event -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Share Event</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="shareEvent('facebook')">
+                                <i class="fa fa-facebook"></i> Facebook
+                            </button>
+                            <button type="button" class="btn btn-outline-info btn-sm" onclick="shareEvent('twitter')">
+                                <i class="fa fa-twitter"></i> Twitter
+                            </button>
+                            <button type="button" class="btn btn-outline-success btn-sm" onclick="shareEvent('email')">
+                                <i class="fa fa-envelope"></i> Email
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="copyEventLink()">
+                                <i class="fa fa-link"></i> Copy Link
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Events -->
+                {{ $related := where .Site.RegularPages "Section" "events" }}
+                {{ $related = where $related "Title" "!=" .Title }}
+                {{ if .Params.event_categories }}
+                {{ $related = where $related "Params.event_categories" "intersect" .Params.event_categories }}
+                {{ end }}
+                {{ $related = $related | first 5 }}
+                
+                {{ if $related }}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Related Events</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ range $related }}
+                        <div class="mb-3">
+                            <h6><a href="{{ .Permalink }}">{{ .Title }}</a></h6>
+                            {{ if .Params.event_date }}
+                            {{ $eventDate := time .Params.event_date }}
+                            <small class="text-muted">{{ $eventDate.Format "Jan 2, 2006" }}</small>
+                            {{ end }}
+                            {{ if .Params.location }}
+                            <br><small class="text-muted">{{ .Params.location }}</small>
+                            {{ end }}
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Contact Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Need Help?</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Have questions about this event?</p>
+                        {{ if .Params.contact_email }}
+                        <div class="d-grid">
+                            <a href="mailto:{{ .Params.contact_email }}" class="btn btn-outline-primary">Contact Organizer</a>
+                        </div>
+                        {{ else }}
+                        <div class="d-grid">
+                            <a href="/contact/" class="btn btn-outline-primary">Contact Us</a>
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Event JavaScript -->
+<script>
+function addToCalendar() {
+    // Create calendar event data
+    const title = "{{ .Title }}";
+    const startDate = "{{ .Params.event_date }}";
+    const location = "{{ .Params.location }}{{ if .Params.venue }}, {{ .Params.venue }}{{ end }}";
+    const description = "{{ .Params.description | default .Summary }}";
+    
+    // Format for Google Calendar
+    const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${startDate.replace(/-/g, '')}T120000Z/${startDate.replace(/-/g, '')}T180000Z&location=${encodeURIComponent(location)}&details=${encodeURIComponent(description)}`;
+    
+    window.open(googleUrl, '_blank');
+}
+
+function shareEvent(platform) {
+    const url = window.location.href;
+    const title = "{{ .Title }}";
+    const text = "Check out this Spanish Water Dog Club event: {{ .Title }}";
+    
+    let shareUrl;
+    switch(platform) {
+        case 'facebook':
+            shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+            break;
+        case 'twitter':
+            shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+            break;
+        case 'email':
+            shareUrl = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text + ' ' + url)}`;
+            break;
+    }
+    
+    if (shareUrl) {
+        window.open(shareUrl, '_blank');
+    }
+}
+
+function copyEventLink() {
+    navigator.clipboard.writeText(window.location.href).then(function() {
+        alert('Event link copied to clipboard!');
+    });
+}
+</script>
+{{ end }}

@@ -1,0 +1,51 @@
+{
+  "name": "swdclub-website",
+  "version": "1.0.0",
+  "description": "Spanish Water Dog Club of America Website",
+  "scripts": {
+    "dev": "hugo server --environment development -D --bind 0.0.0.0",
+    "build": "hugo --environment production --minify --gc --cleanDestinationDir",
+    "build:staging": "hugo --environment staging --gc --cleanDestinationDir",
+    "build:dev": "hugo --environment development --buildDrafts --buildFuture",
+    "test": "node scripts/run-all-tests.js",
+    "test:integration": "node scripts/integration-test.js",
+    "test:responsive": "node scripts/responsive-test.js",
+    "test:functionality": "node scripts/functionality-test.js",
+    "validate": "node scripts/validate-content.js",
+    "deploy": "./scripts/deploy.sh",
+    "deploy:staging": "hugo --environment staging && ./scripts/deploy.sh --build-only",
+    "clean": "rm -rf public/ resources/",
+    "serve:build": "cd public && python3 -m http.server 8080",
+    "lighthouse": "lighthouse http://localhost:1313 --output html --output-path ./lighthouse-report.html",
+    "check:links": "node scripts/check-links.js",
+    "check:images": "node scripts/check-images.js",
+    "optimize:images": "find static/img -name '*.jpg' -o -name '*.png' | xargs -I {} sh -c 'echo \"Optimizing {}\" && imageoptim {}'",
+    "backup": "mkdir -p backups && cp -r public backups/backup_$(date +%Y%m%d_%H%M%S)",
+    "stats": "hugo --templateMetrics --templateMetricsHints"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/swdclub/website.git"
+  },
+  "keywords": [
+    "spanish-water-dog",
+    "dog-breed-club",
+    "hugo",
+    "static-site",
+    "akc"
+  ],
+  "author": "Spanish Water Dog Club of America",
+  "license": "MIT",
+  "devDependencies": {
+    "lighthouse": "^10.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "hugo": ">=0.110.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

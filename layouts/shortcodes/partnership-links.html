@@ -1,0 +1,362 @@
+{{/*
+Partnership Links Shortcode
+Usage: {{< partnership-links category="sponsors" >}}
+Categories: sponsors, affiliates, partners, veterinary, training, rescue
+*/}}
+
+{{ $category := .Get "category" | default "partners" }}
+{{ $title := .Get "title" | default "" }}
+{{ $description := .Get "description" | default "" }}
+
+<div class="partnership-links-container" role="region" aria-label="Partner organizations and affiliates">
+    {{ if eq $category "sponsors" }}
+    <div class="partnership-section">
+        {{ if $title }}
+        <h3>{{ $title }}</h3>
+        {{ else }}
+        <h3>Our Sponsors & Supporters</h3>
+        {{ end }}
+        
+        {{ if $description }}
+        <p class="partnership-description">{{ $description }}</p>
+        {{ else }}
+        <p class="partnership-description">We're grateful for the support of these organizations that help make our club activities possible.</p>
+        {{ end }}
+        
+        <div class="partnership-grid">
+            <!-- Premium Sponsors -->
+            <div class="partnership-tier premium-sponsors">
+                <h4>Premium Sponsors</h4>
+                <div class="sponsor-logos">
+                    <a href="https://www.akc.org/" 
+                       target="_blank" 
+                       rel="noopener noreferrer sponsored"
+                       class="sponsor-logo premium">
+                        <img src="/img/sponsors/akc-logo.png" 
+                             alt="American Kennel Club" 
+                             loading="lazy">
+                        <div class="sponsor-info">
+                            <h5>American Kennel Club</h5>
+                            <p>Official breed registry and parent organization</p>
+                        </div>
+                    </a>
+                    
+                    <a href="https://www.purina.com/" 
+                       target="_blank" 
+                       rel="noopener noreferrer sponsored"
+                       class="sponsor-logo premium">
+                        <img src="/img/sponsors/purina-logo.png" 
+                             alt="Purina" 
+                             loading="lazy">
+                        <div class="sponsor-info">
+                            <h5>Purina</h5>
+                            <p>Premium dog nutrition and health products</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Supporting Sponsors -->
+            <div class="partnership-tier supporting-sponsors">
+                <h4>Supporting Sponsors</h4>
+                <div class="sponsor-logos">
+                    <a href="https://www.embarkvet.com/" 
+                       target="_blank" 
+                       rel="noopener noreferrer sponsored"
+                       class="sponsor-logo supporting">
+                        <img src="/img/sponsors/embark-logo.png" 
+                             alt="Embark Veterinary" 
+                             loading="lazy">
+                        <span class="sponsor-name">Embark Veterinary</span>
+                    </a>
+                    
+                    <a href="https://www.chewy.com/" 
+                       target="_blank" 
+                       rel="noopener noreferrer sponsored"
+                       class="sponsor-logo supporting">
+                        <img src="/img/sponsors/chewy-logo.png" 
+                             alt="Chewy" 
+                             loading="lazy">
+                        <span class="sponsor-name">Chewy</span>
+                    </a>
+                    
+                    <a href="https://www.petco.com/" 
+                       target="_blank" 
+                       rel="noopener noreferrer sponsored"
+                       class="sponsor-logo supporting">
+                        <img src="/img/sponsors/petco-logo.png" 
+                             alt="Petco" 
+                             loading="lazy">
+                        <span class="sponsor-name">Petco</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sponsorship-cta">
+            <h4>Interested in Sponsoring?</h4>
+            <p>Support the Spanish Water Dog community and reach dedicated dog enthusiasts.</p>
+            <a href="/contact/?subject=Sponsorship" class="btn btn-primary">Learn More</a>
+        </div>
+    </div>
+    {{ end }}
+
+    {{ if eq $category "affiliates" }}
+    <div class="partnership-section">
+        {{ if $title }}
+        <h3>{{ $title }}</h3>
+        {{ else }}
+        <h3>Affiliate Partners</h3>
+        {{ end }}
+        
+        {{ if $description }}
+        <p class="partnership-description">{{ $description }}</p>
+        {{ else }}
+        <p class="partnership-description">These trusted partners offer products and services we recommend for Spanish Water Dog owners.</p>
+        {{ end }}
+        
+        <div class="affiliate-grid">
+            <div class="affiliate-card">
+                <div class="affiliate-logo">
+                    <img src="/img/affiliates/dog-training-logo.png" 
+                         alt="Professional Dog Training" 
+                         loading="lazy">
+                </div>
+                <div class="affiliate-content">
+                    <h4>Professional Dog Training</h4>
+                    <p>Specialized training programs for Spanish Water Dogs</p>
+                    <div class="affiliate-benefits">
+                        <span class="benefit-tag">10% Club Discount</span>
+                        <span class="benefit-tag">Free Consultation</span>
+                    </div>
+                    <a href="https://example-training.com/?ref=swdclub" 
+                       target="_blank" 
+                       rel="noopener noreferrer sponsored"
+                       class="btn btn-outline-primary btn-sm">
+                       Learn More
+                    </a>
+                </div>
+            </div>
+            
+            <div class="affiliate-card">
+                <div class="affiliate-logo">
+                    <img src="/img/affiliates/grooming-supplies-logo.png" 
+                         alt="Premium Grooming Supplies" 
+                         loading="lazy">
+                </div>
+                <div class="affiliate-content">
+                    <h4>Premium Grooming Supplies</h4>
+                    <p>Professional grooming tools for curly coats</p>
+                    <div class="affiliate-benefits">
+                        <span class="benefit-tag">15% Club Discount</span>
+                        <span class="benefit-tag">Free Shipping</span>
+                    </div>
+                    <a href="https://example-grooming.com/?ref=swdclub" 
+                       target="_blank" 
+                       rel="noopener noreferrer sponsored"
+                       class="btn btn-outline-primary btn-sm">
+                       Shop Now
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="affiliate-disclaimer">
+            <p><small><em>Disclosure: We may earn a commission from purchases made through affiliate links. This helps support our club activities at no extra cost to you.</em></small></p>
+        </div>
+    </div>
+    {{ end }}
+
+    {{ if eq $category "veterinary" }}
+    <div class="partnership-section">
+        {{ if $title }}
+        <h3>{{ $title }}</h3>
+        {{ else }}
+        <h3>Veterinary Partners</h3>
+        {{ end }}
+        
+        {{ if $description }}
+        <p class="partnership-description">{{ $description }}</p>
+        {{ else }}
+        <p class="partnership-description">Veterinary professionals and organizations that support Spanish Water Dog health and wellness.</p>
+        {{ end }}
+        
+        <div class="veterinary-partners-grid">
+            <div class="vet-partner-card">
+                <div class="vet-icon">
+                    <i class="fas fa-stethoscope" aria-hidden="true"></i>
+                </div>
+                <div class="vet-content">
+                    <h4>Canine Health Research Foundation</h4>
+                    <p>Supporting genetic health research for Spanish Water Dogs</p>
+                    <a href="https://www.akcchf.org/" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="btn btn-outline-primary btn-sm">
+                       Visit Website
+                    </a>
+                </div>
+            </div>
+            
+            <div class="vet-partner-card">
+                <div class="vet-icon">
+                    <i class="fas fa-microscope" aria-hidden="true"></i>
+                </div>
+                <div class="vet-content">
+                    <h4>Orthopedic Foundation for Animals</h4>
+                    <p>Hip, elbow, and genetic health testing services</p>
+                    <a href="https://www.ofa.org/" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="btn btn-outline-primary btn-sm">
+                       Visit Website
+                    </a>
+                </div>
+            </div>
+            
+            <div class="vet-partner-card">
+                <div class="vet-icon">
+                    <i class="fas fa-heartbeat" aria-hidden="true"></i>
+                </div>
+                <div class="vet-content">
+                    <h4>Veterinary Genetics Laboratory</h4>
+                    <p>Genetic testing and DNA analysis services</p>
+                    <a href="https://vgl.ucdavis.edu/" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="btn btn-outline-primary btn-sm">
+                       Visit Website
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{ end }}
+
+    {{ if eq $category "rescue" }}
+    <div class="partnership-section">
+        {{ if $title }}
+        <h3>{{ $title }}</h3>
+        {{ else }}
+        <h3>Rescue Partners</h3>
+        {{ end }}
+        
+        {{ if $description }}
+        <p class="partnership-description">{{ $description }}</p>
+        {{ else }}
+        <p class="partnership-description">Organizations dedicated to Spanish Water Dog rescue and rehoming.</p>
+        {{ end }}
+        
+        <div class="rescue-partners-grid">
+            <div class="rescue-card">
+                <div class="rescue-icon">
+                    <i class="fas fa-heart" aria-hidden="true"></i>
+                </div>
+                <div class="rescue-content">
+                    <h4>Spanish Water Dog Rescue Network</h4>
+                    <p>Nationwide network of volunteers dedicated to SWD rescue</p>
+                    <div class="rescue-contact">
+                        <a href="mailto:rescue@swdclub.org" class="btn btn-primary btn-sm">
+                            <i class="fas fa-envelope" aria-hidden="true"></i> Contact Rescue
+                        </a>
+                        <a href="/rescue/volunteer" class="btn btn-outline-primary btn-sm">
+                            Volunteer
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="rescue-card">
+                <div class="rescue-icon">
+                    <i class="fas fa-home" aria-hidden="true"></i>
+                </div>
+                <div class="rescue-content">
+                    <h4>Foster Network</h4>
+                    <p>Temporary homes for Spanish Water Dogs in need</p>
+                    <div class="rescue-contact">
+                        <a href="/rescue/foster" class="btn btn-primary btn-sm">
+                            <i class="fas fa-paw" aria-hidden="true"></i> Become a Foster
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="rescue-emergency">
+            <div class="emergency-banner">
+                <h4><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Emergency Rescue</h4>
+                <p>If you have a Spanish Water Dog in immediate need of rescue, please contact us immediately.</p>
+                <a href="tel:+1-XXX-XXX-XXXX" class="btn btn-danger">
+                    <i class="fas fa-phone" aria-hidden="true"></i> Emergency Hotline
+                </a>
+            </div>
+        </div>
+    </div>
+    {{ end }}
+
+    {{ if eq $category "training" }}
+    <div class="partnership-section">
+        {{ if $title }}
+        <h3>{{ $title }}</h3>
+        {{ else }}
+        <h3>Training Partners</h3>
+        {{ end }}
+        
+        {{ if $description }}
+        <p class="partnership-description">{{ $description }}</p>
+        {{ else }}
+        <p class="partnership-description">Professional trainers and organizations specializing in Spanish Water Dog training.</p>
+        {{ end }}
+        
+        <div class="training-partners-grid">
+            <div class="trainer-card">
+                <div class="trainer-image">
+                    <img src="/img/trainers/water-work-specialist.jpg" 
+                         alt="Water Work Training Specialist" 
+                         loading="lazy">
+                </div>
+                <div class="trainer-content">
+                    <h4>Water Work Specialists</h4>
+                    <p>Expert training in traditional Spanish Water Dog water work and rescue techniques</p>
+                    <div class="trainer-credentials">
+                        <span class="credential">Certified Water Rescue Trainer</span>
+                        <span class="credential">20+ Years Experience</span>
+                    </div>
+                    <div class="trainer-contact">
+                        <a href="/training/water-work" class="btn btn-primary btn-sm">
+                            Learn More
+                        </a>
+                        <a href="mailto:waterwork@swdclub.org" class="btn btn-outline-primary btn-sm">
+                            Contact
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="trainer-card">
+                <div class="trainer-image">
+                    <img src="/img/trainers/agility-specialist.jpg" 
+                         alt="Agility Training Specialist" 
+                         loading="lazy">
+                </div>
+                <div class="trainer-content">
+                    <h4>Agility & Sports Training</h4>
+                    <p>Specialized training for competitive dog sports and agility</p>
+                    <div class="trainer-credentials">
+                        <span class="credential">AKC Agility Judge</span>
+                        <span class="credential">Multiple National Champions</span>
+                    </div>
+                    <div class="trainer-contact">
+                        <a href="/training/sports" class="btn btn-primary btn-sm">
+                            Learn More
+                        </a>
+                        <a href="mailto:agility@swdclub.org" class="btn btn-outline-primary btn-sm">
+                            Contact
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{ end }}
+</div>

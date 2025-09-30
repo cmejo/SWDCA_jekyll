@@ -1,0 +1,303 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-9">
+            <div class="box">
+                <!-- Training Header -->
+                <div class="training-header">
+                    <h1>{{ .Title }}</h1>
+                    <p class="lead">{{ .Description }}</p>
+                    
+                    <!-- Training Metadata -->
+                    <div class="training-meta">
+                        {{ with .Params.training_level }}
+                        <span class="badge badge-{{ . }}">{{ . | title }} Level</span>
+                        {{ end }}
+                        
+                        {{ with .Params.age_group }}
+                        <span class="meta-item"><strong>Age Group:</strong> {{ . }}</span>
+                        {{ end }}
+                        
+                        {{ with .Params.duration }}
+                        <span class="meta-item"><strong>Duration:</strong> {{ . }}</span>
+                        {{ end }}
+                        
+                        {{ with .Params.difficulty }}
+                        <span class="meta-item"><strong>Difficulty:</strong> {{ . | title }}</span>
+                        {{ end }}
+                    </div>
+                    
+                    <!-- Prerequisites -->
+                    {{ with .Params.prerequisites }}
+                    <div class="prerequisites">
+                        <h4>Prerequisites:</h4>
+                        <ul>
+                            {{ range . }}
+                            <li>{{ . }}</li>
+                            {{ end }}
+                        </ul>
+                    </div>
+                    {{ end }}
+                </div>
+
+                <!-- Table of Contents -->
+                <div class="table-of-contents">
+                    <h4>Contents</h4>
+                    <div id="toc"></div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="training-content">
+                    {{ .Content }}
+                </div>
+
+                <!-- Related Training -->
+                <div class="related-training">
+                    <h3>Related Training Topics</h3>
+                    <div class="row">
+                        {{ $currentPage := . }}
+                        {{ range .Site.Pages }}
+                            {{ if and (eq .Section "training") (ne .Permalink $currentPage.Permalink) }}
+                                {{ $hasCommonCategory := false }}
+                                {{ range $currentPage.Params.training_categories }}
+                                    {{ if in $.Params.training_categories . }}
+                                        {{ $hasCommonCategory = true }}
+                                    {{ end }}
+                                {{ end }}
+                                {{ if $hasCommonCategory }}
+                                <div class="col-md-6">
+                                    <div class="related-item">
+                                        <h5><a href="{{ .Permalink }}">{{ .Title }}</a></h5>
+                                        <p>{{ .Description | truncate 100 }}</p>
+                                        {{ with .Params.training_level }}
+                                        <span class="badge badge-{{ . }}">{{ . | title }}</span>
+                                        {{ end }}
+                                    </div>
+                                </div>
+                                {{ end }}
+                            {{ end }}
+                        {{ end }}
+                    </div>
+                </div>
+
+                <!-- Training Resources -->
+                <div class="training-resources">
+                    <h3>Additional Resources</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Downloads</h5>
+                            <ul>
+                                <li><a href="/resources/downloads/">Training Guides & Forms</a></li>
+                                <li><a href="/resources/downloads/">Progress Tracking Sheets</a></li>
+                                <li><a href="/resources/downloads/">Quick Reference Cards</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Professional Help</h5>
+                            <ul>
+                                <li><a href="/resources/links/#training-and-sports-organizations">Find a Trainer</a></li>
+                                <li><a href="/resources/educational/#webinar-series">Training Webinars</a></li>
+                                <li><a href="/contact/">Contact Training Committee</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-md-3">
+            <div class="box">
+                <h4>Training Navigation</h4>
+                <ul class="nav nav-pills nav-stacked">
+                    {{ range .Site.Menus.training }}
+                    <li{{ if eq .URL $.RelPermalink }} class="active"{{ end }}>
+                        <a href="{{ .URL }}">{{ .Name }}</a>
+                    </li>
+                    {{ end }}
+                </ul>
+            </div>
+
+            <!-- Training Tips Box -->
+            <div class="box">
+                <h4>Training Tips</h4>
+                <div class="training-tip">
+                    <p><strong>Remember:</strong> Spanish Water Dogs are intelligent and eager to please, but they can also be independent thinkers. Keep training sessions positive and engaging!</p>
+                </div>
+                <div class="training-tip">
+                    <p><strong>Safety First:</strong> Always prioritize your dog's physical and mental well-being during training sessions.</p>
+                </div>
+            </div>
+
+            <!-- Emergency Contacts -->
+            <div class="box">
+                <h4>Need Help?</h4>
+                <p><strong>Training Committee:</strong><br>
+                <a href="mailto:training@swdclub.org">training@swdclub.org</a></p>
+                
+                <p><strong>Behavior Issues:</strong><br>
+                <a href="mailto:behavior@swdclub.org">behavior@swdclub.org</a></p>
+                
+                <p><strong>Emergency:</strong><br>
+                Contact your veterinarian or local emergency clinic</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.training-header {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.training-meta {
+    margin: 20px 0;
+}
+
+.training-meta .badge {
+    margin-right: 10px;
+}
+
+.meta-item {
+    display: inline-block;
+    margin-right: 20px;
+    margin-bottom: 5px;
+}
+
+.prerequisites {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-left: 4px solid #007bff;
+    margin: 20px 0;
+}
+
+.prerequisites ul {
+    margin-bottom: 0;
+}
+
+.table-of-contents {
+    background-color: #f8f9fa;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 5px;
+}
+
+.training-content {
+    line-height: 1.6;
+}
+
+.training-content h2 {
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.training-content h3 {
+    color: #555;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.related-training {
+    background-color: #f8f9fa;
+    padding: 20px;
+    margin-top: 40px;
+    border-radius: 5px;
+}
+
+.related-item {
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 3px;
+    border-left: 3px solid #007bff;
+}
+
+.related-item h5 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.related-item a {
+    text-decoration: none;
+}
+
+.training-resources {
+    border-top: 2px solid #eee;
+    padding-top: 30px;
+    margin-top: 40px;
+}
+
+.training-tip {
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.training-tip p {
+    margin-bottom: 0;
+}
+
+.badge-beginner {
+    background-color: #28a745;
+}
+
+.badge-intermediate {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.badge-advanced {
+    background-color: #dc3545;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .training-meta .meta-item {
+        display: block;
+        margin-right: 0;
+    }
+    
+    .related-training .col-md-6 {
+        margin-bottom: 20px;
+    }
+}
+</style>
+
+<script>
+// Generate table of contents
+document.addEventListener('DOMContentLoaded', function() {
+    var toc = document.getElementById('toc');
+    var headings = document.querySelectorAll('.training-content h2, .training-content h3');
+    
+    if (headings.length > 0) {
+        var tocList = document.createElement('ul');
+        tocList.className = 'toc-list';
+        
+        headings.forEach(function(heading, index) {
+            var li = document.createElement('li');
+            var a = document.createElement('a');
+            var id = 'heading-' + index;
+            
+            heading.id = id;
+            a.href = '#' + id;
+            a.textContent = heading.textContent;
+            a.className = heading.tagName.toLowerCase();
+            
+            li.appendChild(a);
+            tocList.appendChild(li);
+        });
+        
+        toc.appendChild(tocList);
+    } else {
+        toc.innerHTML = '<p>No sections found</p>';
+    }
+});
+</script>
+{{ end }}

@@ -1,0 +1,446 @@
+{{/* 
+Breeder Card Shortcode
+Usage: {{< breeder-card name="John Doe" kennel="Aqua Dreams" location="California, USA" email="john@example.com" phone="+1-555-0123" website="https://example.com" akc="true" health-testing="true" >}}
+Additional information about the breeder...
+{{< /breeder-card >}}
+
+Parameters:
+- name: Breeder's name (required)
+- kennel: Kennel name (optional)
+- location: Location (city, state/country) (optional)
+- email: Contact email (optional)
+- phone: Contact phone (optional)
+- website: Website URL (optional)
+- akc: AKC member status (true/false, default: false)
+- health-testing: Health testing status (true/false, default: false)
+- specialties: Specialties/focus areas (optional)
+- photo: Breeder photo URL (optional)
+- class: Additional CSS classes (optional)
+*/}}
+
+{{ $name := .Get "name" }}
+{{ $kennel := .Get "kennel" }}
+{{ $location := .Get "location" }}
+{{ $email := .Get "email" }}
+{{ $phone := .Get "phone" }}
+{{ $website := .Get "website" }}
+{{ $akc := .Get "akc" | default "false" }}
+{{ $healthTesting := .Get "health-testing" | default "false" }}
+{{ $specialties := .Get "specialties" }}
+{{ $photo := .Get "photo" }}
+{{ $class := .Get "class" | default "" }}
+
+<article class="breeder-card {{ $class }}" role="article" aria-labelledby="breeder-name-{{ $name | urlize }}">
+  <header class="breeder-header">
+    {{ if $photo }}
+    <div class="breeder-photo">
+      <img src="{{ $photo }}" alt="Photo of {{ $name }}" loading="lazy" role="img">
+    </div>
+    {{ end }}
+    
+    <div class="breeder-info">
+      <h3 class="breeder-name" id="breeder-name-{{ $name | urlize }}">{{ $name }}</h3>
+      
+      {{ if $kennel }}
+      <div class="breeder-kennel" aria-label="Kennel name">{{ $kennel }}</div>
+      {{ end }}
+      
+      {{ if $location }}
+      <div class="breeder-location">
+        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+        <span class="sr-only">Location: </span>
+        {{ $location }}
+      </div>
+      {{ end }}
+      
+      {{ if $specialties }}
+      <div class="breeder-specialties">
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <span class="sr-only">Specialties: </span>
+        {{ $specialties }}
+      </div>
+      {{ end }}
+    </div>
+    
+    <div class="breeder-badges" role="group" aria-label="Breeder certifications">
+      {{ if eq $akc "true" }}
+      <span class="breeder-badge akc" role="img" aria-label="AKC Member certified">
+        <i class="fas fa-certificate" aria-hidden="true"></i>
+        AKC Member
+      </span>
+      {{ end }}
+      
+      {{ if eq $healthTesting "true" }}
+      <span class="breeder-badge health" role="img" aria-label="Health testing certified">
+        <i class="fas fa-heartbeat" aria-hidden="true"></i>
+        Health Testing
+      </span>
+      {{ end }}
+    </div>
+  </header>
+  
+  {{ if .Inner }}
+  <div class="breeder-description">
+    {{ .Inner | markdownify }}
+  </div>
+  {{ end }}
+  
+  <footer class="breeder-contact">
+    <h4 id="contact-{{ $name | urlize }}">Contact Information</h4>
+    <div class="contact-methods" role="list" aria-labelledby="contact-{{ $name | urlize }}">
+      {{ if $email }}
+      <div class="contact-item" role="listitem">
+        <i class="fas fa-envelope" aria-hidden="true"></i>
+        <span class="sr-only">Email: </span>
+        <a href="mailto:{{ $email }}" aria-label="Send email to {{ $name }}">{{ $email }}</a>
+      </div>
+      {{ end }}
+      
+      {{ if $phone }}
+      <div class="contact-item" role="listitem">
+        <i class="fas fa-phone" aria-hidden="true"></i>
+        <span class="sr-only">Phone: </span>
+        <a href="tel:{{ $phone }}" aria-label="Call {{ $name }}">{{ $phone }}</a>
+      </div>
+      {{ end }}
+      
+      {{ if $website }}
+      <div class="contact-item" role="listitem">
+        <i class="fas fa-globe" aria-hidden="true"></i>
+        <span class="sr-only">Website: </span>
+        <a href="{{ $website }}" target="_blank" rel="noopener noreferrer" aria-label="Visit {{ $name }}'s website (opens in new tab)">Visit Website</a>
+      </div>
+      {{ end }}
+    </div>
+  </footer>
+</article>
+
+<style>
+.breeder-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin: 1.5rem 0;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e9ecef;
+}
+
+.breeder-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.breeder-header {
+  display: flex;
+  align-items: flex-start;
+  padding: 2rem;
+  gap: 1.5rem;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-bottom: 1px solid #dee2e6;
+}
+
+.breeder-photo {
+  flex-shrink: 0;
+}
+
+.breeder-photo img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.breeder-info {
+  flex-grow: 1;
+}
+
+.breeder-name {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.breeder-kennel {
+  color: #007bff;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.breeder-location,
+.breeder-specialties {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.breeder-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.breeder-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.breeder-badge.akc {
+  background: #28a745;
+  color: white;
+}
+
+.breeder-badge.health {
+  background: #17a2b8;
+  color: white;
+}
+
+.breeder-description {
+  padding: 1.5rem 2rem;
+  color: #555;
+  line-height: 1.6;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.breeder-description p {
+  margin-bottom: 1rem;
+}
+
+.breeder-description p:last-child {
+  margin-bottom: 0;
+}
+
+.breeder-description ul,
+.breeder-description ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.breeder-description li {
+  margin-bottom: 0.5rem;
+}
+
+.breeder-contact {
+  padding: 1.5rem 2rem;
+  background: #f8f9fa;
+}
+
+.breeder-contact h4 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.contact-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.contact-item i {
+  width: 20px;
+  color: #007bff;
+  font-size: 1rem;
+}
+
+.contact-item a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.contact-item a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* Breeder directory grid */
+.breeders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.breeders-grid .breeder-card {
+  margin: 0;
+  height: fit-content;
+}
+
+/* Featured breeder variant */
+.breeder-card.featured {
+  border: 2px solid #007bff;
+  position: relative;
+}
+
+.breeder-card.featured::before {
+  content: "Featured Breeder";
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #007bff;
+  color: white;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom-left-radius: 8px;
+}
+
+.breeder-card.featured .breeder-header {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .breeder-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+  
+  .breeder-badges {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .breeder-description,
+  .breeder-contact {
+    padding: 1rem 1.5rem;
+  }
+  
+  .breeders-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .breeder-header {
+    padding: 1rem;
+  }
+  
+  .breeder-name {
+    font-size: 1.25rem;
+  }
+  
+  .breeder-photo img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .breeder-description,
+  .breeder-contact {
+    padding: 1rem;
+  }
+  
+  .contact-methods {
+    gap: 0.5rem;
+  }
+  
+  .contact-item {
+    font-size: 0.9rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .breeder-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  
+  .breeder-header {
+    background: #f8f9fa !important;
+  }
+  
+  .contact-item a {
+    color: #000;
+  }
+  
+  .contact-item a[href^="mailto:"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #666;
+  }
+  
+  .contact-item a[href^="tel:"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #666;
+  }
+  
+  .contact-item a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #666;
+  }
+}
+
+/* Accessibility improvements */
+.breeder-card:focus-within {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+.contact-item a:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Loading state */
+.breeder-card.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.breeder-card.loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+</style>

@@ -1,0 +1,437 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <article class="puppy-information-article">
+                <header class="puppy-header">
+                    <h1>{{ .Title }}</h1>
+                    {{ if .Params.description }}
+                    <p class="lead">{{ .Params.description }}</p>
+                    {{ end }}
+                    
+                    <!-- Current Availability Alert -->
+                    {{ $breeders := where .Site.RegularPages "Type" "breeder" }}
+                    {{ $availableBreeders := where $breeders "Params.current_litters" true }}
+                    {{ $plannedBreeders := where $breeders "Params.planned_litters" true }}
+                    {{ $acceptingBreeders := where $breeders "Params.accepting_inquiries" true }}
+                    
+                    {{ if $availableBreeders }}
+                    <div class="alert alert-success">
+                        <h5><i class="fa fa-check-circle"></i> Puppies Currently Available!</h5>
+                        <p>{{ len $availableBreeders }} breeder(s) currently have puppies available. 
+                        <a href="#current-availability" class="alert-link">View available litters below</a>.</p>
+                    </div>
+                    {{ else if $plannedBreeders }}
+                    <div class="alert alert-info">
+                        <h5><i class="fa fa-calendar"></i> Litters Planned</h5>
+                        <p>{{ len $plannedBreeders }} breeder(s) have litters planned for the near future. 
+                        <a href="#planned-litters" class="alert-link">View planned litters below</a>.</p>
+                    </div>
+                    {{ else }}
+                    <div class="alert alert-warning">
+                        <h5><i class="fa fa-info-circle"></i> Limited Availability</h5>
+                        <p>No puppies are currently available, but {{ len $acceptingBreeders }} breeder(s) are accepting inquiries for future litters.</p>
+                    </div>
+                    {{ end }}
+                </header>
+
+                <!-- Current Puppy Availability -->
+                {{ if $availableBreeders }}
+                <section id="current-availability" class="current-availability mb-5">
+                    <h2><i class="fa fa-heart text-danger"></i> Puppies Available Now</h2>
+                    <div class="available-litters">
+                        {{ range $availableBreeders }}
+                        <div class="litter-card card mb-3">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        {{ if .Params.featured_image }}
+                                        <img src="{{ .Params.featured_image }}" alt="{{ .Params.breeder_name }}" class="img-fluid rounded">
+                                        {{ else }}
+                                        <div class="breeder-placeholder text-center p-3">
+                                            <i class="fa fa-user fa-3x text-muted"></i>
+                                        </div>
+                                        {{ end }}
+                                    </div>
+                                    <div class="col-md-9">
+                                        <h5><a href="{{ .Permalink }}">{{ .Params.breeder_name }}</a></h5>
+                                        {{ if .Params.kennel_name }}
+                                        <h6 class="text-muted">{{ .Params.kennel_name }}</h6>
+                                        {{ end }}
+                                        <p><i class="fa fa-map-marker"></i> {{ .Params.location }}</p>
+                                        
+                                        {{ if .Params.litter_details }}
+                                        <div class="litter-details mb-2">
+                                            <strong>Litter Details:</strong> {{ .Params.litter_details }}
+                                        </div>
+                                        {{ end }}
+                                        
+                                        {{ if .Params.puppy_price_range }}
+                                        <div class="price-info mb-2">
+                                            <strong>Price Range:</strong> {{ .Params.puppy_price_range }}
+                                        </div>
+                                        {{ end }}
+                                        
+                                        <div class="contact-actions">
+                                            <a href="{{ .Permalink }}" class="btn btn-primary btn-sm">View Details</a>
+                                            {{ if .Params.contact_email }}
+                                            <a href="mailto:{{ .Params.contact_email }}" class="btn btn-success btn-sm">Contact Breeder</a>
+                                            {{ end }}
+                                            {{ if .Params.website }}
+                                            <a href="{{ .Params.website }}" class="btn btn-outline-secondary btn-sm" target="_blank">Website</a>
+                                            {{ end }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {{ end }}
+                    </div>
+                </section>
+                {{ end }}
+
+                <!-- Planned Litters -->
+                {{ if $plannedBreeders }}
+                <section id="planned-litters" class="planned-litters mb-5">
+                    <h2><i class="fa fa-calendar text-info"></i> Planned Litters</h2>
+                    <div class="planned-litters-list">
+                        {{ range $plannedBreeders }}
+                        <div class="planned-litter-card card mb-3">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-9">
+                                        <h5><a href="{{ .Permalink }}">{{ .Params.breeder_name }}</a></h5>
+                                        {{ if .Params.kennel_name }}
+                                        <h6 class="text-muted">{{ .Params.kennel_name }}</h6>
+                                        {{ end }}
+                                        <p><i class="fa fa-map-marker"></i> {{ .Params.location }}</p>
+                                        
+                                        {{ if .Params.next_litter_expected }}
+                                        <div class="expected-date mb-2">
+                                            <strong>Expected:</strong> {{ .Params.next_litter_expected }}
+                                        </div>
+                                        {{ end }}
+                                        
+                                        {{ if .Params.planned_breeding }}
+                                        <div class="breeding-info mb-2">
+                                            <strong>Planned Breeding:</strong> {{ .Params.planned_breeding }}
+                                        </div>
+                                        {{ end }}
+                                        
+                                        {{ if .Params.waiting_list }}
+                                        <div class="waiting-list-info">
+                                            <span class="badge badge-warning">Accepting Waiting List Applications</span>
+                                        </div>
+                                        {{ end }}
+                                    </div>
+                                    <div class="col-md-3 text-right">
+                                        <div class="contact-actions">
+                                            <a href="{{ .Permalink }}" class="btn btn-outline-primary btn-sm">Learn More</a>
+                                            {{ if and .Params.accepting_inquiries .Params.contact_email }}
+                                            <a href="mailto:{{ .Params.contact_email }}" class="btn btn-success btn-sm mt-1">Join Waiting List</a>
+                                            {{ end }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {{ end }}
+                    </div>
+                </section>
+                {{ end }}
+
+                <!-- Main Content -->
+                <div class="puppy-content">
+                    {{ .Content }}
+                </div>
+
+                <!-- Puppy Buyer Checklist -->
+                <section class="puppy-checklist mt-5">
+                    <h2><i class="fa fa-check-square-o"></i> Puppy Buyer Checklist</h2>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Before Contacting Breeders:</h5>
+                                    <ul class="checklist">
+                                        <li><i class="fa fa-square-o"></i> Research the Spanish Water Dog breed thoroughly</li>
+                                        <li><i class="fa fa-square-o"></i> Understand exercise and grooming requirements</li>
+                                        <li><i class="fa fa-square-o"></i> Prepare your home for a puppy</li>
+                                        <li><i class="fa fa-square-o"></i> Budget for initial costs and ongoing expenses</li>
+                                        <li><i class="fa fa-square-o"></i> Find a veterinarian in your area</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>When Evaluating Breeders:</h5>
+                                    <ul class="checklist">
+                                        <li><i class="fa fa-square-o"></i> Verify health testing of breeding dogs</li>
+                                        <li><i class="fa fa-square-o"></i> Ask to visit the breeding facility</li>
+                                        <li><i class="fa fa-square-o"></i> Meet the puppy's parents if possible</li>
+                                        <li><i class="fa fa-square-o"></i> Review health guarantees and contracts</li>
+                                        <li><i class="fa fa-square-o"></i> Check references from previous buyers</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Puppy Preparation Guide -->
+                <section class="puppy-preparation mt-5">
+                    <h2><i class="fa fa-home"></i> Preparing for Your Puppy</h2>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header bg-primary text-white">
+                                    <h5><i class="fa fa-shopping-cart"></i> Essential Supplies</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled">
+                                        <li><i class="fa fa-check text-success"></i> Food and water bowls</li>
+                                        <li><i class="fa fa-check text-success"></i> High-quality puppy food</li>
+                                        <li><i class="fa fa-check text-success"></i> Collar and leash</li>
+                                        <li><i class="fa fa-check text-success"></i> Crate and bedding</li>
+                                        <li><i class="fa fa-check text-success"></i> Toys and chew items</li>
+                                        <li><i class="fa fa-check text-success"></i> Grooming supplies</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header bg-success text-white">
+                                    <h5><i class="fa fa-shield"></i> Safety Preparation</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled">
+                                        <li><i class="fa fa-check text-success"></i> Puppy-proof your home</li>
+                                        <li><i class="fa fa-check text-success"></i> Secure hazardous items</li>
+                                        <li><i class="fa fa-check text-success"></i> Install baby gates</li>
+                                        <li><i class="fa fa-check text-success"></i> Check fencing and yard</li>
+                                        <li><i class="fa fa-check text-success"></i> Remove toxic plants</li>
+                                        <li><i class="fa fa-check text-success"></i> Plan supervision schedule</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header bg-info text-white">
+                                    <h5><i class="fa fa-calendar"></i> First Week Plan</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled">
+                                        <li><i class="fa fa-check text-success"></i> Schedule vet appointment</li>
+                                        <li><i class="fa fa-check text-success"></i> Establish feeding routine</li>
+                                        <li><i class="fa fa-check text-success"></i> Begin house training</li>
+                                        <li><i class="fa fa-check text-success"></i> Start crate training</li>
+                                        <li><i class="fa fa-check text-success"></i> Begin socialization</li>
+                                        <li><i class="fa fa-check text-success"></i> Contact breeder with updates</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <!-- Puppy Information Sidebar -->
+            <div class="puppy-sidebar">
+                <!-- Quick Stats -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Current Availability</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="stat-item">
+                            <span class="stat-number text-success">{{ len $availableBreeders }}</span>
+                            <span class="stat-label">Current Litters</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number text-info">{{ len $plannedBreeders }}</span>
+                            <span class="stat-label">Planned Litters</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number text-warning">{{ len $acceptingBreeders }}</span>
+                            <span class="stat-label">Accepting Inquiries</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">{{ len $breeders }}</span>
+                            <span class="stat-label">Total Breeders</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Puppy Resources -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Puppy Resources</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="/breeders/" class="btn btn-outline-primary btn-sm">View All Breeders</a>
+                            <a href="/breeders/guidelines/" class="btn btn-outline-info btn-sm">Breeding Guidelines</a>
+                            <a href="/health/testing/" class="btn btn-outline-success btn-sm">Health Testing Info</a>
+                            <a href="/training/basic/" class="btn btn-outline-warning btn-sm">Puppy Training</a>
+                            <a href="/breed/characteristics/" class="btn btn-outline-secondary btn-sm">Breed Information</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price Range Guide -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Price Range Guide</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Typical Price Ranges:</strong></p>
+                        <ul class="list-unstyled">
+                            <li><strong>Pet Quality:</strong> $1,800 - $2,500</li>
+                            <li><strong>Show Quality:</strong> $2,500 - $3,500</li>
+                            <li><strong>Breeding Rights:</strong> $3,000 - $4,500</li>
+                        </ul>
+                        <p><small class="text-muted">Prices vary based on breeder, location, health testing, and titles.</small></p>
+                    </div>
+                </div>
+
+                <!-- Important Reminders -->
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h5><i class="fa fa-exclamation-triangle"></i> Important Reminders</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li><i class="fa fa-check text-success"></i> Always verify health testing</li>
+                            <li><i class="fa fa-check text-success"></i> Visit the breeding facility</li>
+                            <li><i class="fa fa-check text-success"></i> Meet the puppy's parents</li>
+                            <li><i class="fa fa-check text-success"></i> Check references</li>
+                            <li><i class="fa fa-check text-success"></i> Review contracts carefully</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Contact for Help -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Need Help?</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Looking for guidance on finding the right puppy or breeder?</p>
+                        <div class="d-grid">
+                            <a href="/contact/" class="btn btn-outline-primary">Contact the Club</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.puppy-header .alert {
+    margin-top: 1rem;
+}
+
+.litter-card, .planned-litter-card {
+    border-left: 4px solid #007bff;
+}
+
+.litter-card {
+    border-left-color: #28a745;
+}
+
+.planned-litter-card {
+    border-left-color: #17a2b8;
+}
+
+.breeder-placeholder {
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-number {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.stat-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.checklist {
+    list-style: none;
+    padding-left: 0;
+}
+
+.checklist li {
+    padding: 0.25rem 0;
+    cursor: pointer;
+}
+
+.checklist li:hover .fa-square-o {
+    color: #007bff;
+}
+
+.checklist li .fa-square-o {
+    margin-right: 0.5rem;
+    color: #6c757d;
+}
+
+.contact-actions .btn {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .litter-card .row,
+    .planned-litter-card .row {
+        flex-direction: column;
+    }
+    
+    .contact-actions {
+        text-align: center;
+        margin-top: 1rem;
+    }
+}
+</style>
+
+<script>
+// Interactive checklist functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const checklistItems = document.querySelectorAll('.checklist li');
+    
+    checklistItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const icon = this.querySelector('.fa-square-o');
+            if (icon) {
+                if (icon.classList.contains('fa-square-o')) {
+                    icon.classList.remove('fa-square-o');
+                    icon.classList.add('fa-check-square-o');
+                    icon.style.color = '#28a745';
+                } else {
+                    icon.classList.remove('fa-check-square-o');
+                    icon.classList.add('fa-square-o');
+                    icon.style.color = '#6c757d';
+                }
+            }
+        });
+    });
+});
+</script>
+{{ end }}

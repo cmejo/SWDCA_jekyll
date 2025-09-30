@@ -1,0 +1,265 @@
+{{ define "main" }}
+<div class="container" id="search-page">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="box">
+                <h1>Search Results</h1>
+                
+                <!-- Search Form -->
+                <div class="search-section">
+                    <form class="search-form" role="search" method="get">
+                        <div class="input-group">
+                            <label for="search-input" class="sr-only">Search the website</label>
+                            <input type="text" 
+                                   id="search-input" 
+                                   name="q" 
+                                   class="form-control" 
+                                   placeholder="Search Spanish Water Dog Club..." 
+                                   value="{{ .Params.q }}"
+                                   aria-label="Search the website"
+                                   autocomplete="off">
+                            <span class="input-group-btn">
+                                <button type="submit" class="btn btn-template-main" aria-label="Submit search">
+                                    <i class="fas fa-search" aria-hidden="true"></i>
+                                    Search
+                                </button>
+                            </span>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Search Results -->
+                <div id="search-results">
+                    <div class="search-loading" style="display: none;">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Searching...
+                    </div>
+                    
+                    <div class="search-no-results" style="display: none;">
+                        <h3>No results found</h3>
+                        <p>Try different keywords or browse our main sections:</p>
+                        <ul class="search-suggestions">
+                            <li><a href="/breed/">About the Breed</a></li>
+                            <li><a href="/health/">Health Information</a></li>
+                            <li><a href="/training/">Training Resources</a></li>
+                            <li><a href="/membership/">Membership</a></li>
+                            <li><a href="/events/">Events & Shows</a></li>
+                            <li><a href="/breeders/">Breeder Directory</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="search-results-list">
+                        <!-- Results will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+#search-page {
+    padding: 40px 0;
+}
+
+.search-section {
+    margin-bottom: 30px;
+}
+
+.search-form {
+    margin-bottom: 20px;
+}
+
+.search-loading {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}
+
+.search-no-results {
+    text-align: center;
+    padding: 40px;
+}
+
+.search-suggestions {
+    list-style: none;
+    padding: 0;
+    display: inline-block;
+    text-align: left;
+}
+
+.search-suggestions li {
+    margin-bottom: 5px;
+}
+
+.search-result {
+    border-bottom: 1px solid #e9ecef;
+    padding: 20px 0;
+}
+
+.search-result:last-child {
+    border-bottom: none;
+}
+
+.search-result h3 {
+    margin-bottom: 10px;
+}
+
+.search-result h3 a {
+    color: #007cba;
+    text-decoration: none;
+}
+
+.search-result h3 a:hover {
+    text-decoration: underline;
+}
+
+.search-result-url {
+    color: #28a745;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.search-result-summary {
+    color: #666;
+    line-height: 1.5;
+}
+
+.search-result-meta {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #999;
+}
+
+.search-highlight {
+    background-color: #fff3cd;
+    padding: 1px 2px;
+    border-radius: 2px;
+}
+</style>
+
+<script>
+(function() {
+    'use strict';
+    
+    // Simple client-side search functionality
+    var searchData = [];
+    var searchInput = document.getElementById('search-input');
+    var searchResults = document.getElementById('search-results');
+    var searchLoading = document.querySelector('.search-loading');
+    var searchNoResults = document.querySelector('.search-no-results');
+    var searchResultsList = document.querySelector('.search-results-list');
+    
+    // Load search index
+    fetch('/feed.json')
+        .then(response => response.json())
+        .then(data => {
+            // Convert JSON feed format to search format
+            searchData = data.items ? data.items.map(function(item) {
+                return {
+                    title: item.title,
+                    permalink: item.url,
+                    content: item.content_text || item.summary || '',
+                    summary: item.summary || '',
+                    date: item.date_published,
+                    tags: item.tags || [],
+                    section: item._swd_club ? item._swd_club.section : ''
+                };
+            }) : [];
+            
+            // Perform search if there's a query parameter
+            var urlParams = new URLSearchParams(window.location.search);
+            var query = urlParams.get('q');
+            if (query && searchInput) {
+                searchInput.value = query;
+                performSearch(query);
+            }
+        })
+        .catch(error => {
+            console.error('Error loading search index:', error);
+            // Fallback: show message that search is unavailable
+            searchNoResults.innerHTML = '<h3>Search temporarily unavailable</h3><p>Please try again later or use the navigation menu to find what you\'re looking for.</p>';
+            searchNoResults.style.display = 'block';
+        });
+    
+    // Handle form submission
+    document.querySelector('.search-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var query = searchInput.value.trim();
+        if (query) {
+            // Update URL
+            var newUrl = window.location.pathname + '?q=' + encodeURIComponent(query);
+            window.history.pushState({}, '', newUrl);
+            performSearch(query);
+        }
+    });
+    
+    function performSearch(query) {
+        if (!query || !searchData.length) return;
+        
+        showLoading();
+        
+        // Simple search implementation
+        var results = searchData.filter(function(item) {
+            var searchText = (item.title + ' ' + item.content + ' ' + (item.tags || []).join(' ')).toLowerCase();
+            return searchText.includes(query.toLowerCase());
+        });
+        
+        setTimeout(function() {
+            displayResults(results, query);
+        }, 300); // Small delay to show loading state
+    }
+    
+    function showLoading() {
+        searchLoading.style.display = 'block';
+        searchNoResults.style.display = 'none';
+        searchResultsList.innerHTML = '';
+    }
+    
+    function displayResults(results, query) {
+        searchLoading.style.display = 'none';
+        
+        if (results.length === 0) {
+            searchNoResults.style.display = 'block';
+            return;
+        }
+        
+        searchNoResults.style.display = 'none';
+        
+        var html = '<h3>Found ' + results.length + ' result' + (results.length !== 1 ? 's' : '') + '</h3>';
+        
+        results.forEach(function(result) {
+            var summary = result.content || '';
+            if (summary.length > 200) {
+                summary = summary.substring(0, 200) + '...';
+            }
+            
+            // Highlight search terms
+            var highlightedTitle = highlightText(result.title, query);
+            var highlightedSummary = highlightText(summary, query);
+            
+            html += '<div class="search-result">';
+            html += '<h3><a href="' + result.permalink + '">' + highlightedTitle + '</a></h3>';
+            html += '<div class="search-result-url">' + result.permalink + '</div>';
+            html += '<div class="search-result-summary">' + highlightedSummary + '</div>';
+            if (result.date) {
+                html += '<div class="search-result-meta">Published: ' + new Date(result.date).toLocaleDateString() + '</div>';
+            }
+            html += '</div>';
+        });
+        
+        searchResultsList.innerHTML = html;
+    }
+    
+    function highlightText(text, query) {
+        if (!query) return text;
+        var regex = new RegExp('(' + escapeRegex(query) + ')', 'gi');
+        return text.replace(regex, '<span class="search-highlight">$1</span>');
+    }
+    
+    function escapeRegex(string) {
+        return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+})();
+</script>
+{{ end }}

@@ -1,0 +1,245 @@
+{{/* Performance-optimized JavaScript loading */}}
+
+{{/* Bundle and minify JavaScript */}}
+{{- $js := slice -}}
+
+{{/* Add core JavaScript files */}}
+{{- $frontJS := resources.Get "js/front.js" -}}
+{{- if $frontJS -}}
+    {{- $js = $js | append $frontJS -}}
+{{- end -}}
+
+{{- $performanceJS := resources.Get "js/performance.js" -}}
+{{- if $performanceJS -}}
+    {{- $js = $js | append $performanceJS -}}
+{{- end -}}
+
+{{- $accessibilityJS := resources.Get "js/accessibility.js" -}}
+{{- if $accessibilityJS -}}
+    {{- $js = $js | append $accessibilityJS -}}
+{{- end -}}
+
+{{- $mobileNavJS := resources.Get "js/mobile-nav.js" -}}
+{{- if $mobileNavJS -}}
+    {{- $js = $js | append $mobileNavJS -}}
+{{- end -}}
+
+{{/* Bundle and process JavaScript */}}
+{{- if $js -}}
+    {{- $bundledJS := $js | resources.Concat "js/bundle.js" -}}
+    {{- if hugo.IsProduction -}}
+        {{- $bundledJS = $bundledJS | resources.Minify | resources.Fingerprint -}}
+        <script src="{{ $bundledJS.RelPermalink }}" integrity="{{ $bundledJS.Data.Integrity }}" defer></script>
+    {{- else -}}
+        <script src="{{ $bundledJS.RelPermalink }}" defer></script>
+    {{- end -}}
+{{- end -}}
+
+{{/* Load non-critical JavaScript asynchronously */}}
+{{- $nonCriticalJS := slice -}}
+
+{{- $breederDirectoryJS := resources.Get "js/breeder-directory.js" -}}
+{{- if $breederDirectoryJS -}}
+    {{- $nonCriticalJS = $nonCriticalJS | append $breederDirectoryJS -}}
+{{- end -}}
+
+{{- $contactFormJS := resources.Get "js/contact-form.js" -}}
+{{- if $contactFormJS -}}
+    {{- $nonCriticalJS = $nonCriticalJS | append $contactFormJS -}}
+{{- end -}}
+
+{{/* Bundle non-critical JavaScript */}}
+{{- if $nonCriticalJS -}}
+    {{- $nonCriticalBundle := $nonCriticalJS | resources.Concat "js/non-critical.js" -}}
+    {{- if hugo.IsProduction -}}
+        {{- $nonCriticalBundle = $nonCriticalBundle | resources.Minify | resources.Fingerprint -}}
+    {{- end -}}
+    
+    {{/* Load non-critical JS after page load */}}
+    <script>
+    window.addEventListener('load', function() {
+        var script = document.createElement('script');
+        script.src = '{{ $nonCriticalBundle.RelPermalink }}';
+        {{- if hugo.IsProduction }}
+        script.integrity = '{{ $nonCriticalBundle.Data.Integrity }}';
+        script.crossOrigin = 'anonymous';
+        {{- end }}
+        script.async = true;
+        document.head.appendChild(script);
+    });
+    </script>
+{{- end -}}
+
+{{/* Intersection Observer polyfill for older browsers */}}
+<script>
+// Load Intersection Observer polyfill if needed
+if (!('IntersectionObserver' in window)) {
+    var script = document.createElement('script');
+    script.src = 'https://polyfill.io/v3/polyfill.min.js?features=IntersectionObserver';
+    script.async = true;
+    document.head.appendChild(script);
+}
+</script>
+
+{{/* Progressive enhancement for JavaScript features */}}
+<script>
+(function() {
+    'use strict';
+    
+    // Feature detection and progressive enhancement
+    var features = {
+        intersectionObserver: 'IntersectionObserver' in window,
+        serviceWorker: 'serviceWorker' in navigator,
+        webp: false,
+        localStorage: (function() {
+            try {
+                localStorage.setItem('test', 'test');
+                localStorage.removeItem('test');
+                return true;
+            } catch(e) {
+                return false;
+            }
+        })()
+    };
+    
+    // WebP support detection
+    var webp = new Image();
+    webp.onload = webp.onerror = function () {
+        features.webp = (webp.height == 2);
+        document.documentElement.classList.toggle('webp', features.webp);
+        document.documentElement.classList.toggle('no-webp', !features.webp);
+    };
+    webp.src = 'data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACyAgCdASoCAAIALmk0mk0iIiIiIgBoSygABc6WWgAA/veff/0PP8bA//LwYAAA';
+    
+    // Add feature classes to html element
+    var html = document.documentElement;
+    Object.keys(features).forEach(function(feature) {
+        html.classList.toggle(feature, features[feature]);
+        html.classList.toggle('no-' + feature, !features[feature]);
+    });
+    
+    // Store features globally
+    window.SWDFeatures = features;
+    
+    // Initialize critical functionality immediately
+    initCriticalFeatures();
+    
+    function initCriticalFeatures() {
+        // Skip link functionality
+        var skipLinks = document.querySelectorAll('.skip-nav');
+        skipLinks.forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                var target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.focus();
+                    target.scrollIntoView();
+                }
+            });
+        });
+        
+        // Mobile menu toggle
+        var menuToggle = document.querySelector('.navbar-toggle');
+        var menuCollapse = document.querySelector('.navbar-collapse');
+        
+        if (menuToggle && menuCollapse) {
+            menuToggle.addEventListener('click', function() {
+                var expanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', !expanded);
+                menuCollapse.classList.toggle('in');
+            });
+        }
+        
+        // Form enhancement
+        var forms = document.querySelectorAll('form');
+        forms.forEach(function(form) {
+            // Add loading states
+            form.addEventListener('submit', function() {
+                var submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.classList.add('loading');
+                    submitBtn.disabled = true;
+                    
+                    // Re-enable after 5 seconds as fallback
+                    setTimeout(function() {
+                        submitBtn.classList.remove('loading');
+                        submitBtn.disabled = false;
+                    }, 5000);
+                }
+            });
+        });
+        
+        // Basic image lazy loading fallback
+        if (!features.intersectionObserver) {
+            var lazyImages = document.querySelectorAll('img[data-src]');
+            lazyImages.forEach(function(img) {
+                img.src = img.getAttribute('data-src');
+                img.removeAttribute('data-src');
+                img.classList.add('loaded');
+            });
+        }
+    }
+    
+    // Performance monitoring
+    if ('performance' in window && 'mark' in performance) {
+        performance.mark('critical-js-end');
+    }
+})();
+</script>
+
+{{/* Load external libraries asynchronously */}}
+{{- if .Site.Params.enableGoogleMaps -}}
+<script>
+// Load Google Maps API asynchronously if needed
+window.addEventListener('load', function() {
+    if (document.querySelector('.google-map')) {
+        var script = document.createElement('script');
+        script.src = 'https://maps.googleapis.com/maps/api/js?key={{ .Site.Params.googleMapsApiKey }}&callback=initMap';
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+    }
+});
+</script>
+{{- end -}}
+
+{{/* Analytics loading (if configured) */}}
+{{- if .Site.Params.google_analytics -}}
+<script>
+// Load Google Analytics asynchronously
+window.addEventListener('load', function() {
+    var script = document.createElement('script');
+    script.src = 'https://www.googletagmanager.com/gtag/js?id={{ .Site.Params.google_analytics }}';
+    script.async = true;
+    document.head.appendChild(script);
+    
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ .Site.Params.google_analytics }}', {
+        anonymize_ip: true,
+        cookie_flags: 'SameSite=None;Secure'
+    });
+});
+</script>
+{{- end -}}
+
+{{/* SEO validation script (development only) */}}
+{{- if hugo.IsServer -}}
+{{- $seoValidationJS := resources.Get "js/seo-validation.js" -}}
+{{- if $seoValidationJS -}}
+<script src="{{ $seoValidationJS.RelPermalink }}" defer></script>
+{{- end -}}
+{{- end -}}
+
+{{/* Error handling for JavaScript */}}
+<script>
+window.addEventListener('error', function(e) {
+    console.error('JavaScript error:', e.error);
+    // Could send to error tracking service in production
+});
+
+window.addEventListener('unhandledrejection', function(e) {
+    console.error('Unhandled promise rejection:', e.reason);
+    // Could send to error tracking service in production
+});
+</script>

@@ -1,0 +1,512 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="breeders-header">
+                <h1>{{ .Title }}</h1>
+                {{ if .Params.description }}
+                <p class="lead">{{ .Params.description }}</p>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Advanced Breeder Search and Filters -->
+            <div class="breeder-filters mb-4">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fa fa-search"></i> Find a Breeder</h5>
+                        <div class="filter-controls">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#advanced-filters">
+                                <i class="fa fa-cog"></i> Advanced
+                            </button>
+                            <div class="view-toggle-group ml-2">
+                                <button type="button" class="btn btn-sm btn-outline-primary view-toggle active" data-view="list">
+                                    <i class="fa fa-list"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-primary view-toggle" data-view="grid">
+                                    <i class="fa fa-th"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Basic Search -->
+                        <div class="row">
+                            <div class="col-md-8">
+                                <label for="breeder-search">Search by Name or Location:</label>
+                                <input type="text" id="breeder-search" class="form-control" placeholder="Enter breeder name, kennel name, or location">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="breeder-sort">Sort By:</label>
+                                <select id="breeder-sort" class="form-control">
+                                    <option value="name">Name (A-Z)</option>
+                                    <option value="location">Location</option>
+                                    <option value="experience">Experience</option>
+                                    <option value="availability">Availability</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Quick Filters -->
+                        <div class="row mt-3">
+                            <div class="col-md-3">
+                                <label for="region-filter">Region:</label>
+                                <select id="region-filter" class="form-control breeder-filter">
+                                    <option value="">All Regions</option>
+                                    <option value="northeast">Northeast</option>
+                                    <option value="southeast">Southeast</option>
+                                    <option value="midwest">Midwest</option>
+                                    <option value="southwest">Southwest</option>
+                                    <option value="west">West</option>
+                                    <option value="northwest">Northwest</option>
+                                    <option value="canada">Canada</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="availability-filter">Availability:</label>
+                                <select id="availability-filter" class="form-control breeder-filter">
+                                    <option value="">All Breeders</option>
+                                    <option value="current-litters">Current Litters</option>
+                                    <option value="planned-litters">Planned Litters</option>
+                                    <option value="accepting-inquiries">Accepting Inquiries</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="specialization-filter">Specialization:</label>
+                                <select id="specialization-filter" class="form-control breeder-filter">
+                                    <option value="">All Specializations</option>
+                                    <option value="conformation">Conformation</option>
+                                    <option value="performance">Performance</option>
+                                    <option value="water-work">Water Work</option>
+                                    <option value="family-companions">Family Companions</option>
+                                    <option value="therapy">Therapy Work</option>
+                                    <option value="hunting">Hunting</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="category-filter">Category:</label>
+                                <select id="category-filter" class="form-control breeder-filter">
+                                    <option value="">All Categories</option>
+                                    <option value="club-members">Club Members</option>
+                                    <option value="akc-breeders">AKC Breeders</option>
+                                    <option value="health-tested">Health Tested</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Filters (Collapsible) -->
+                        <div class="collapse mt-3" id="advanced-filters">
+                            <div class="card card-body bg-light">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label for="price-range-filter">Price Range:</label>
+                                        <select id="price-range-filter" class="form-control breeder-filter">
+                                            <option value="">Any Price Range</option>
+                                            <!-- Options populated dynamically -->
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="experience-filter">Experience:</label>
+                                        <select id="experience-filter" class="form-control breeder-filter">
+                                            <option value="">Any Experience</option>
+                                            <!-- Options populated dynamically -->
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label>Requirements:</label>
+                                        <div class="form-check">
+                                            <input class="form-check-input breeder-checkbox-filter" type="checkbox" id="health-testing-filter">
+                                            <label class="form-check-label" for="health-testing-filter">
+                                                Health Testing Required
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input breeder-checkbox-filter" type="checkbox" id="club-member-filter">
+                                            <label class="form-check-label" for="club-member-filter">
+                                                Club Members Only
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input breeder-checkbox-filter" type="checkbox" id="akc-member-filter">
+                                            <label class="form-check-label" for="akc-member-filter">
+                                                AKC Members Only
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filter Actions -->
+                        <div class="row mt-3">
+                            <div class="col-md-8">
+                                <div class="filter-results">
+                                    <span id="breeder-count" class="text-muted">Loading breeders...</span>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-right">
+                                <button type="button" class="btn btn-secondary btn-sm" id="clear-breeder-filters">
+                                    <i class="fa fa-times"></i> Clear Filters
+                                </button>
+                                <button type="button" class="btn btn-primary btn-sm" id="apply-breeder-filters">
+                                    <i class="fa fa-search"></i> Apply Filters
+                                </button>
+                                <div class="btn-group ml-2">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+                                        <i class="fa fa-download"></i> Export
+                                    </button>
+                                    <div class="dropdown-menu">
+                                        <a class="dropdown-item" href="#" onclick="breederDirectory.exportResults('csv')">
+                                            <i class="fa fa-file-csv"></i> Export as CSV
+                                        </a>
+                                        <a class="dropdown-item" href="#" onclick="breederDirectory.exportResults('json')">
+                                            <i class="fa fa-file-code"></i> Export as JSON
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Breeder Content -->
+            <div class="breeders-content">
+                {{ .Content }}
+            </div>
+
+            <!-- Breeder Directory -->
+            {{ $breeders := where .Site.RegularPages "Type" "breeder" }}
+            {{ $breeders = where $breeders "Draft" false }}
+            
+            {{ if $breeders }}
+            <div class="breeder-directory">
+                <h2><i class="fa fa-users"></i> Breeder Directory</h2>
+                <div class="breeders-list">
+                    {{ range $breeders.ByParam "breeder_name" }}
+                    <div class="breeder-card card mb-4" 
+                         data-name="{{ .Params.breeder_name | lower }}"
+                         data-kennel="{{ .Params.kennel_name | lower }}"
+                         data-location="{{ .Params.location | lower }}"
+                         data-region="{{ delimit .Params.regions "," }}"
+                         data-category="{{ delimit .Params.breeder_categories "," }}"
+                         data-specialization="{{ delimit .Params.specialties "," | lower }}"
+                         data-current-litters="{{ .Params.current_litters }}"
+                         data-planned-litters="{{ .Params.planned_litters }}"
+                         data-accepting-inquiries="{{ .Params.accepting_inquiries }}"
+                         data-health-testing="{{ if .Params.health_testing }}true{{ else }}false{{ end }}"
+                         data-club-member="{{ .Params.club_member }}"
+                         data-akc-member="{{ .Params.akc_member }}"
+                         data-price-range="{{ .Params.puppy_price_range }}"
+                         data-years-breeding="{{ .Params.years_breeding | replaceRE `\D` `` }}">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    {{ if .Params.featured_image }}
+                                    <img src="{{ .Params.featured_image }}" alt="{{ .Params.breeder_name }}" class="breeder-photo img-fluid rounded">
+                                    {{ else }}
+                                    <div class="breeder-placeholder">
+                                        <i class="fa fa-user fa-3x text-muted"></i>
+                                    </div>
+                                    {{ end }}
+                                </div>
+                                <div class="col-md-9">
+                                    <h5 class="card-title">
+                                        <a href="{{ .Permalink }}">{{ .Params.breeder_name }}</a>
+                                        {{ if .Params.kennel_name }}
+                                        <br><small class="text-muted">{{ .Params.kennel_name }}</small>
+                                        {{ end }}
+                                    </h5>
+                                    
+                                    <div class="breeder-info">
+                                        {{ if .Params.location }}
+                                        <p><i class="fa fa-map-marker"></i> {{ .Params.location }}</p>
+                                        {{ end }}
+                                        
+                                        {{ if .Params.years_breeding }}
+                                        <p><i class="fa fa-calendar"></i> {{ .Params.years_breeding }} experience</p>
+                                        {{ end }}
+                                        
+                                        {{ if .Params.breeding_philosophy }}
+                                        <p class="breeding-philosophy">{{ .Params.breeding_philosophy | truncate 150 }}</p>
+                                        {{ end }}
+                                    </div>
+                                    
+                                    <div class="breeder-badges mb-2">
+                                        {{ if .Params.club_member }}
+                                        <span class="badge badge-primary">Club Member</span>
+                                        {{ end }}
+                                        {{ if .Params.akc_member }}
+                                        <span class="badge badge-success">AKC Member</span>
+                                        {{ end }}
+                                        {{ if .Params.health_testing }}
+                                        <span class="badge badge-info">Health Tested</span>
+                                        {{ end }}
+                                        {{ if .Params.current_litters }}
+                                        <span class="badge badge-warning">Current Litters</span>
+                                        {{ end }}
+                                        {{ if .Params.planned_litters }}
+                                        <span class="badge badge-secondary">Planned Litters</span>
+                                        {{ end }}
+                                    </div>
+                                    
+                                    <div class="breeder-status">
+                                        <div class="availability-status mb-2">
+                                            {{ if .Params.current_litters }}
+                                            <span class="status-available"><i class="fa fa-check-circle text-success"></i> Puppies Available Now</span>
+                                            {{ else if .Params.planned_litters }}
+                                            <span class="status-planned"><i class="fa fa-calendar text-info"></i> Litters Planned</span>
+                                            {{ else if .Params.accepting_inquiries }}
+                                            <span class="status-inquiries"><i class="fa fa-envelope text-warning"></i> Accepting Inquiries</span>
+                                            {{ else }}
+                                            <span class="status-unavailable"><i class="fa fa-times-circle text-muted"></i> Not Available</span>
+                                            {{ end }}
+                                        </div>
+                                        
+                                        <div class="breeder-details">
+                                            {{ if .Params.puppy_price_range }}
+                                            <span class="price-range"><i class="fa fa-dollar"></i> {{ .Params.puppy_price_range }}</span>
+                                            {{ end }}
+                                            {{ if .Params.next_litter_expected }}
+                                            <span class="next-litter ml-2"><i class="fa fa-clock-o"></i> Next: {{ .Params.next_litter_expected }}</span>
+                                            {{ end }}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="breeder-actions mt-2">
+                                        <a href="{{ .Permalink }}" class="btn btn-primary btn-sm">View Details</a>
+                                        {{ if .Params.website }}
+                                        <a href="{{ .Params.website }}" class="btn btn-outline-secondary btn-sm" target="_blank">Website</a>
+                                        {{ end }}
+                                        {{ if and .Params.accepting_inquiries .Params.contact_email }}
+                                        <a href="mailto:{{ .Params.contact_email }}" class="btn btn-success btn-sm">Contact</a>
+                                        {{ end }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{ end }}
+                </div>
+            </div>
+            {{ else }}
+            <div class="no-breeders">
+                <div class="alert alert-info">
+                    <h4>No Breeders Listed</h4>
+                    <p>We are currently updating our breeder directory. Please check back soon or contact us for breeder referrals.</p>
+                </div>
+            </div>
+            {{ end }}
+
+            <!-- Breeder Guidelines Link -->
+            <div class="breeder-guidelines mt-5">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5>Interested in Becoming a Listed Breeder?</h5>
+                        <p>Review our breeding guidelines and code of ethics to learn about our requirements for directory listing.</p>
+                        <a href="/breeders/guidelines/" class="btn btn-primary">View Breeding Guidelines</a>
+                        <a href="/contact/" class="btn btn-outline-secondary">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <!-- Breeders Sidebar -->
+            <div class="breeders-sidebar">
+                <!-- Quick Stats -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Directory Statistics</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ $totalBreeders := len $breeders }}
+                        {{ $clubMembers := len (where $breeders "Params.club_member" true) }}
+                        {{ $acceptingInquiries := len (where $breeders "Params.accepting_inquiries" true) }}
+                        {{ $currentLitters := len (where $breeders "Params.current_litters" true) }}
+                        
+                        <div class="stat-item">
+                            <span class="stat-number">{{ $totalBreeders }}</span>
+                            <span class="stat-label">Total Breeders</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">{{ $clubMembers }}</span>
+                            <span class="stat-label">Club Members</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">{{ $acceptingInquiries }}</span>
+                            <span class="stat-label">Accepting Inquiries</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">{{ $currentLitters }}</span>
+                            <span class="stat-label">Current Litters</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Puppy Buyer Resources -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Puppy Buyer Resources</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="/breeders/guidelines/" class="btn btn-outline-primary btn-sm">Breeding Guidelines</a>
+                            <a href="/health/testing/" class="btn btn-outline-info btn-sm">Health Testing Info</a>
+                            <a href="/breed/characteristics/" class="btn btn-outline-secondary btn-sm">Breed Information</a>
+                            <a href="/training/basic/" class="btn btn-outline-success btn-sm">Puppy Training</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regional Breakdown -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Breeders by Region</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ range .Site.Taxonomies.regions }}
+                        <div class="mb-2">
+                            <a href="{{ .Page.Permalink }}" class="d-flex justify-content-between">
+                                <span>{{ .Page.Title | title }}</span>
+                                <span class="badge badge-secondary">{{ .Count }}</span>
+                            </a>
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+
+                <!-- Important Notice -->
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h5><i class="fa fa-exclamation-triangle"></i> Important Notice</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Buyer Beware:</strong> Always research breeders thoroughly. Verify health testing, visit facilities, and ask for references.</p>
+                        <p><small>The Spanish Water Dog Club of America does not guarantee or endorse any breeder listings.</small></p>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Need Help?</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Looking for breeder referrals or have questions about finding a puppy?</p>
+                        <div class="d-grid">
+                            <a href="/contact/" class="btn btn-outline-primary">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Breeder Directory Styles -->
+<style>
+.breeder-filters .card-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.view-toggle-group {
+    display: inline-flex;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.view-toggle {
+    border-radius: 0 !important;
+    border-right: none;
+}
+
+.view-toggle:last-child {
+    border-right: 1px solid #dee2e6;
+}
+
+.view-toggle.active {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+
+.availability-status {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.status-available {
+    color: #28a745;
+}
+
+.status-planned {
+    color: #17a2b8;
+}
+
+.status-inquiries {
+    color: #ffc107;
+}
+
+.status-unavailable {
+    color: #6c757d;
+}
+
+.breeder-details {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.price-range, .next-litter {
+    display: inline-block;
+    margin-right: 1rem;
+}
+
+.breeders-list.view-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+}
+
+.breeders-list.view-grid .breeder-card {
+    margin-bottom: 0;
+    height: fit-content;
+}
+
+.filter-results {
+    font-size: 0.9rem;
+    padding: 0.5rem 0;
+}
+
+#no-breeders-message {
+    margin: 2rem 0;
+}
+
+.breeder-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .view-toggle-group {
+        margin-top: 0.5rem;
+    }
+    
+    .breeders-list.view-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .filter-controls {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+}
+</style>
+
+<!-- Enhanced Breeder Directory JavaScript -->
+<script src="/js/breeder-directory.js"></script>
+{{ end }}

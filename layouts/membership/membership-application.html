@@ -1,0 +1,514 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="application-header text-center mb-5">
+                <h1 class="display-4">{{ .Title }}</h1>
+                {{ if .Params.description }}
+                <p class="lead">{{ .Params.description }}</p>
+                {{ end }}
+                
+                <!-- Processing Time Notice -->
+                {{ if .Params.processing_time }}
+                <div class="alert alert-info">
+                    <i class="fa fa-clock-o"></i> <strong>Processing Time:</strong> {{ .Params.processing_time }}
+                </div>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Application Methods -->
+            <div class="application-methods mb-5">
+                <h2><i class="fa fa-clipboard"></i> Application Methods</h2>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border-primary">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fa fa-laptop"></i> Online Application</h5>
+                                <small>Recommended - Faster Processing</small>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled">
+                                    <li><i class="fa fa-check text-success"></i> Instant form validation</li>
+                                    <li><i class="fa fa-check text-success"></i> Secure payment processing</li>
+                                    <li><i class="fa fa-check text-success"></i> Immediate confirmation</li>
+                                    <li><i class="fa fa-check text-success"></i> Faster processing time</li>
+                                </ul>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-primary btn-block" onclick="showOnlineForm()">
+                                    <i class="fa fa-arrow-right"></i> Start Online Application
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fa fa-file-pdf-o"></i> PDF Application</h5>
+                                <small>Traditional Method</small>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled">
+                                    <li><i class="fa fa-download text-info"></i> Download and print form</li>
+                                    <li><i class="fa fa-edit text-info"></i> Complete by hand or digitally</li>
+                                    <li><i class="fa fa-envelope text-info"></i> Mail or email completed form</li>
+                                    <li><i class="fa fa-money text-info"></i> Include payment by check</li>
+                                </ul>
+                            </div>
+                            <div class="card-footer">
+                                {{ if .Params.application_form_url }}
+                                <a href="{{ .Params.application_form_url }}" class="btn btn-outline-primary btn-block" target="_blank">
+                                    <i class="fa fa-download"></i> Download PDF Form
+                                </a>
+                                {{ end }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Membership Types -->
+            {{ if .Params.membership_types }}
+            <div class="membership-types mb-5">
+                <h2><i class="fa fa-users"></i> Choose Your Membership Type</h2>
+                <div class="row">
+                    {{ range .Params.membership_types }}
+                    <div class="col-md-6 mb-4">
+                        <div class="card membership-type-card" data-type="{{ .name }}">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">{{ .name }}</h5>
+                                    <span class="badge badge-primary badge-lg">{{ .price }}</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text">{{ .description }}</p>
+                                <p><strong>Eligibility:</strong> {{ .eligibility }}</p>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-outline-primary btn-sm select-membership" data-type="{{ .name }}" data-price="{{ .price }}">
+                                    Select This Type
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {{ end }}
+                </div>
+            </div>
+            {{ end }}
+
+            <!-- Online Application Form -->
+            <div id="online-application-form" class="online-form" style="display: none;">
+                <h2><i class="fa fa-edit"></i> Online Membership Application</h2>
+                <div class="card">
+                    <div class="card-body">
+                        <form id="membership-application" class="needs-validation" novalidate>
+                            <!-- Membership Type Selection -->
+                            <div class="form-group mb-4">
+                                <label for="membershipType" class="form-label"><strong>Membership Type *</strong></label>
+                                <select class="form-control" id="membershipType" name="membershipType" required>
+                                    <option value="">Select membership type...</option>
+                                    {{ range .Params.membership_types }}
+                                    <option value="{{ .name }}" data-price="{{ .price }}">{{ .name }} - {{ .price }}</option>
+                                    {{ end }}
+                                </select>
+                                <div class="invalid-feedback">Please select a membership type.</div>
+                            </div>
+
+                            <!-- Personal Information -->
+                            <fieldset class="mb-4">
+                                <legend class="h4">Personal Information</legend>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-3">
+                                            <label for="firstName" class="form-label">First Name *</label>
+                                            <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                            <div class="invalid-feedback">Please provide your first name.</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-3">
+                                            <label for="lastName" class="form-label">Last Name *</label>
+                                            <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                            <div class="invalid-feedback">Please provide your last name.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-3">
+                                            <label for="email" class="form-label">Email Address *</label>
+                                            <input type="email" class="form-control" id="email" name="email" required>
+                                            <div class="invalid-feedback">Please provide a valid email address.</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-3">
+                                            <label for="phone" class="form-label">Phone Number *</label>
+                                            <input type="tel" class="form-control" id="phone" name="phone" required>
+                                            <div class="invalid-feedback">Please provide your phone number.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="address" class="form-label">Street Address *</label>
+                                    <input type="text" class="form-control" id="address" name="address" required>
+                                    <div class="invalid-feedback">Please provide your street address.</div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group mb-3">
+                                            <label for="city" class="form-label">City *</label>
+                                            <input type="text" class="form-control" id="city" name="city" required>
+                                            <div class="invalid-feedback">Please provide your city.</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group mb-3">
+                                            <label for="state" class="form-label">State/Province *</label>
+                                            <input type="text" class="form-control" id="state" name="state" required>
+                                            <div class="invalid-feedback">Please provide your state or province.</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group mb-3">
+                                            <label for="zipCode" class="form-label">ZIP/Postal Code *</label>
+                                            <input type="text" class="form-control" id="zipCode" name="zipCode" required>
+                                            <div class="invalid-feedback">Please provide your ZIP or postal code.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="country" class="form-label">Country *</label>
+                                    <select class="form-control" id="country" name="country" required>
+                                        <option value="">Select country...</option>
+                                        <option value="US">United States</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="MX">Mexico</option>
+                                        <option value="OTHER">Other</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select your country.</div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Spanish Water Dog Information -->
+                            <fieldset class="mb-4">
+                                <legend class="h4">Spanish Water Dog Information</legend>
+                                <div class="form-group mb-3">
+                                    <label for="currentOwner" class="form-label">Do you currently own a Spanish Water Dog? *</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="currentOwner" id="currentOwnerYes" value="yes" required>
+                                        <label class="form-check-label" for="currentOwnerYes">Yes</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="currentOwner" id="currentOwnerNo" value="no" required>
+                                        <label class="form-check-label" for="currentOwnerNo">No</label>
+                                    </div>
+                                    <div class="invalid-feedback">Please indicate if you currently own a Spanish Water Dog.</div>
+                                </div>
+                                
+                                <div id="dogDetails" style="display: none;">
+                                    <div class="form-group mb-3">
+                                        <label for="dogName" class="form-label">Dog's Name</label>
+                                        <input type="text" class="form-control" id="dogName" name="dogName">
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group mb-3">
+                                                <label for="dogAge" class="form-label">Age</label>
+                                                <input type="text" class="form-control" id="dogAge" name="dogAge">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group mb-3">
+                                                <label for="dogGender" class="form-label">Gender</label>
+                                                <select class="form-control" id="dogGender" name="dogGender">
+                                                    <option value="">Select...</option>
+                                                    <option value="male">Male</option>
+                                                    <option value="female">Female</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group mb-3">
+                                        <label for="registrationNumber" class="form-label">AKC Registration Number (if applicable)</label>
+                                        <input type="text" class="form-control" id="registrationNumber" name="registrationNumber">
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label for="breedExperience" class="form-label">Previous Spanish Water Dog Experience</label>
+                                    <textarea class="form-control" id="breedExperience" name="breedExperience" rows="3" placeholder="Describe your experience with Spanish Water Dogs..."></textarea>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label for="interests" class="form-label">Areas of Interest (check all that apply)</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="interestConformation" name="interests[]" value="conformation">
+                                        <label class="form-check-label" for="interestConformation">Conformation Shows</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="interestAgility" name="interests[]" value="agility">
+                                        <label class="form-check-label" for="interestAgility">Agility</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="interestObedience" name="interests[]" value="obedience">
+                                        <label class="form-check-label" for="interestObedience">Obedience</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="interestWaterWork" name="interests[]" value="waterwork">
+                                        <label class="form-check-label" for="interestWaterWork">Water Work</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="interestBreeding" name="interests[]" value="breeding">
+                                        <label class="form-check-label" for="interestBreeding">Breeding</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="interestTherapy" name="interests[]" value="therapy">
+                                        <label class="form-check-label" for="interestTherapy">Therapy Work</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Sponsor Information -->
+                            <fieldset class="mb-4">
+                                <legend class="h4">Sponsor Information</legend>
+                                <p class="text-muted">Two current club members must sponsor your application. If you don't know any members, contact us for assistance.</p>
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5>Sponsor 1</h5>
+                                        <div class="form-group mb-3">
+                                            <label for="sponsor1Name" class="form-label">Name *</label>
+                                            <input type="text" class="form-control" id="sponsor1Name" name="sponsor1Name" required>
+                                            <div class="invalid-feedback">Please provide sponsor 1's name.</div>
+                                        </div>
+                                        <div class="form-group mb-3">
+                                            <label for="sponsor1Email" class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="sponsor1Email" name="sponsor1Email">
+                                        </div>
+                                        <div class="form-group mb-3">
+                                            <label for="sponsor1Phone" class="form-label">Phone</label>
+                                            <input type="tel" class="form-control" id="sponsor1Phone" name="sponsor1Phone">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5>Sponsor 2</h5>
+                                        <div class="form-group mb-3">
+                                            <label for="sponsor2Name" class="form-label">Name *</label>
+                                            <input type="text" class="form-control" id="sponsor2Name" name="sponsor2Name" required>
+                                            <div class="invalid-feedback">Please provide sponsor 2's name.</div>
+                                        </div>
+                                        <div class="form-group mb-3">
+                                            <label for="sponsor2Email" class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="sponsor2Email" name="sponsor2Email">
+                                        </div>
+                                        <div class="form-group mb-3">
+                                            <label for="sponsor2Phone" class="form-label">Phone</label>
+                                            <input type="tel" class="form-control" id="sponsor2Phone" name="sponsor2Phone">
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Code of Ethics Agreement -->
+                            <fieldset class="mb-4">
+                                <legend class="h4">Code of Ethics Agreement</legend>
+                                <div class="form-group mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="ethicsAgreement" name="ethicsAgreement" required>
+                                        <label class="form-check-label" for="ethicsAgreement">
+                                            I agree to abide by the Spanish Water Dog Club of America Code of Ethics *
+                                        </label>
+                                        <div class="invalid-feedback">You must agree to the Code of Ethics to proceed.</div>
+                                    </div>
+                                    <small class="form-text text-muted">
+                                        <a href="/resources/code-of-ethics/" target="_blank">Read the Code of Ethics</a>
+                                    </small>
+                                </div>
+                            </fieldset>
+
+                            <!-- Payment Information -->
+                            <fieldset class="mb-4">
+                                <legend class="h4">Payment Information</legend>
+                                <div id="payment-summary" class="alert alert-info">
+                                    <strong>Selected Membership:</strong> <span id="selected-type">Please select a membership type</span><br>
+                                    <strong>Annual Dues:</strong> <span id="selected-price">$0</span>
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label for="paymentMethod" class="form-label">Payment Method *</label>
+                                    <select class="form-control" id="paymentMethod" name="paymentMethod" required>
+                                        <option value="">Select payment method...</option>
+                                        {{ range .Params.payment_methods }}
+                                        <option value="{{ . }}">{{ . }}</option>
+                                        {{ end }}
+                                    </select>
+                                    <div class="invalid-feedback">Please select a payment method.</div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Submit Button -->
+                            <div class="form-group text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fa fa-paper-plane"></i> Submit Application
+                                </button>
+                                <p class="text-muted mt-2">
+                                    <small>By submitting this application, you agree to our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms of Service</a>.</small>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="application-content">
+                {{ .Content }}
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <div class="application-sidebar">
+                <!-- Application Status -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fa fa-info-circle"></i> Application Info</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ if .Params.processing_time }}
+                        <p><strong>Processing Time:</strong> {{ .Params.processing_time }}</p>
+                        {{ end }}
+                        <p><strong>Application Fee:</strong> None</p>
+                        <p><strong>Sponsors Required:</strong> 2 current members</p>
+                        <p><strong>Age Requirement:</strong> Varies by type</p>
+                    </div>
+                </div>
+
+                <!-- Required Documents -->
+                {{ if .Params.required_documents }}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fa fa-file-text"></i> Required Documents</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            {{ range .Params.required_documents }}
+                            <li><i class="fa fa-check text-success"></i> {{ . }}</li>
+                            {{ end }}
+                        </ul>
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Contact Information -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fa fa-envelope"></i> Need Help?</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Questions about the application process?</p>
+                        {{ if .Params.contact_email }}
+                        <p><i class="fa fa-envelope"></i> <a href="mailto:{{ .Params.contact_email }}">{{ .Params.contact_email }}</a></p>
+                        {{ end }}
+                        {{ if .Params.contact_phone }}
+                        <p><i class="fa fa-phone"></i> {{ .Params.contact_phone }}</p>
+                        {{ end }}
+                        <div class="d-grid">
+                            <a href="/contact/" class="btn btn-outline-primary">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Application Tips -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fa fa-lightbulb-o"></i> Application Tips</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li><i class="fa fa-check text-success"></i> Complete all required fields</li>
+                            <li><i class="fa fa-check text-success"></i> Have sponsor information ready</li>
+                            <li><i class="fa fa-check text-success"></i> Read the Code of Ethics</li>
+                            <li><i class="fa fa-check text-success"></i> Double-check contact information</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Show online application form
+function showOnlineForm() {
+    document.getElementById('online-application-form').style.display = 'block';
+    document.getElementById('online-application-form').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Handle membership type selection
+document.addEventListener('DOMContentLoaded', function() {
+    // Membership type selection from cards
+    document.querySelectorAll('.select-membership').forEach(button => {
+        button.addEventListener('click', function() {
+            const type = this.dataset.type;
+            const price = this.dataset.price;
+            
+            // Update form
+            document.getElementById('membershipType').value = type;
+            document.getElementById('selected-type').textContent = type;
+            document.getElementById('selected-price').textContent = price;
+            
+            // Show form
+            showOnlineForm();
+            
+            // Update card selection
+            document.querySelectorAll('.membership-type-card').forEach(card => {
+                card.classList.remove('border-primary');
+            });
+            this.closest('.membership-type-card').classList.add('border-primary');
+        });
+    });
+
+    // Membership type dropdown change
+    document.getElementById('membershipType').addEventListener('change', function() {
+        const selectedOption = this.options[this.selectedIndex];
+        const type = selectedOption.value;
+        const price = selectedOption.dataset.price;
+        
+        document.getElementById('selected-type').textContent = type || 'Please select a membership type';
+        document.getElementById('selected-price').textContent = price || '$0';
+    });
+
+    // Show/hide dog details based on ownership
+    document.querySelectorAll('input[name="currentOwner"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const dogDetails = document.getElementById('dogDetails');
+            if (this.value === 'yes') {
+                dogDetails.style.display = 'block';
+            } else {
+                dogDetails.style.display = 'none';
+            }
+        });
+    });
+
+    // Form validation
+    document.getElementById('membership-application').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (this.checkValidity()) {
+            // Here you would normally submit the form to your backend
+            alert('Thank you for your application! You will receive a confirmation email shortly.');
+        } else {
+            this.classList.add('was-validated');
+        }
+    });
+});
+</script>
+{{ end }}

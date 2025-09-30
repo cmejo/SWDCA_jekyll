@@ -1,0 +1,71 @@
+{{ if default true .Site.Params.CarouselHomepage.enable }}
+{{ if isset .Site.Data "carousel" }}
+{{ if gt (len .Site.Data.carousel) 0 }}
+<section class="hero-section" role="banner" aria-label="Featured content carousel">
+    <div class="home-carousel">
+        <div class="dark-mask"></div>
+        <div class="container">
+            <div class="homepage owl-carousel"
+                data-autoplay="{{ default true .Site.Params.CarouselHomepage.auto_play }}"
+                data-slide-speed="{{ default 2000 .Site.Params.CarouselHomepage.slide_speed }}"
+                data-pagination-speed="{{ default 1000 .Site.Params.CarouselHomepage.pagination_speed }}"
+                role="region"
+                aria-label="Spanish Water Dog Club featured content"
+                aria-live="polite">
+                {{ range $index, $slide := sort .Site.Data.carousel "weight" }}
+                <div class="item" role="group" aria-label="Slide {{ add $index 1 }} of {{ len (sort $.Site.Data.carousel "weight") }}">
+                    {{ if .href }}
+                    <a href="{{ .href }}" target="_blank" title="{{ .title | safeHTML }}" aria-label="Learn more about {{ .title | plainify }}">
+                    {{ end }}
+                        <div class="row">
+                            <div class="col-sm-5 right">
+                                <h1 class="carousel-title">{{ .title | safeHTML }}</h1>
+                                <div class="carousel-description">
+                                  {{ .description | safeHTML }}
+                                </div>
+                                {{ if .button_text }}
+                                <div class="carousel-cta">
+                                  {{ if .href }}
+                                  <span class="btn btn-template-main btn-lg" role="button">{{ .button_text }}</span>
+                                  {{ else }}
+                                  <a href="{{ .button_link | default "#" }}" class="btn btn-template-main btn-lg" aria-label="{{ .button_text }} - {{ .title | plainify }}">{{ .button_text }}</a>
+                                  {{ end }}
+                                </div>
+                                {{ end }}
+                            </div>
+                            <div class="col-sm-7">
+                                <img class="img-responsive carousel-image" 
+                                     src="{{ .image }}" 
+                                     alt="{{ .image_alt | default (printf "Spanish Water Dog - %s" (.title | plainify)) }}"
+                                     loading="lazy">
+                            </div>
+                        </div>
+                    {{ if .href }}
+                    </a>
+                    {{ end }}
+                </div>
+                {{ end }}
+            </div>
+            <!-- /.project owl-slider -->
+            
+            <!-- Carousel controls for accessibility -->
+            <div class="carousel-controls" role="group" aria-label="Carousel controls">
+                <button class="carousel-control prev" aria-label="Previous slide" type="button">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                    <span class="sr-only">Previous slide</span>
+                </button>
+                <button class="carousel-control next" aria-label="Next slide" type="button">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    <span class="sr-only">Next slide</span>
+                </button>
+                <button class="carousel-control pause" aria-label="Pause carousel" type="button">
+                    <i class="fas fa-pause" aria-hidden="true"></i>
+                    <span class="sr-only">Pause carousel</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+{{ end }}
+{{ end }}
+{{ end }}

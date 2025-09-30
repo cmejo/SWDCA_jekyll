@@ -1,0 +1,333 @@
+{{/* Enhanced SEO Meta Tags and Structured Data */}}
+
+{{/* Basic SEO Meta Tags */}}
+{{ $title := .Title }}
+{{ $description := .Description | default .Site.Params.defaultDescription }}
+{{ $keywords := .Site.Params.defaultKeywords | default (slice) }}
+
+{{/* Enhance keywords with page-specific tags */}}
+{{ if .Params.tags }}
+  {{ $keywords = $keywords | append .Params.tags }}
+{{ end }}
+{{ if .Params.keywords }}
+  {{ $keywords = $keywords | append .Params.keywords }}
+{{ end }}
+
+{{/* Page-specific title optimization */}}
+{{ $separator := " | " }}
+{{ if and .Site.Params.seo .Site.Params.seo.title_separator }}
+  {{ $separator = .Site.Params.seo.title_separator }}
+{{ end }}
+{{ if .IsHome }}
+  {{ $title = printf "%s - %s" .Site.Title .Site.Params.defaultDescription }}
+{{ else if eq .Kind "section" }}
+  {{ $title = printf "%s%s%s" .Title $separator .Site.Title }}
+{{ else if eq .Kind "page" }}
+  {{ $title = printf "%s%s%s" .Title $separator .Site.Title }}
+{{ else }}
+  {{ $title = printf "%s%s%s" .Title $separator .Site.Title }}
+{{ end }}
+
+{{/* Enhanced meta description */}}
+{{ if .Summary }}
+  {{ $description = .Summary | plainify | truncate 160 }}
+{{ else if .Params.description }}
+  {{ $description = .Params.description | plainify | truncate 160 }}
+{{ else if .Content }}
+  {{ $description = .Content | plainify | truncate 160 }}
+{{ end }}
+
+{{/* Canonical URL */}}
+<link rel="canonical" href="{{ .Permalink }}">
+
+{{/* Enhanced meta tags */}}
+<meta name="description" content="{{ $description }}">
+{{ if $keywords }}
+<meta name="keywords" content="{{ delimit (uniq $keywords) ", " }}">
+{{ end }}
+<meta name="author" content="{{ .Params.author | default .Site.Params.author }}">
+<meta name="robots" content="{{ .Params.robots | default "index, follow" }}">
+<meta name="revisit-after" content="7 days">
+<meta name="rating" content="general">
+<meta name="distribution" content="global">
+
+{{/* Language and locale */}}
+<meta name="language" content="{{ .Site.LanguageCode }}">
+<meta http-equiv="content-language" content="{{ .Site.LanguageCode }}">
+
+{{/* Enhanced Open Graph tags */}}
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:type" content="{{ if eq .Kind "page" }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:locale" content="{{ replace .Site.LanguageCode "-" "_" }}">
+
+{{/* Open Graph image */}}
+{{ $ogImage := .Site.Params.opengraph.default_image }}
+{{ if .Params.image }}
+  {{ $ogImage = .Params.image }}
+{{ else if .Params.banner }}
+  {{ $ogImage = .Params.banner }}
+{{ end }}
+{{ if $ogImage }}
+<meta property="og:image" content="{{ $ogImage | absURL }}">
+<meta property="og:image:width" content="{{ .Site.Params.opengraph.image_width | default 1200 }}">
+<meta property="og:image:height" content="{{ .Site.Params.opengraph.image_height | default 630 }}">
+<meta property="og:image:alt" content="{{ .Params.image_alt | default .Site.Params.opengraph.image_alt }}">
+{{ end }}
+
+{{/* Article-specific Open Graph tags */}}
+{{ if eq .Kind "page" }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{ if .Lastmod }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{ end }}
+{{ if .Params.author }}
+<meta property="article:author" content="{{ .Params.author }}">
+{{ end }}
+{{ range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{ end }}
+{{ if .Params.categories }}
+<meta property="article:section" content="{{ index .Params.categories 0 }}">
+{{ end }}
+{{ end }}
+
+{{/* Enhanced Twitter Card tags */}}
+<meta name="twitter:card" content="summary_large_image">
+{{ if .Site.Params.twitter_site }}
+<meta name="twitter:site" content="{{ if hasPrefix .Site.Params.twitter_site "@" }}{{ .Site.Params.twitter_site }}{{ else }}@{{ .Site.Params.twitter_site }}{{ end }}">
+{{ end }}
+{{ if .Site.Params.twitter_creator }}
+<meta name="twitter:creator" content="{{ if hasPrefix .Site.Params.twitter_creator "@" }}{{ .Site.Params.twitter_creator }}{{ else }}@{{ .Site.Params.twitter_creator }}{{ end }}">
+{{ end }}
+<meta name="twitter:title" content="{{ $title | truncate 70 }}">
+<meta name="twitter:description" content="{{ $description | truncate 200 }}">
+{{ if $ogImage }}
+<meta name="twitter:image" content="{{ $ogImage | absURL }}">
+<meta name="twitter:image:alt" content="{{ .Params.image_alt | default .Site.Params.opengraph.image_alt }}">
+{{ end }}
+
+{{/* Additional SEO meta tags */}}
+{{ if .Date }}
+<meta name="date" content="{{ .Date.Format "2006-01-02" }}">
+{{ end }}
+{{ if .Lastmod }}
+<meta name="last-modified" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{ end }}
+
+{{/* Breadcrumb structured data */}}
+{{ if and (not .IsHome) .Site.Params.enable_breadcrumbs }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ .Site.BaseURL }}"
+    }
+    {{ $sections := split (trim .RelPermalink "/") "/" }}
+    {{ $currentPath := "" }}
+    {{ range $index, $section := $sections }}
+      {{ $currentPath = printf "%s/%s" $currentPath $section }}
+      {{ $sectionPage := $.Site.GetPage $currentPath }}
+      {{ if $sectionPage }}
+    ,{
+      "@type": "ListItem",
+      "position": {{ add $index 2 }},
+      "name": "{{ $sectionPage.Title }}",
+      "item": "{{ $sectionPage.Permalink }}"
+    }
+      {{ end }}
+    {{ end }}
+  ]
+}
+</script>
+{{ end }}
+
+{{/* Organization structured data (for home page) */}}
+{{ if .IsHome }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "{{ .Site.Params.organization.name }}",
+  "legalName": "{{ .Site.Params.organization.legal_name }}",
+  "alternateName": "{{ .Site.Params.organization.alternate_name }}",
+  "url": "{{ .Site.BaseURL }}",
+  "logo": "{{ .Site.Params.organization.logo }}",
+  "foundingDate": "{{ .Site.Params.organization.founding_date }}",
+  "description": "{{ .Site.Params.organization.description }}",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "{{ .Site.Params.organization.contact_type }}",
+    "areaServed": "{{ .Site.Params.organization.area_served }}",
+    "telephone": "{{ .Site.Params.organization.telephone }}",
+    "email": "{{ .Site.Params.organization.email }}"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{ .Site.Params.organization.address.street_address }}",
+    "addressLocality": "{{ .Site.Params.organization.address.address_locality }}",
+    "addressRegion": "{{ .Site.Params.organization.address.address_region }}",
+    "postalCode": "{{ .Site.Params.organization.address.postal_code }}",
+    "addressCountry": "{{ .Site.Params.organization.address.address_country }}"
+  },
+  "sameAs": [
+    {{ range $index, $social := .Site.Params.organization.same_as }}
+    {{ if $index }},{{ end }}"{{ $social }}"
+    {{ end }}
+  ],
+  "memberOf": [
+    {{ range $index, $member := .Site.Params.organization.member_of }}
+    {{ if $index }},{{ end }}{
+      "@type": "Organization",
+      "name": "{{ $member.name }}",
+      "url": "{{ $member.url }}"
+    }
+    {{ end }}
+  ],
+  "knowsAbout": [
+    {{ range $index, $topic := .Site.Params.organization.knows_about }}
+    {{ if $index }},{{ end }}"{{ $topic }}"
+    {{ end }}
+  ]
+}
+</script>
+{{ end }}
+
+{{/* Website structured data */}}
+{{ if .IsHome }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ .Site.Title }}",
+  "url": "{{ .Site.BaseURL }}",
+  "description": "{{ .Site.Params.defaultDescription }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ .Site.Params.organization.name }}",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "{{ .Site.Params.organization.logo }}"
+    }
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "{{ .Site.BaseURL }}search?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+{{ end }}
+
+{{/* Article structured data for blog posts and pages */}}
+{{ if and (eq .Kind "page") (not .IsHome) }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ .Title }}",
+  "description": "{{ $description }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ .Params.author | default .Site.Params.author }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ .Site.Params.organization.name }}",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "{{ .Site.Params.organization.logo }}"
+    }
+  },
+  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
+  {{ if .Lastmod }}
+  "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
+  {{ end }}
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ .Permalink }}"
+  },
+  {{ if $ogImage }}
+  "image": {
+    "@type": "ImageObject",
+    "url": "{{ $ogImage | absURL }}",
+    "width": {{ .Site.Params.opengraph.image_width | default 1200 }},
+    "height": {{ .Site.Params.opengraph.image_height | default 630 }}
+  },
+  {{ end }}
+  "url": "{{ .Permalink }}"
+}
+</script>
+{{ end }}
+
+{{/* Event structured data */}}
+{{ if eq .Type "events" }}
+{{ if .Params.event_date }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "{{ .Title }}",
+  "description": "{{ $description }}",
+  "startDate": "{{ .Params.event_date }}",
+  {{ if .Params.end_date }}
+  "endDate": "{{ .Params.end_date }}",
+  {{ end }}
+  {{ if .Params.location }}
+  "location": {
+    "@type": "Place",
+    "name": "{{ .Params.location }}",
+    {{ if .Params.address }}
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ .Params.address }}"
+    }
+    {{ end }}
+  },
+  {{ end }}
+  "organizer": {
+    "@type": "Organization",
+    "name": "{{ .Site.Params.organization.name }}",
+    "url": "{{ .Site.BaseURL }}"
+  },
+  "url": "{{ .Permalink }}",
+  {{ if $ogImage }}
+  "image": "{{ $ogImage | absURL }}",
+  {{ end }}
+  "eventStatus": "https://schema.org/EventScheduled"
+}
+</script>
+{{ end }}
+{{ end }}
+
+{{/* FAQ structured data for relevant pages */}}
+{{ if .Params.faq }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {{ range $index, $faq := .Params.faq }}
+    {{ if $index }},{{ end }}{
+      "@type": "Question",
+      "name": "{{ $faq.question }}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{{ $faq.answer | markdownify | plainify }}"
+      }
+    }
+    {{ end }}
+  ]
+}
+</script>
+{{ end }}

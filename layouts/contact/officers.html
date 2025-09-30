@@ -1,0 +1,127 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="heading">
+                <h1>{{ .Title }}</h1>
+                {{ if .Params.description }}
+                <p class="lead">{{ .Params.description }}</p>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="content">
+                {{ .Content }}
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <!-- Quick Contact Directory -->
+            <div class="officers-sidebar">
+                <div class="quick-contact-box">
+                    <h3>Quick Contact Directory</h3>
+                    
+                    <div class="contact-category">
+                        <h4>Executive Board</h4>
+                        <ul class="contact-list">
+                            <li>
+                                <strong>President</strong><br>
+                                <a href="mailto:president@swdclub.org">president@swdclub.org</a>
+                            </li>
+                            <li>
+                                <strong>Vice President</strong><br>
+                                <a href="mailto:vicepresident@swdclub.org">vicepresident@swdclub.org</a>
+                            </li>
+                            <li>
+                                <strong>Secretary</strong><br>
+                                <a href="mailto:secretary@swdclub.org">secretary@swdclub.org</a>
+                            </li>
+                            <li>
+                                <strong>Treasurer</strong><br>
+                                <a href="mailto:treasurer@swdclub.org">treasurer@swdclub.org</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="contact-category">
+                        <h4>Committee Chairs</h4>
+                        <ul class="contact-list">
+                            <li>
+                                <strong>Membership</strong><br>
+                                <a href="mailto:membership@swdclub.org">membership@swdclub.org</a>
+                            </li>
+                            <li>
+                                <strong>Health</strong><br>
+                                <a href="mailto:health@swdclub.org">health@swdclub.org</a>
+                            </li>
+                            <li>
+                                <strong>Education</strong><br>
+                                <a href="mailto:education@swdclub.org">education@swdclub.org</a>
+                            </li>
+                            <li>
+                                <strong>Shows</strong><br>
+                                <a href="mailto:shows@swdclub.org">shows@swdclub.org</a>
+                            </li>
+                            <li>
+                                <strong>Rescue</strong><br>
+                                <a href="mailto:rescue@swdclub.org">rescue@swdclub.org</a>
+                            </li>
+                            <li>
+                                <strong>Breeders</strong><br>
+                                <a href="mailto:breeders@swdclub.org">breeders@swdclub.org</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="contact-category">
+                        <h4>Regional Coordinators</h4>
+                        <ul class="contact-list">
+                            <li>
+                                <strong>Northeast</strong><br>
+                                <a href="mailto:northeast@swdclub.org">northeast@swdclub.org</a>
+                            </li>
+                            <li>
+                                <strong>Southeast</strong><br>
+                                <a href="mailto:southeast@swdclub.org">southeast@swdclub.org</a>
+                            </li>
+                            <li>
+                                <strong>Midwest</strong><br>
+                                <a href="mailto:midwest@swdclub.org">midwest@swdclub.org</a>
+                            </li>
+                            <li>
+                                <strong>Southwest</strong><br>
+                                <a href="mailto:southwest@swdclub.org">southwest@swdclub.org</a>
+                            </li>
+                            <li>
+                                <strong>West</strong><br>
+                                <a href="mailto:west@swdclub.org">west@swdclub.org</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Volunteer Opportunities -->
+                <div class="volunteer-box">
+                    <h3>Get Involved</h3>
+                    <p>Interested in volunteering? We're always looking for dedicated members to help with club activities.</p>
+                    <a href="/contact/" class="btn btn-primary btn-sm">Contact Us About Volunteering</a>
+                </div>
+
+                <!-- Meeting Information -->
+                <div class="meeting-info-box">
+                    <h3>Next Meeting</h3>
+                    <div class="meeting-details">
+                        <p><strong>Date:</strong> Second Saturday of the month</p>
+                        <p><strong>Time:</strong> 10:00 AM - 12:00 PM ET</p>
+                        <p><strong>Format:</strong> Hybrid (in-person & virtual)</p>
+                        <a href="/contact/meetings/" class="btn btn-outline-primary btn-sm">Meeting Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{ end }}

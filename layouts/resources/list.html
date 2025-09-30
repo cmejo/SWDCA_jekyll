@@ -1,0 +1,272 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box">
+                <h1>{{ .Title }}</h1>
+                {{ .Content }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Resource Categories Grid -->
+    <div class="row">
+        {{ range .Pages.ByWeight }}
+        <div class="col-md-6 col-lg-4">
+            <div class="box resource-category">
+                <div class="resource-type-badge">
+                    {{ with .Params.resource_categories }}
+                    {{ range first 1 . }}
+                    <span class="badge badge-{{ . }}">{{ . | title }}</span>
+                    {{ end }}
+                    {{ end }}
+                </div>
+                <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+                <p>{{ .Description }}</p>
+                
+                {{ with .Params.topics }}
+                <div class="resource-topics">
+                    <strong>Topics:</strong>
+                    {{ range first 3 . }}
+                    <span class="topic-tag">{{ . | title }}</span>
+                    {{ end }}
+                </div>
+                {{ end }}
+                
+                <a href="{{ .Permalink }}" class="btn btn-template-main">Explore Resources</a>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+
+    <!-- Quick Access Section -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box quick-access">
+                <h2>Quick Access Resources</h2>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="quick-access-item">
+                            <h4><i class="fa fa-download"></i> Popular Downloads</h4>
+                            <ul>
+                                <li><a href="/downloads/new-owner-guide.pdf">New Owner Guide</a></li>
+                                <li><a href="/downloads/health-testing-checklist.pdf">Health Testing Checklist</a></li>
+                                <li><a href="/downloads/basic-training-guide.pdf">Basic Training Guide</a></li>
+                                <li><a href="/downloads/grooming-guide.pdf">Grooming Guide</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="quick-access-item">
+                            <h4><i class="fa fa-forms"></i> Essential Forms</h4>
+                            <ul>
+                                <li><a href="/downloads/membership-application.pdf">Membership Application</a></li>
+                                <li><a href="/downloads/health-record-template.pdf">Health Records</a></li>
+                                <li><a href="/downloads/training-tracker.pdf">Training Tracker</a></li>
+                                <li><a href="/downloads/emergency-contact-card.pdf">Emergency Contacts</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="quick-access-item">
+                            <h4><i class="fa fa-external-link"></i> Important Links</h4>
+                            <ul>
+                                <li><a href="https://www.ofa.org" target="_blank">OFA Health Database</a></li>
+                                <li><a href="https://www.akc.org" target="_blank">American Kennel Club</a></li>
+                                <li><a href="https://www.aspca.org/pet-care/animal-poison-control" target="_blank">Poison Control</a></li>
+                                <li><a href="https://www.akcreunite.org" target="_blank">Lost Pet Recovery</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="quick-access-item">
+                            <h4><i class="fa fa-phone"></i> Emergency Contacts</h4>
+                            <ul>
+                                <li><strong>Poison Control:</strong><br>(888) 426-4435</li>
+                                <li><strong>Pet Poison Helpline:</strong><br>(855) 764-7661</li>
+                                <li><strong>Club Emergency:</strong><br>emergency@swdclub.org</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Resources -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box featured-resources">
+                <h2>Featured Resources</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="featured-item">
+                            <h4>New Owner Package</h4>
+                            <p>Complete starter package for new Spanish Water Dog owners including care guides, training tips, and health information.</p>
+                            <a href="/resources/educational/#new-owner-education-package" class="btn btn-sm btn-template-main">Get Started</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="featured-item">
+                            <h4>Breeder Resources</h4>
+                            <p>Comprehensive breeding guides, health testing information, and ethical breeding practices for responsible breeders.</p>
+                            <a href="/resources/educational/#breeding-education" class="btn btn-sm btn-template-main">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="featured-item">
+                            <h4>Training Video Series</h4>
+                            <p>Step-by-step video training guides covering basic obedience, specialized skills, and breed-specific activities.</p>
+                            <a href="/resources/educational/#foundation-training-series" class="btn btn-sm btn-template-main">Watch Now</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="featured-item">
+                            <h4>Health Testing Guide</h4>
+                            <p>Complete guide to health testing requirements, procedures, and result interpretation for Spanish Water Dogs.</p>
+                            <a href="/resources/educational/#health-testing-education" class="btn btn-sm btn-template-main">Read Guide</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.resource-category {
+    position: relative;
+    margin-bottom: 30px;
+    min-height: 280px;
+}
+
+.resource-type-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.badge-documents {
+    background-color: #007bff;
+}
+
+.badge-publications {
+    background-color: #6f42c1;
+}
+
+.badge-educational {
+    background-color: #28a745;
+}
+
+.badge-links {
+    background-color: #fd7e14;
+}
+
+.badge-forms {
+    background-color: #20c997;
+}
+
+.resource-category h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.resource-topics {
+    margin: 15px 0;
+}
+
+.topic-tag {
+    display: inline-block;
+    background-color: #f8f9fa;
+    color: #495057;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 0.85em;
+    margin-right: 5px;
+    margin-bottom: 3px;
+}
+
+.resource-category .btn {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+}
+
+.quick-access {
+    background-color: #f8f9fa;
+    border-left: 4px solid #007bff;
+}
+
+.quick-access-item {
+    margin-bottom: 20px;
+}
+
+.quick-access-item h4 {
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.quick-access-item i {
+    margin-right: 8px;
+}
+
+.quick-access-item ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.quick-access-item li {
+    margin-bottom: 8px;
+    padding-left: 15px;
+    position: relative;
+}
+
+.quick-access-item li:before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: #007bff;
+}
+
+.featured-resources {
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+}
+
+.featured-item {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    height: 100%;
+}
+
+.featured-item h4 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.featured-item p {
+    margin-bottom: 15px;
+    color: #666;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .resource-category {
+        min-height: auto;
+    }
+    
+    .resource-category .btn {
+        position: static;
+        margin-top: 15px;
+    }
+    
+    .quick-access-item {
+        margin-bottom: 30px;
+    }
+}
+</style>
+{{ end }}

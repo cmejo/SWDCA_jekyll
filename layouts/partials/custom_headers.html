@@ -1,0 +1,135 @@
+<!-- Performance Optimization Head Elements -->
+{{ partial "performance-head.html" . }}
+
+<!-- Enhanced SEO Meta Tags and Structured Data -->
+{{ partial "seo.html" . }}
+
+<!-- Advanced SEO Optimization Features -->
+{{ partial "seo-optimization.html" . }}
+
+<!-- Advanced Structured Data (JSON-LD) -->
+{{ partial "structured-data.html" . }}
+
+<!-- Mobile-specific meta tags -->
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="{{ .Site.Title }}">
+
+<!-- Touch icons for mobile devices -->
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "img/apple-touch-icon.png" | relURL }}">
+
+<!-- Preload critical resources for mobile performance -->
+<link rel="preload" href="{{ .Site.Params.logo_small | relURL }}" as="image" media="(max-width: 767px)">
+<link rel="preload" href="{{ .Site.Params.logo | relURL }}" as="image" media="(min-width: 768px)">
+
+<!-- DNS prefetch for external resources -->
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+
+<!-- Mobile-specific CSS optimizations -->
+<style>
+  /* Critical CSS for mobile performance */
+  @media (max-width: 767px) {
+    /* Prevent flash of unstyled content on mobile */
+    .navbar-collapse {
+      display: none;
+    }
+    
+    .navbar-collapse.in {
+      display: block;
+    }
+    
+    /* Optimize font loading on mobile */
+    body {
+      font-display: swap;
+    }
+    
+    /* Reduce layout shift */
+    img {
+      aspect-ratio: attr(width) / attr(height);
+    }
+  }
+  
+  /* Loading state for better UX */
+  .loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+  
+  .loading-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+</style>
+
+<!-- Mobile performance optimization script -->
+<script>
+  // Optimize mobile performance
+  (function() {
+    'use strict';
+    
+    // Add mobile class early for CSS targeting
+    if (window.innerWidth < 768) {
+      document.documentElement.classList.add('mobile');
+    }
+    
+    // Optimize images for mobile
+    if ('loading' in HTMLImageElement.prototype) {
+      // Native lazy loading support
+      document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('img[data-src]').forEach(function(img) {
+          img.src = img.dataset.src;
+          img.removeAttribute('data-src');
+          img.loading = 'lazy';
+        });
+      });
+    }
+    
+    // Preload critical resources based on screen size
+    if (window.innerWidth < 768) {
+      // Mobile-specific preloading
+      const mobileCSS = document.createElement('link');
+      mobileCSS.rel = 'preload';
+      mobileCSS.href = '{{ "css/custom.css" | relURL }}';
+      mobileCSS.as = 'style';
+      mobileCSS.media = '(max-width: 767px)';
+      document.head.appendChild(mobileCSS);
+    }
+    
+    // Handle connection quality
+    if ('connection' in navigator) {
+      const connection = navigator.connection;
+      if (connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g') {
+        document.documentElement.classList.add('slow-connection');
+      }
+    }
+    
+  })();
+</script>

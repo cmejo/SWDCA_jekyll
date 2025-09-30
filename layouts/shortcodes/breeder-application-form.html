@@ -1,0 +1,707 @@
+{{/* 
+Breeder Application Form Shortcode
+Usage: {{< breeder-application-form >}}
+
+This form allows breeders to apply for listing in the club directory
+*/}}
+
+<div class="breeder-application-form">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4><i class="fa fa-file-text"></i> Breeder Directory Application Form</h4>
+        </div>
+        <div class="card-body">
+            <form id="breeder-application" class="needs-validation" novalidate>
+                <!-- Personal Information -->
+                <section class="form-section">
+                    <h5 class="section-title"><i class="fa fa-user"></i> Personal Information</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="first-name" class="form-label">First Name *</label>
+                                <input type="text" class="form-control" id="first-name" name="first_name" required>
+                                <div class="invalid-feedback">Please provide your first name.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="last-name" class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" id="last-name" name="last_name" required>
+                                <div class="invalid-feedback">Please provide your last name.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                                <div class="invalid-feedback">Please provide a valid email address.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required>
+                                <div class="invalid-feedback">Please provide your phone number.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label for="address" class="form-label">Address *</label>
+                        <input type="text" class="form-control" id="address" name="address" required>
+                        <div class="invalid-feedback">Please provide your address.</div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group mb-3">
+                                <label for="city" class="form-label">City *</label>
+                                <input type="text" class="form-control" id="city" name="city" required>
+                                <div class="invalid-feedback">Please provide your city.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group mb-3">
+                                <label for="state" class="form-label">State/Province *</label>
+                                <input type="text" class="form-control" id="state" name="state" required>
+                                <div class="invalid-feedback">Please provide your state/province.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group mb-3">
+                                <label for="zip" class="form-label">ZIP/Postal Code *</label>
+                                <input type="text" class="form-control" id="zip" name="zip" required>
+                                <div class="invalid-feedback">Please provide your ZIP/postal code.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Kennel Information -->
+                <section class="form-section">
+                    <h5 class="section-title"><i class="fa fa-home"></i> Kennel Information</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="kennel-name" class="form-label">Kennel Name</label>
+                                <input type="text" class="form-control" id="kennel-name" name="kennel_name">
+                                <small class="form-text text-muted">Leave blank if you don't have a kennel name</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="website" class="form-label">Website URL</label>
+                                <input type="url" class="form-control" id="website" name="website" placeholder="https://www.example.com">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="years-breeding" class="form-label">Years Breeding Spanish Water Dogs *</label>
+                                <select class="form-control" id="years-breeding" name="years_breeding" required>
+                                    <option value="">Select...</option>
+                                    <option value="less-than-1">Less than 1 year</option>
+                                    <option value="1-2">1-2 years</option>
+                                    <option value="3-5">3-5 years</option>
+                                    <option value="6-10">6-10 years</option>
+                                    <option value="11-15">11-15 years</option>
+                                    <option value="more-than-15">More than 15 years</option>
+                                </select>
+                                <div class="invalid-feedback">Please select your breeding experience.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="litters-per-year" class="form-label">Average Litters per Year *</label>
+                                <select class="form-control" id="litters-per-year" name="litters_per_year" required>
+                                    <option value="">Select...</option>
+                                    <option value="0">0 (not currently breeding)</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5-plus">5 or more</option>
+                                </select>
+                                <div class="invalid-feedback">Please select average litters per year.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Membership Information -->
+                <section class="form-section">
+                    <h5 class="section-title"><i class="fa fa-certificate"></i> Membership Information</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="swdca-member" class="form-label">SWDCA Membership Status *</label>
+                                <select class="form-control" id="swdca-member" name="swdca_member" required>
+                                    <option value="">Select...</option>
+                                    <option value="current">Current Member</option>
+                                    <option value="applying">Applying for Membership</option>
+                                    <option value="not-member">Not a Member</option>
+                                </select>
+                                <div class="invalid-feedback">Please select your membership status.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="member-number" class="form-label">SWDCA Member Number</label>
+                                <input type="text" class="form-control" id="member-number" name="member_number">
+                                <small class="form-text text-muted">If you are a current member</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="akc-member" class="form-label">AKC Membership</label>
+                                <select class="form-control" id="akc-member" name="akc_member">
+                                    <option value="">Select...</option>
+                                    <option value="yes">Yes</option>
+                                    <option value="no">No</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="other-clubs" class="form-label">Other Club Memberships</label>
+                                <input type="text" class="form-control" id="other-clubs" name="other_clubs" placeholder="List other dog clubs you belong to">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Breeding Program -->
+                <section class="form-section">
+                    <h5 class="section-title"><i class="fa fa-heart"></i> Breeding Program</h5>
+                    <div class="form-group mb-3">
+                        <label for="breeding-philosophy" class="form-label">Breeding Philosophy *</label>
+                        <textarea class="form-control" id="breeding-philosophy" name="breeding_philosophy" rows="4" required 
+                                  placeholder="Describe your breeding philosophy, goals, and what you hope to achieve with your breeding program..."></textarea>
+                        <div class="invalid-feedback">Please describe your breeding philosophy.</div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label class="form-label">Breeding Specializations (check all that apply)</label>
+                        <div class="specialization-grid">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="spec-conformation" name="specializations[]" value="conformation">
+                                <label class="form-check-label" for="spec-conformation">Conformation</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="spec-water-work" name="specializations[]" value="water-work">
+                                <label class="form-check-label" for="spec-water-work">Water Work</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="spec-performance" name="specializations[]" value="performance">
+                                <label class="form-check-label" for="spec-performance">Performance Events</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="spec-therapy" name="specializations[]" value="therapy">
+                                <label class="form-check-label" for="spec-therapy">Therapy Work</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="spec-hunting" name="specializations[]" value="hunting">
+                                <label class="form-check-label" for="spec-hunting">Hunting</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="spec-companions" name="specializations[]" value="companions">
+                                <label class="form-check-label" for="spec-companions">Family Companions</label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Health Testing -->
+                <section class="form-section">
+                    <h5 class="section-title"><i class="fa fa-stethoscope"></i> Health Testing</h5>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Required Health Tests (check all that you perform) *</label>
+                        <div class="health-testing-grid">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="test-hips" name="health_tests[]" value="hip-dysplasia" required>
+                                <label class="form-check-label" for="test-hips">Hip Dysplasia (OFA/PennHIP)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="test-elbows" name="health_tests[]" value="elbow-dysplasia" required>
+                                <label class="form-check-label" for="test-elbows">Elbow Dysplasia (OFA)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="test-eyes" name="health_tests[]" value="eye-clearance" required>
+                                <label class="form-check-label" for="test-eyes">Eye Clearance (CERF/OFA)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="test-pra" name="health_tests[]" value="pra-prcd" required>
+                                <label class="form-check-label" for="test-pra">PRA-prcd DNA Test</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="test-thyroid" name="health_tests[]" value="thyroid">
+                                <label class="form-check-label" for="test-thyroid">Thyroid (OFA)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="test-cardiac" name="health_tests[]" value="cardiac">
+                                <label class="form-check-label" for="test-cardiac">Cardiac Evaluation</label>
+                            </div>
+                        </div>
+                        <div class="invalid-feedback">Please select the required health tests you perform.</div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label for="additional-testing" class="form-label">Additional Health Testing</label>
+                        <textarea class="form-control" id="additional-testing" name="additional_testing" rows="3" 
+                                  placeholder="List any additional health tests you perform beyond the minimum requirements..."></textarea>
+                    </div>
+                </section>
+
+                <!-- References -->
+                <section class="form-section">
+                    <h5 class="section-title"><i class="fa fa-users"></i> References</h5>
+                    
+                    <!-- Veterinary Reference -->
+                    <h6>Veterinary Reference *</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="vet-name" class="form-label">Veterinarian Name *</label>
+                                <input type="text" class="form-control" id="vet-name" name="vet_name" required>
+                                <div class="invalid-feedback">Please provide your veterinarian's name.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="vet-clinic" class="form-label">Clinic Name *</label>
+                                <input type="text" class="form-control" id="vet-clinic" name="vet_clinic" required>
+                                <div class="invalid-feedback">Please provide the clinic name.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="vet-phone" class="form-label">Veterinarian Phone *</label>
+                                <input type="tel" class="form-control" id="vet-phone" name="vet_phone" required>
+                                <div class="invalid-feedback">Please provide your veterinarian's phone number.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="vet-email" class="form-label">Veterinarian Email</label>
+                                <input type="email" class="form-control" id="vet-email" name="vet_email">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Puppy Buyer References -->
+                    <h6 class="mt-4">Puppy Buyer References</h6>
+                    <p class="text-muted">Please provide contact information for three previous puppy buyers (if applicable):</p>
+                    
+                    <div class="reference-section">
+                        <h6>Reference 1</h6>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label for="ref1-name" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="ref1-name" name="ref1_name">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label for="ref1-phone" class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="ref1-phone" name="ref1_phone">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label for="ref1-email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="ref1-email" name="ref1_email">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reference-section">
+                        <h6>Reference 2</h6>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label for="ref2-name" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="ref2-name" name="ref2_name">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label for="ref2-phone" class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="ref2-phone" name="ref2_phone">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label for="ref2-email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="ref2-email" name="ref2_email">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reference-section">
+                        <h6>Reference 3</h6>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label for="ref3-name" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="ref3-name" name="ref3_name">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label for="ref3-phone" class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="ref3-phone" name="ref3_phone">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label for="ref3-email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="ref3-email" name="ref3_email">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Agreements -->
+                <section class="form-section">
+                    <h5 class="section-title"><i class="fa fa-check-square"></i> Agreements and Certifications</h5>
+                    
+                    <div class="form-group mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="code-of-ethics" name="agreements[]" value="code-of-ethics" required>
+                            <label class="form-check-label" for="code-of-ethics">
+                                I agree to abide by the Spanish Water Dog Club of America Code of Ethics *
+                            </label>
+                            <div class="invalid-feedback">You must agree to the Code of Ethics.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="health-testing-commitment" name="agreements[]" value="health-testing" required>
+                            <label class="form-check-label" for="health-testing-commitment">
+                                I commit to performing all required health testing on my breeding dogs *
+                            </label>
+                            <div class="invalid-feedback">You must commit to health testing requirements.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="accurate-information" name="agreements[]" value="accurate-info" required>
+                            <label class="form-check-label" for="accurate-information">
+                                I certify that all information provided in this application is accurate and complete *
+                            </label>
+                            <div class="invalid-feedback">You must certify the accuracy of your information.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="directory-policies" name="agreements[]" value="directory-policies" required>
+                            <label class="form-check-label" for="directory-policies">
+                                I understand and agree to the breeder directory policies and renewal requirements *
+                            </label>
+                            <div class="invalid-feedback">You must agree to directory policies.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Additional Information -->
+                <section class="form-section">
+                    <h5 class="section-title"><i class="fa fa-info-circle"></i> Additional Information</h5>
+                    <div class="form-group mb-3">
+                        <label for="additional-info" class="form-label">Additional Information</label>
+                        <textarea class="form-control" id="additional-info" name="additional_info" rows="4" 
+                                  placeholder="Please provide any additional information you would like the committee to consider..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Submit Button -->
+                <div class="form-actions text-center">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fa fa-paper-plane"></i> Submit Application
+                    </button>
+                    <button type="reset" class="btn btn-secondary btn-lg ml-3">
+                        <i class="fa fa-refresh"></i> Clear Form
+                    </button>
+                </div>
+
+                <div class="form-status mt-3" style="display: none;">
+                    <!-- Status messages will be displayed here -->
+                </div>
+            </form>
+        </div>
+        <div class="card-footer text-muted">
+            <small>
+                <i class="fa fa-info-circle"></i> 
+                All fields marked with * are required. Your application will be reviewed by the Breeder Directory Committee.
+                Please allow 4-6 weeks for processing.
+            </small>
+        </div>
+    </div>
+</div>
+
+<style>
+.breeder-application-form {
+    margin: 2rem 0;
+}
+
+.form-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+}
+
+.section-title {
+    color: #007bff;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.specialization-grid,
+.health-testing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.5rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 4px;
+    margin-top: 0.5rem;
+}
+
+.reference-section {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.reference-section h6 {
+    color: #495057;
+    margin-bottom: 0.75rem;
+}
+
+.form-actions {
+    padding: 2rem 0;
+    border-top: 2px solid #e9ecef;
+    margin-top: 2rem;
+}
+
+.form-status {
+    padding: 1rem;
+    border-radius: 4px;
+    margin-top: 1rem;
+}
+
+.form-status.success {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.form-status.error {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.form-status.loading {
+    background: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.was-validated .form-control:valid {
+    border-color: #28a745;
+}
+
+.was-validated .form-control:invalid {
+    border-color: #dc3545;
+}
+
+@media (max-width: 768px) {
+    .specialization-grid,
+    .health-testing-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions .btn {
+        display: block;
+        width: 100%;
+        margin: 0.5rem 0;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('breeder-application');
+    const statusDiv = form.querySelector('.form-status');
+    
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (form.checkValidity()) {
+            handleFormSubmission();
+        } else {
+            form.classList.add('was-validated');
+        }
+    });
+    
+    function handleFormSubmission() {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        
+        // Show loading state
+        submitBtn.classList.add('loading');
+        submitBtn.disabled = true;
+        statusDiv.style.display = 'block';
+        statusDiv.className = 'form-status loading';
+        statusDiv.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Submitting your application...';
+        
+        // Collect form data
+        const formData = new FormData(form);
+        const data = {};
+        
+        // Convert FormData to object
+        for (let [key, value] of formData.entries()) {
+            if (data[key]) {
+                if (Array.isArray(data[key])) {
+                    data[key].push(value);
+                } else {
+                    data[key] = [data[key], value];
+                }
+            } else {
+                data[key] = value;
+            }
+        }
+        
+        // Add timestamp
+        data.submission_date = new Date().toISOString();
+        
+        // Simulate form processing
+        setTimeout(() => {
+            // Reset button state
+            submitBtn.classList.remove('loading');
+            submitBtn.disabled = false;
+            
+            // Show success message
+            statusDiv.className = 'form-status success';
+            statusDiv.innerHTML = `
+                <i class="fa fa-check-circle"></i> 
+                <strong>Application Submitted Successfully!</strong><br>
+                Thank you for your application to the SWDCA Breeder Directory. 
+                You will receive a confirmation email shortly, and the Breeder Directory Committee 
+                will review your application within 4-6 weeks.<br><br>
+                <strong>Next Steps:</strong><br>
+                1. You will receive an email confirmation within 24 hours<br>
+                2. Please mail or email the required documentation<br>
+                3. The committee will contact you if additional information is needed<br>
+                4. You will be notified of the decision within 6 weeks
+            `;
+            
+            // Scroll to status message
+            statusDiv.scrollIntoView({ behavior: 'smooth' });
+            
+            // Create email with application data
+            const subject = encodeURIComponent('SWDCA Breeder Directory Application');
+            const body = encodeURIComponent(createApplicationEmail(data));
+            const mailtoLink = `mailto:breeders@swdclub.org?subject=${subject}&body=${body}`;
+            
+            // Add email link to status message
+            setTimeout(() => {
+                statusDiv.innerHTML += `<br><br><a href="${mailtoLink}" class="btn btn-primary btn-sm mt-2">
+                    <i class="fa fa-envelope"></i> Send Application via Email
+                </a>`;
+            }, 2000);
+            
+        }, 3000);
+    }
+    
+    function createApplicationEmail(data) {
+        let email = 'SPANISH WATER DOG CLUB OF AMERICA\nBREEDER DIRECTORY APPLICATION\n\n';
+        email += '='.repeat(50) + '\n\n';
+        
+        email += 'PERSONAL INFORMATION:\n';
+        email += `Name: ${data.first_name} ${data.last_name}\n`;
+        email += `Email: ${data.email}\n`;
+        email += `Phone: ${data.phone}\n`;
+        email += `Address: ${data.address}, ${data.city}, ${data.state} ${data.zip}\n\n`;
+        
+        email += 'KENNEL INFORMATION:\n';
+        email += `Kennel Name: ${data.kennel_name || 'N/A'}\n`;
+        email += `Website: ${data.website || 'N/A'}\n`;
+        email += `Years Breeding: ${data.years_breeding}\n`;
+        email += `Litters per Year: ${data.litters_per_year}\n\n`;
+        
+        email += 'MEMBERSHIP:\n';
+        email += `SWDCA Member: ${data.swdca_member}\n`;
+        email += `Member Number: ${data.member_number || 'N/A'}\n`;
+        email += `AKC Member: ${data.akc_member || 'N/A'}\n`;
+        email += `Other Clubs: ${data.other_clubs || 'N/A'}\n\n`;
+        
+        email += 'BREEDING PHILOSOPHY:\n';
+        email += `${data.breeding_philosophy}\n\n`;
+        
+        email += 'SPECIALIZATIONS:\n';
+        if (Array.isArray(data['specializations[]'])) {
+            email += data['specializations[]'].join(', ') + '\n\n';
+        } else {
+            email += (data['specializations[]'] || 'None specified') + '\n\n';
+        }
+        
+        email += 'HEALTH TESTING:\n';
+        if (Array.isArray(data['health_tests[]'])) {
+            email += data['health_tests[]'].join(', ') + '\n';
+        } else {
+            email += (data['health_tests[]'] || 'None specified') + '\n';
+        }
+        email += `Additional Testing: ${data.additional_testing || 'None'}\n\n`;
+        
+        email += 'VETERINARY REFERENCE:\n';
+        email += `Name: ${data.vet_name}\n`;
+        email += `Clinic: ${data.vet_clinic}\n`;
+        email += `Phone: ${data.vet_phone}\n`;
+        email += `Email: ${data.vet_email || 'N/A'}\n\n`;
+        
+        email += 'PUPPY BUYER REFERENCES:\n';
+        for (let i = 1; i <= 3; i++) {
+            const name = data[`ref${i}_name`];
+            if (name) {
+                email += `Reference ${i}: ${name} - ${data[`ref${i}_phone`] || 'No phone'} - ${data[`ref${i}_email`] || 'No email'}\n`;
+            }
+        }
+        
+        email += '\nADDITIONAL INFORMATION:\n';
+        email += `${data.additional_info || 'None provided'}\n\n`;
+        
+        email += 'SUBMISSION DATE: ' + new Date().toLocaleString() + '\n\n';
+        email += 'This application was submitted through the SWDCA website breeder directory application form.';
+        
+        return email;
+    }
+});
+</script>

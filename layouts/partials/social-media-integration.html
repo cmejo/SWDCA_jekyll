@@ -1,0 +1,267 @@
+{{/*
+Social Media Integration Partial
+Includes social sharing buttons, follow buttons, and embedded feeds
+Usage: {{ partial "social-media-integration.html" . }}
+*/}}
+
+<!-- Social Media Scripts -->
+<script>
+// Load social media SDKs asynchronously
+(function() {
+    'use strict';
+    
+    // Facebook SDK
+    if (window.location.protocol === 'https:') {
+        window.fbAsyncInit = function() {
+            FB.init({
+                appId: '{{ .Site.Params.facebook_app_id }}',
+                cookie: true,
+                xfbml: true,
+                version: 'v18.0'
+            });
+        };
+
+        (function(d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s); js.id = id;
+            js.src = 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0';
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+    }
+    
+    // Twitter/X widgets
+    window.twttr = (function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0],
+            t = window.twttr || {};
+        if (d.getElementById(id)) return t;
+        js = d.createElement(s);
+        js.id = id;
+        js.src = 'https://platform.twitter.com/widgets.js';
+        fjs.parentNode.insertBefore(js, fjs);
+        
+        t._e = [];
+        t.ready = function(f) {
+            t._e.push(f);
+        };
+        
+        return t;
+    }(document, 'script', 'twitter-wjs'));
+    
+    // Pinterest widgets
+    (function(d, s, id) {
+        var js, pjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = 'https://assets.pinterest.com/js/pinit.js';
+        pjs.parentNode.insertBefore(js, pjs);
+    }(document, 'script', 'pinterest-wjs'));
+    
+})();
+</script>
+
+<!-- Social Media Meta Tags for Enhanced Sharing -->
+{{ if .Site.Params.social_sharing.enable }}
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:locale" content="en_US">
+<meta property="article:publisher" content="{{ .Site.Params.facebook_site }}">
+
+{{ if .Site.Params.facebook_app_id }}
+<meta property="fb:app_id" content="{{ .Site.Params.facebook_app_id }}">
+{{ end }}
+
+{{ if .Site.Params.twitter_site }}
+<meta name="twitter:site" content="@{{ strings.TrimPrefix "@" (strings.TrimPrefix "https://twitter.com/" .Site.Params.twitter_site) }}">
+<meta name="twitter:creator" content="@{{ strings.TrimPrefix "@" (strings.TrimPrefix "https://twitter.com/" .Site.Params.twitter_site) }}">
+{{ end }}
+
+<!-- Pinterest domain verification -->
+{{ if .Site.Params.pinterest_site_verification }}
+<meta name="p:domain_verify" content="{{ .Site.Params.pinterest_site_verification }}">
+{{ end }}
+{{ end }}
+
+<!-- Structured Data for Social Media -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "{{ .Site.Params.organization.name }}",
+  "url": "{{ .Site.BaseURL }}",
+  "logo": "{{ .Site.BaseURL }}{{ .Site.Params.organization.logo }}",
+  "sameAs": [
+    {{ if .Site.Params.facebook_site }}"{{ .Site.Params.facebook_site }}"{{ end }}
+    {{ if and .Site.Params.facebook_site .Site.Params.instagram_site }},{{ end }}
+    {{ if .Site.Params.instagram_site }}"{{ .Site.Params.instagram_site }}"{{ end }}
+    {{ if and (.Site.Params.instagram_site) .Site.Params.twitter_site }},{{ end }}
+    {{ if .Site.Params.twitter_site }}"{{ .Site.Params.twitter_site }}"{{ end }}
+    {{ if and .Site.Params.twitter_site .Site.Params.youtube_site }},{{ end }}
+    {{ if .Site.Params.youtube_site }}"{{ .Site.Params.youtube_site }}"{{ end }}
+    {{ if and .Site.Params.youtube_site .Site.Params.linkedin_site }},{{ end }}
+    {{ if .Site.Params.linkedin_site }}"{{ .Site.Params.linkedin_site }}"{{ end }}
+    {{ if and .Site.Params.linkedin_site .Site.Params.pinterest_site }},{{ end }}
+    {{ if .Site.Params.pinterest_site }}"{{ .Site.Params.pinterest_site }}"{{ end }}
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "{{ .Site.Params.contact_phone }}",
+    "contactType": "customer service",
+    "email": "{{ .Site.Params.contact_email }}"
+  }
+}
+</script>
+
+<!-- Social Media Follow Buttons (can be used in sidebars or content) -->
+<div class="social-follow-buttons" style="display: none;" data-component="social-follow">
+    <h4>Follow Us</h4>
+    <div class="social-follow-grid">
+        {{ if .Site.Params.facebook_site }}
+        <div class="social-follow-item">
+            <div class="fb-like" 
+                 data-href="{{ .Site.Params.facebook_site }}" 
+                 data-width="" 
+                 data-layout="button_count" 
+                 data-action="like" 
+                 data-size="small" 
+                 data-share="false">
+            </div>
+        </div>
+        {{ end }}
+        
+        {{ if .Site.Params.twitter_site }}
+        <div class="social-follow-item">
+            <a href="{{ .Site.Params.twitter_site }}" 
+               class="twitter-follow-button" 
+               data-show-count="true" 
+               data-size="small">
+               Follow @{{ strings.TrimPrefix "@" (strings.TrimPrefix "https://twitter.com/" .Site.Params.twitter_site) }}
+            </a>
+        </div>
+        {{ end }}
+        
+        {{ if .Site.Params.youtube_site }}
+        <div class="social-follow-item">
+            <div class="g-ytsubscribe" 
+                 data-channelid="{{ strings.TrimPrefix "https://youtube.com/@" .Site.Params.youtube_site }}" 
+                 data-layout="default" 
+                 data-count="default">
+            </div>
+        </div>
+        {{ end }}
+        
+        {{ if .Site.Params.pinterest_site }}
+        <div class="social-follow-item">
+            <a data-pin-do="buttonFollow" 
+               href="{{ .Site.Params.pinterest_site }}">
+               Spanish Water Dog Club
+            </a>
+        </div>
+        {{ end }}
+    </div>
+</div>
+
+<!-- Floating Social Sharing (if enabled) -->
+{{ if and .Site.Params.social_sharing.enable .Site.Params.social_sharing.floating_enabled }}
+<div class="social-sharing social-sharing-floating" id="floatingShare">
+    <div class="social-sharing-buttons">
+        {{ range .Site.Params.social_sharing.platforms }}
+        {{ $platform := . }}
+        
+        {{ if eq $platform "facebook" }}
+        <a href="#" 
+           class="social-share-btn facebook-share" 
+           data-platform="facebook"
+           data-url="{{ $.Page.Permalink }}"
+           data-title="{{ $.Page.Title }}"
+           data-description="{{ $.Page.Description | default $.Site.Params.defaultDescription }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Share on Facebook"
+           title="Share on Facebook">
+            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+            <span class="share-text">Facebook</span>
+        </a>
+        {{ end }}
+        
+        {{ if eq $platform "twitter" }}
+        <a href="#" 
+           class="social-share-btn twitter-share" 
+           data-platform="twitter"
+           data-url="{{ $.Page.Permalink }}"
+           data-title="{{ $.Page.Title }}"
+           data-description="{{ $.Page.Description | default $.Site.Params.defaultDescription }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Share on Twitter"
+           title="Share on Twitter">
+            <i class="fab fa-twitter" aria-hidden="true"></i>
+            <span class="share-text">Twitter</span>
+        </a>
+        {{ end }}
+        
+        {{ if eq $platform "linkedin" }}
+        <a href="#" 
+           class="social-share-btn linkedin-share" 
+           data-platform="linkedin"
+           data-url="{{ $.Page.Permalink }}"
+           data-title="{{ $.Page.Title }}"
+           data-description="{{ $.Page.Description | default $.Site.Params.defaultDescription }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Share on LinkedIn"
+           title="Share on LinkedIn">
+            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+            <span class="share-text">LinkedIn</span>
+        </a>
+        {{ end }}
+        
+        {{ if eq $platform "pinterest" }}
+        <a href="#" 
+           class="social-share-btn pinterest-share" 
+           data-platform="pinterest"
+           data-url="{{ $.Page.Permalink }}"
+           data-title="{{ $.Page.Title }}"
+           data-description="{{ $.Page.Description | default $.Site.Params.defaultDescription }}"
+           data-image="{{ $.Page.Params.image | default $.Site.Params.default_sharing_image }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Share on Pinterest"
+           title="Share on Pinterest">
+            <i class="fab fa-pinterest-p" aria-hidden="true"></i>
+            <span class="share-text">Pinterest</span>
+        </a>
+        {{ end }}
+        
+        {{ if eq $platform "email" }}
+        <a href="#" 
+           class="social-share-btn email-share" 
+           data-platform="email"
+           data-url="{{ $.Page.Permalink }}"
+           data-title="{{ $.Page.Title }}"
+           data-description="{{ $.Page.Description | default $.Site.Params.defaultDescription }}"
+           aria-label="Share via email"
+           title="Share via email">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <span class="share-text">Email</span>
+        </a>
+        {{ end }}
+        
+        {{ if eq $platform "copy" }}
+        <button class="social-share-btn copy-link" 
+                data-platform="copy"
+                data-url="{{ $.Page.Permalink }}"
+                type="button"
+                aria-label="Copy link to clipboard"
+                title="Copy link">
+            <i class="fas fa-link" aria-hidden="true"></i>
+            <span class="share-text">Copy Link</span>
+        </button>
+        {{ end }}
+        
+        {{ end }}
+    </div>
+</div>
+{{ end }}
+
+<!-- Load social sharing JavaScript -->
+<script src="{{ "js/social-sharing.js" | relURL }}" defer></script>

@@ -1,0 +1,109 @@
+{
+  "name": "{{ .Site.Title }}",
+  "short_name": "{{ .Site.Params.organization.alternate_name | default "SWDCA" }}",
+  "description": "{{ .Site.Params.defaultDescription }}",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "{{ .Site.LanguageCode }}",
+  "dir": "ltr",
+  "categories": ["lifestyle", "education", "reference"],
+  "icons": [
+    {
+      "src": "{{ "img/favicon-16x16.png" | relURL }}",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "{{ "img/favicon-32x32.png" | relURL }}",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "{{ "img/apple-touch-icon.png" | relURL }}",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "{{ "img/android-chrome-192x192.png" | relURL }}",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "{{ "img/android-chrome-512x512.png" | relURL }}",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "About the Breed",
+      "short_name": "Breed Info",
+      "description": "Learn about Spanish Water Dogs",
+      "url": "/breed/",
+      "icons": [
+        {
+          "src": "{{ "img/shortcut-breed.png" | relURL }}",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Health Information",
+      "short_name": "Health",
+      "description": "Health testing and resources",
+      "url": "/health/",
+      "icons": [
+        {
+          "src": "{{ "img/shortcut-health.png" | relURL }}",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "short_name": "Events",
+      "description": "Club events and shows",
+      "url": "/events/",
+      "icons": [
+        {
+          "src": "{{ "img/shortcut-events.png" | relURL }}",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Contact",
+      "short_name": "Contact",
+      "description": "Contact the club",
+      "url": "/contact/",
+      "icons": [
+        {
+          "src": "{{ "img/shortcut-contact.png" | relURL }}",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "{{ "img/screenshot-desktop.png" | relURL }}",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "platform": "wide"
+    },
+    {
+      "src": "{{ "img/screenshot-mobile.png" | relURL }}",
+      "sizes": "375x667",
+      "type": "image/png",
+      "platform": "narrow"
+    }
+  ]
+}

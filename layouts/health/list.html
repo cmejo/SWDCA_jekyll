@@ -1,0 +1,549 @@
+{{ define "main" }}
+<div class="health-list-content">
+    <div class="container">
+        <!-- Health Section Header -->
+        <div class="health-section-header">
+            <h1 class="section-title">{{ .Title }}</h1>
+            {{ if .Content }}
+            <div class="section-description">
+                {{ .Content }}
+            </div>
+            {{ end }}
+        </div>
+
+        <!-- Health Categories Grid -->
+        <div class="health-categories">
+            <div class="row">
+                <!-- Essential Health Information -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="health-category-card essential">
+                        <div class="category-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>Essential Testing</h3>
+                        <p>Required health tests and CHIC requirements for breeding dogs.</p>
+                        <div class="category-links">
+                            <a href="/health/testing/" class="category-link">Health Testing Guide</a>
+                            <a href="/health/requirements-summary/" class="category-link">Requirements Summary</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Genetic Information -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="health-category-card genetics">
+                        <div class="category-icon">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <h3>Genetic Health</h3>
+                        <p>DNA testing, inheritance patterns, and genetic counseling resources.</p>
+                        <div class="category-links">
+                            <a href="/health/genetics/" class="category-link">Genetic Information</a>
+                            <a href="/health/conditions/" class="category-link">Health Conditions</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Management -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="health-category-card management">
+                        <div class="category-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>Health Management</h3>
+                        <p>Wellness guidelines, preventive care, and health monitoring tools.</p>
+                        <div class="category-links">
+                            <a href="/health/wellness/" class="category-link">Wellness Guidelines</a>
+                            <a href="/health/database/" class="category-link">Health Database</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Research & Resources -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="health-category-card research">
+                        <div class="category-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h3>Research & Studies</h3>
+                        <p>Current research projects and opportunities to contribute to breed health.</p>
+                        <div class="category-links">
+                            <a href="/health/research/" class="category-link">Research Projects</a>
+                            <a href="/health/resources/" class="category-link">Health Resources</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specific Conditions -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="health-category-card conditions">
+                        <div class="category-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <h3>Specific Conditions</h3>
+                        <p>Detailed information about breed-specific health concerns.</p>
+                        <div class="category-links">
+                            <a href="/health/hip-dysplasia/" class="category-link">Hip Dysplasia</a>
+                            <a href="/health/conditions/" class="category-link">All Conditions</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Resources -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="health-category-card emergency">
+                        <div class="category-icon">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <h3>Emergency Resources</h3>
+                        <p>Emergency contacts, first aid information, and urgent care resources.</p>
+                        <div class="category-links">
+                            <a href="tel:+18884264435" class="category-link">ASPCA Poison Control</a>
+                            <a href="/health/resources/" class="category-link">Emergency Contacts</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Articles List -->
+        {{ if .Pages }}
+        <div class="health-articles-section">
+            <h2>Health Articles</h2>
+            <div class="health-articles-grid">
+                {{ range .Pages }}
+                <article class="health-article-card">
+                    <div class="article-header">
+                        <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+                        {{ if .Params.health_topic }}
+                        <span class="health-topic-badge">{{ .Params.health_topic }}</span>
+                        {{ end }}
+                    </div>
+                    
+                    {{ if .Params.description }}
+                    <p class="article-description">{{ .Params.description }}</p>
+                    {{ else }}
+                    <p class="article-description">{{ .Summary }}</p>
+                    {{ end }}
+                    
+                    <div class="article-meta">
+                        {{ if .Params.condition_type }}
+                        <span class="meta-item">
+                            <i class="fas fa-tag"></i> {{ .Params.condition_type }}
+                        </span>
+                        {{ end }}
+                        
+                        {{ if .Params.testing_available }}
+                        <span class="meta-item testing-available">
+                            <i class="fas fa-vial"></i> Testing Available
+                        </span>
+                        {{ end }}
+                        
+                        <span class="meta-item">
+                            <i class="fas fa-calendar"></i> {{ .Date.Format "Jan 2, 2006" }}
+                        </span>
+                    </div>
+                    
+                    <div class="article-footer">
+                        <a href="{{ .Permalink }}" class="read-more">
+                            Read More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+                {{ end }}
+            </div>
+        </div>
+        {{ end }}
+
+        <!-- Health Statistics Summary -->
+        <div class="health-statistics">
+            <h2>Breed Health Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">92%</div>
+                    <div class="stat-label">Hip Testing Pass Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">96%</div>
+                    <div class="stat-label">Elbow Testing Pass Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">PRA Clear Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">450+</div>
+                    <div class="stat-label">Dogs Health Tested</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="health-quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="quick-actions-grid">
+                <a href="https://www.ofa.org/advanced-search" target="_blank" class="quick-action-card">
+                    <i class="fas fa-search"></i>
+                    <h4>Search Health Clearances</h4>
+                    <p>Look up health testing results in the OFA database</p>
+                </a>
+                
+                <a href="/health/requirements-summary/" class="quick-action-card">
+                    <i class="fas fa-list-check"></i>
+                    <h4>CHIC Requirements</h4>
+                    <p>View complete CHIC testing requirements</p>
+                </a>
+                
+                <a href="mailto:health@swdclub.org" class="quick-action-card">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Contact Health Committee</h4>
+                    <p>Get answers to your health questions</p>
+                </a>
+                
+                <a href="/health/research/" class="quick-action-card">
+                    <i class="fas fa-flask"></i>
+                    <h4>Join Research Studies</h4>
+                    <p>Participate in breed health research</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.health-list-content {
+    padding: 2rem 0;
+}
+
+.health-section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+}
+
+.section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.section-description {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.health-categories {
+    margin-bottom: 4rem;
+}
+
+.health-category-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 2rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.health-category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.category-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.health-category-card.essential .category-icon { color: #28a745; }
+.health-category-card.genetics .category-icon { color: #6f42c1; }
+.health-category-card.management .category-icon { color: #007bff; }
+.health-category-card.research .category-icon { color: #fd7e14; }
+.health-category-card.conditions .category-icon { color: #dc3545; }
+.health-category-card.emergency .category-icon { color: #e83e8c; }
+
+.health-category-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-align: center;
+    color: #2c3e50;
+}
+
+.health-category-card p {
+    color: #6c757d;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.category-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.category-link {
+    display: block;
+    padding: 0.75rem 1rem;
+    background: #f8f9fa;
+    color: #495057;
+    text-decoration: none;
+    border-radius: 6px;
+    text-align: center;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.category-link:hover {
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+}
+
+.health-articles-section {
+    margin-bottom: 4rem;
+}
+
+.health-articles-section h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: #2c3e50;
+    text-align: center;
+}
+
+.health-articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.health-article-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.health-article-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.article-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.article-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.article-header h3 a {
+    color: #2c3e50;
+    text-decoration: none;
+}
+
+.article-header h3 a:hover {
+    color: #007bff;
+}
+
+.health-topic-badge {
+    background: #007bff;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.article-description {
+    color: #6c757d;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: #6c757d;
+}
+
+.meta-item.testing-available {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.article-footer {
+    border-top: 1px solid #e9ecef;
+    padding-top: 1rem;
+}
+
+.read-more {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s ease;
+}
+
+.read-more:hover {
+    color: #0056b3;
+    text-decoration: none;
+}
+
+.health-statistics {
+    background: #f8f9fa;
+    padding: 3rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 4rem;
+}
+
+.health-statistics h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: #2c3e50;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #007bff;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.health-quick-actions h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: #2c3e50;
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.quick-action-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-align: center;
+}
+
+.quick-action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+    color: inherit;
+}
+
+.quick-action-card i {
+    font-size: 2.5rem;
+    color: #007bff;
+    margin-bottom: 1rem;
+}
+
+.quick-action-card h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: #2c3e50;
+}
+
+.quick-action-card p {
+    color: #6c757d;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .health-articles-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .article-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .quick-actions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+    }
+}
+</style>
+{{ end }}

@@ -1,0 +1,101 @@
+{{ if isset .Site.Params "recent_posts" }}
+{{ if .Site.Params.recent_posts.enable }}
+<section class="bar background-white no-mb club-news-section" role="region" aria-labelledby="recent-posts-title">
+    <div class="container">
+
+        <div class="col-md-12">
+            <div class="heading text-center">
+                <h2 id="recent-posts-title">{{ .Site.Params.recent_posts.title | markdownify }}</h2>
+            </div>
+
+            <p class="lead text-center">
+              {{ .Site.Params.recent_posts.subtitle | markdownify }}
+            </p>
+
+            <!-- *** BLOG HOMEPAGE *** -->
+
+            <div class="row">
+                {{ $posts := .Paginate (where site.RegularPages "Type" "in" site.Params.mainSections) }}
+                {{ range $index, $post := first 4 $posts.Pages }}
+                <div class="col-md-3 col-sm-6">
+                    <article class="box-image-text blog club-news-item" role="article">
+                        <div class="top">
+                            <div class="image" style="overflow:hidden">
+                                {{ if isset .Params "banner" }}
+                                <img src="{{ .Params.banner | relURL }}" 
+                                     class="img-responsive" 
+                                     alt="{{ .Title }}"
+                                     loading="lazy" />
+                                {{ else }}
+                                <img src="{{ "img/placeholder.png" | relURL }}" 
+                                     class="img-responsive" 
+                                     alt="Article image for {{ .Title }}"
+                                     loading="lazy" />
+                                {{ end }}
+                            </div>
+                            <div class="bg"></div>
+                            <div class="text">
+                                <p class="buttons">
+                                    <a href="{{ .Permalink }}" 
+                                       class="btn btn-template-transparent-primary"
+                                       aria-label="Read more about {{ .Title }}">
+                                       <i class="fas fa-link" aria-hidden="true"></i> {{ i18n "readMore" }}
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="content">
+                            <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+                            <p class="author-category">
+                            {{ if isset .Params "authors" }}
+                              {{ i18n "authorBy" }} {{ range $index, $author := .Params.authors }}{{ if $index }}, {{ end }}<a href="{{ (printf "%s/%s" ("authors" | relLangURL) ($author | urlize)) }}">{{ $author }}</a>{{ end }}
+                            {{ end }}
+                            {{ if .Params.date }}
+                                {{ $createdAt := .Date.Format .Site.Params.date_format }}
+                                {{ range $index, $month := slice "January" "February" "March" "April" "May" "June" "July" "August" "September" "October" "November" "December" }}
+                                    {{ $createdAt = replace $createdAt $month (i18n $month) }}
+                                {{ end }}
+                                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ i18n "publishedOn" }} {{ $createdAt }}</time>
+                            {{ end }}
+                            </p>
+                            {{ if not .Site.Params.recent_posts.hide_summary }}
+                            <p class="intro">{{ .Summary }}</p>
+                            <p class="read-more">
+                              <a href="{{ .Permalink }}" 
+                                 class="btn btn-template-main"
+                                 aria-label="Continue reading {{ .Title }}">
+                                 {{ i18n "continueReading" }}
+                              </a>
+                            </p>
+                            {{ end }}
+                        </div>
+                    </article>
+                    <!-- /.box-image-text -->
+
+                </div>
+                {{ end }}
+
+            </div>
+            <!-- /.row -->
+            
+            <!-- View all posts link -->
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <div class="all-posts-cta">
+                        <a href="/blog/" class="btn btn-template-transparent-primary btn-lg" aria-label="View all club news and blog posts">
+                            View All Club News <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- *** BLOG HOMEPAGE END *** -->
+
+        </div>
+    </div>
+    <!-- /.container -->
+</section>
+<!-- /.bar -->
+{{ end }}
+{{ end }}

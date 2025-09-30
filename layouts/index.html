@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+
+  <head>
+    {{ partial "headers.html" . }}
+    {{ partial "custom_headers.html" . }}
+  </head>
+
+  <body>
+
+    <!-- Skip navigation link for accessibility -->
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+
+    <div id="all">
+
+        {{ partial "top.html" . }}
+
+        {{ partial "nav.html" . }}
+
+        <main id="main-content" role="main" aria-label="Main content">
+          {{ partial "carousel.html" . }}
+
+          {{ partial "features.html" . }}
+
+          {{ partial "testimonials.html" . }}
+
+          {{ partial "see_more.html" . }}
+
+          {{ partial "recent_posts.html" . }}
+
+          {{ partial "clients.html" . }}
+        </main>
+
+        {{ partial "footer.html" . }}
+
+    </div>
+    <!-- /#all -->
+
+    {{ partial "scripts.html" . }}
+
+  </body>
+</html>

@@ -1,0 +1,261 @@
+<footer id="footer" role="contentinfo" aria-label="Site footer">
+    <div class="container">
+        <div class="row">
+            {{ if isset .Site.Params "about_us" }}
+            <div class="col-md-4 col-sm-6">
+                <section class="footer-section" aria-labelledby="about-us-title">
+                    <h4 id="about-us-title">{{ i18n "aboutUs" }}</h4>
+
+                    <div class="about-content">
+                        {{ .Site.Params.about_us | safeHTML }}
+                    </div>
+                    
+                    <!-- Club mission statement -->
+                    <div class="club-mission">
+                        <p><strong>Our Mission:</strong> Promoting responsible breeding, education, and preservation of the Spanish Water Dog breed.</p>
+                    </div>
+                    
+                    <!-- AKC affiliation -->
+                    <div class="akc-affiliation">
+                        <p class="akc-badge">
+                            <i class="fas fa-award" aria-hidden="true"></i>
+                            <span>Official AKC Parent Club</span>
+                        </p>
+                    </div>
+
+                    <hr class="hidden-md hidden-lg hidden-sm">
+                </section>
+            </div>
+            <!-- /.col-md-4 -->
+            {{ end }}
+
+            <div class="col-md-4 col-sm-6">
+                <section class="footer-section" aria-labelledby="quick-links-title">
+                    <h4 id="quick-links-title">Quick Links</h4>
+                    
+                    <!-- Important club links -->
+                    <nav class="footer-nav" aria-label="Footer navigation">
+                        <ul class="footer-links">
+                            <li><a href="/breed/" aria-label="Learn about Spanish Water Dogs">Breed Information</a></li>
+                            <li><a href="/health/" aria-label="Health testing and resources">Health Resources</a></li>
+                            <li><a href="/training/" aria-label="Training guides and tips">Training Guides</a></li>
+                            <li><a href="/membership/" aria-label="Join our club">Membership</a></li>
+                            <li><a href="/events/" aria-label="Upcoming club events">Events & Shows</a></li>
+                            <li><a href="/breeders/" aria-label="Find responsible breeders">Breeder Directory</a></li>
+                            <li><a href="/resources/" aria-label="Additional resources">Resources</a></li>
+                            <li><a href="/contact/" aria-label="Contact the club">Contact Us</a></li>
+                        </ul>
+                    </nav>
+
+                    {{ if isset .Site.Params "recent_posts" }}{{ if (default true .Site.Params.footer.recent_posts.enable) }}
+                    <h5>{{ i18n "recentPosts" }}</h5>
+
+                    <div class="blog-entries" role="feed" aria-label="Recent club news">
+                        {{ range first 3 (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) }}
+                        <article class="item same-height-row clearfix">
+                            <div class="image same-height-always">
+                                <a href="{{ .Permalink }}" aria-label="Read {{ .Title }}">
+                                  {{ if isset .Params "banner" }}
+                                    <img src="{{ .Params.banner | relURL }}" class="img-responsive" alt="{{ .Title }}" loading="lazy" />
+                                  {{ else }}
+                                    <img src="{{ "img/placeholder.png" | relURL }}" class="img-responsive" alt="Article image for {{ .Title }}" loading="lazy" />
+                                  {{ end }}
+                                </a>
+                            </div>
+                            <div class="name same-height-always">
+                                <h6><a href="{{ .Permalink }}">{{ .Title }}</a></h6>
+                                {{ if .Date }}
+                                <time datetime="{{ .Date.Format "2006-01-02" }}" class="post-date">
+                                    {{ .Date.Format "January 2, 2006" }}
+                                </time>
+                                {{ end }}
+                            </div>
+                        </article>
+                        {{ end }}
+                    </div>
+                    {{ end }}{{ end }}
+
+                    <hr class="hidden-md hidden-lg">
+                </section>
+            </div>
+            <!-- /.col-md-4 -->
+
+            <div class="col-md-4 col-sm-6">
+                <section class="footer-section" aria-labelledby="contact-title">
+                    <h4 id="contact-title">{{ i18n "contactTitle" }}</h4>
+
+                    <!-- Contact information -->
+                    <div class="contact-info">
+                        {{ if .Site.Params.address }}
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <span class="sr-only">Address:</span>
+                            <address>{{ .Site.Params.address | safeHTML }}</address>
+                        </div>
+                        {{ end }}
+                        
+                        {{ if .Site.Params.contact_email }}
+                        <div class="contact-item">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <span class="sr-only">Email:</span>
+                            <a href="mailto:{{ .Site.Params.contact_email }}" aria-label="Send email to {{ .Site.Params.contact_email }}">
+                                {{ .Site.Params.contact_email }}
+                            </a>
+                        </div>
+                        {{ end }}
+                        
+                        {{ if .Site.Params.contact_phone }}
+                        <div class="contact-item">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <span class="sr-only">Phone:</span>
+                            <a href="tel:{{ .Site.Params.contact_phone }}" aria-label="Call {{ .Site.Params.contact_phone }}">
+                                {{ .Site.Params.contact_phone }}
+                            </a>
+                        </div>
+                        {{ end }}
+                    </div>
+
+                    <!-- Social media links -->
+                    <div class="social-media" role="navigation" aria-label="Social media links">
+                        <h5>Follow Us</h5>
+                        <div class="social-links">
+                            {{ if .Site.Params.facebook_site }}
+                            <a href="{{ .Site.Params.facebook_site }}" target="_blank" rel="noopener" aria-label="Follow us on Facebook" class="social-link facebook">
+                                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                <span class="sr-only">Facebook</span>
+                            </a>
+                            {{ end }}
+                            
+                            {{ if .Site.Params.instagram_site }}
+                            <a href="{{ .Site.Params.instagram_site }}" target="_blank" rel="noopener" aria-label="Follow us on Instagram" class="social-link instagram">
+                                <i class="fab fa-instagram" aria-hidden="true"></i>
+                                <span class="sr-only">Instagram</span>
+                            </a>
+                            {{ end }}
+                            
+                            {{ if .Site.Params.twitter_site }}
+                            <a href="{{ .Site.Params.twitter_site }}" target="_blank" rel="noopener" aria-label="Follow us on Twitter" class="social-link twitter">
+                                <i class="fab fa-twitter" aria-hidden="true"></i>
+                                <span class="sr-only">Twitter</span>
+                            </a>
+                            {{ end }}
+                            
+                            {{ if .Site.Params.youtube_site }}
+                            <a href="{{ .Site.Params.youtube_site }}" target="_blank" rel="noopener" aria-label="Subscribe to our YouTube channel" class="social-link youtube">
+                                <i class="fab fa-youtube" aria-hidden="true"></i>
+                                <span class="sr-only">YouTube</span>
+                            </a>
+                            {{ end }}
+                            
+                            {{ if .Site.Params.linkedin_site }}
+                            <a href="{{ .Site.Params.linkedin_site }}" target="_blank" rel="noopener" aria-label="Connect with us on LinkedIn" class="social-link linkedin">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                                <span class="sr-only">LinkedIn</span>
+                            </a>
+                            {{ end }}
+                            
+                            {{ if .Site.Params.pinterest_site }}
+                            <a href="{{ .Site.Params.pinterest_site }}" target="_blank" rel="noopener" aria-label="Follow us on Pinterest" class="social-link pinterest">
+                                <i class="fab fa-pinterest-p" aria-hidden="true"></i>
+                                <span class="sr-only">Pinterest</span>
+                            </a>
+                            {{ end }}
+                        </div>
+                    </div>
+
+                    <!-- Contact button -->
+                    <div class="contact-cta">
+                        <a href="{{ default "/contact" .Site.Params.contact_url }}" class="btn btn-small btn-template-main" aria-label="Go to contact page">
+                            {{ i18n "contactGoTo" }}
+                        </a>
+                    </div>
+
+                    <hr class="hidden-md hidden-lg hidden-sm">
+                </section>
+            </div>
+            <!-- /.col-md-4 -->
+        </div>
+        <!-- /.row -->
+        
+        <!-- Newsletter signup section -->
+        <div class="row">
+            <div class="col-md-12">
+                <section class="newsletter-section" aria-labelledby="newsletter-title">
+                    <div class="newsletter-content">
+                        <h4 id="newsletter-title">Stay Connected</h4>
+                        <p>Get the latest club news, event updates, and breed information delivered to your inbox.</p>
+                        <div class="newsletter-form">
+                            <!-- Placeholder for newsletter signup - can be integrated with email service -->
+                            <form class="newsletter-signup" action="#" method="post" aria-label="Newsletter signup form">
+                                <div class="input-group">
+                                    <label for="newsletter-email" class="sr-only">Email address for newsletter</label>
+                                    <input type="email" id="newsletter-email" name="email" class="form-control" placeholder="Enter your email address" required aria-describedby="newsletter-help">
+                                    <span class="input-group-btn">
+                                        <button type="submit" class="btn btn-template-main" aria-label="Subscribe to newsletter">
+                                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Subscribe
+                                        </button>
+                                    </span>
+                                </div>
+                                <small id="newsletter-help" class="form-text text-muted">We respect your privacy and never share your information.</small>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <!-- /.container -->
+</footer>
+
+<!-- /#footer -->
+
+<!-- *** FOOTER END *** -->
+
+<!-- *** COPYRIGHT ***
+_________________________________________________________ -->
+
+<div id="copyright" role="contentinfo" aria-label="Copyright information">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                {{ if isset .Site.Params "copyright" }}
+                <p class="copyright-text">{{ .Site.Params.copyright | safeHTML }}</p>
+                {{ end }}
+                
+                <!-- Additional legal links -->
+                <nav class="legal-nav" aria-label="Legal information">
+                    <ul class="legal-links">
+                        {{ range .Site.Menus.footer }}
+                        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+                        {{ end }}
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-md-6">
+                <p class="template-credit">
+                  {{ i18n "templateBy" | markdownify }} <a href="https://bootstrapious.com/universal-business-e-commerce-template" target="_blank" rel="noopener">Bootstrapious</a>.
+                  <!-- Not removing this link is part of the licence conditions of the template. Thanks for understanding :) -->
+
+                  {{ i18n "portedBy" | markdownify }} <a href="https://github.com/devcows/hugo-universal-theme" target="_blank" rel="noopener">DevCows</a>.
+                </p>
+                
+                <!-- Back to top button -->
+                <div class="back-to-top">
+                    <a href="#top" class="btn btn-template-transparent-primary btn-sm" aria-label="Back to top of page">
+                        <i class="fas fa-chevron-up" aria-hidden="true"></i> Back to Top
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /#copyright -->
+
+<!-- *** COPYRIGHT END *** -->
+
+<!-- Performance Optimization Scripts -->
+{{ partial "performance-scripts.html" . }}
+
+<!-- Social Media and Newsletter Scripts -->
+<script src="{{ "js/social-sharing.js" | relURL }}" defer></script>
+<script src="{{ "js/newsletter-integration.js" | relURL }}" defer></script>

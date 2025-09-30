@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://swdclub.org/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1
+
+# Allow all search engines to access the site
+# Disallow access to admin or private areas (none currently)
+
+# Allow access to CSS and JS files for proper rendering
+Allow: /css/
+Allow: /js/
+Allow: /img/
+
+# Allow access to important pages
+Allow: /breed/
+Allow: /health/
+Allow: /training/
+Allow: /membership/
+Allow: /events/
+Allow: /breeders/
+Allow: /resources/
+Allow: /contact/

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+
+  <head>
+    {{ partial "headers.html" . }}
+    {{ partial "custom_headers.html" . }}
+  </head>
+
+  <body>
+
+    <!-- Skip navigation links for accessibility -->
+    <ul class="skip-links">
+      <li><a href="#main-content">Skip to main content</a></li>
+      <li><a href="#navigation">Skip to navigation</a></li>
+      <li><a href="#sidebar">Skip to sidebar</a></li>
+      <li><a href="#footer">Skip to footer</a></li>
+    </ul>
+
+    <div id="all">
+
+        {{ partial "top.html" . }}
+
+        {{ partial "nav.html" . }}
+
+        {{ partial "breadcrumbs.html" . }}
+
+        <div id="content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="heading">
+                            <h1>{{ .Title }}</h1>
+                            {{ if .Params.description }}
+                            <p class="lead">{{ .Params.description }}</p>
+                            {{ end }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8" id="main-content" role="main">
+                        <div class="content">
+                            {{ .Content }}
+                        </div>
+
+                        <!-- Contact Form -->
+                        <div class="contact-form-section">
+                            <h2>Send Us a Message</h2>
+                            {{ partial "contact-form.html" . }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4" id="sidebar" role="complementary">
+                        <!-- Quick Contact Info -->
+                        <div class="contact-sidebar">
+                            <div class="contact-info-box">
+                                <h3>Quick Contact</h3>
+                                <div class="contact-item">
+                                    <i class="fa fa-envelope" aria-hidden="true"></i>
+                                    <div class="contact-details">
+                                        <strong>General Information</strong>
+                                        <a href="mailto:info@swdclub.org">info@swdclub.org</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-item">
+                                    <i class="fa fa-user" aria-hidden="true"></i>
+                                    <div class="contact-details">
+                                        <strong>Membership</strong>
+                                        <a href="mailto:membership@swdclub.org">membership@swdclub.org</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-item">
+                                    <i class="fa fa-heart" aria-hidden="true"></i>
+                                    <div class="contact-details">
+                                        <strong>Health Committee</strong>
+                                        <a href="mailto:health@swdclub.org">health@swdclub.org</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-item">
+                                    <i class="fa fa-graduation-cap" aria-hidden="true"></i>
+                                    <div class="contact-details">
+                                        <strong>Education</strong>
+                                        <a href="mailto:education@swdclub.org">education@swdclub.org</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Social Media Links -->
+                            <div class="social-media-box">
+                                <h3>Follow Us</h3>
+                                <div class="social-links">
+                                    {{ if .Site.Params.facebook }}
+                                    <a href="{{ .Site.Params.facebook }}" target="_blank" rel="noopener" aria-label="Follow us on Facebook">
+                                        <i class="fa fa-facebook" aria-hidden="true"></i>
+                                    </a>
+                                    {{ end }}
+                                    
+                                    {{ if .Site.Params.instagram }}
+                                    <a href="{{ .Site.Params.instagram }}" target="_blank" rel="noopener" aria-label="Follow us on Instagram">
+                                        <i class="fa fa-instagram" aria-hidden="true"></i>
+                                    </a>
+                                    {{ end }}
+                                    
+                                    {{ if .Site.Params.twitter }}
+                                    <a href="{{ .Site.Params.twitter }}" target="_blank" rel="noopener" aria-label="Follow us on Twitter">
+                                        <i class="fa fa-twitter" aria-hidden="true"></i>
+                                    </a>
+                                    {{ end }}
+                                </div>
+                            </div>
+
+                            <!-- Meeting Information -->
+                            <div class="meeting-info-box">
+                                <h3>Club Meetings</h3>
+                                <div class="meeting-details">
+                                    <p><strong>Regular Meetings:</strong><br>
+                                    Second Saturday of each month<br>
+                                    10:00 AM - 12:00 PM</p>
+                                    
+                                    <p><strong>Location:</strong><br>
+                                    Various locations - check our events calendar for details</p>
+                                    
+                                    <p><strong>Virtual Option:</strong><br>
+                                    Zoom link available for members</p>
+                                    
+                                    <a href="/events/" class="btn btn-primary btn-sm">View Events Calendar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{ partial "footer.html" . }}
+
+    </div>
+
+    {{ partial "scripts.html" . }}
+
+    <!-- Include contact form JavaScript -->
+    <script src="/js/contact-form-processor.js"></script>
+    <script src="/js/contact-form.js"></script>
+
+  </body>
+</html>

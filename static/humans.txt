@@ -1,0 +1,33 @@
+# Spanish Water Dog Club of America
+# https://swdclub.org
+
+/* TEAM */
+Organization: Spanish Water Dog Club of America
+Contact: info@swdclub.org
+Location: United States
+
+/* THANKS */
+Hugo Static Site Generator: https://gohugo.io
+Hugo Universal Theme: https://github.com/devcows/hugo-universal-theme
+American Kennel Club: https://www.akc.org
+
+/* SITE */
+Last update: 2024/01/01
+Language: English
+Doctype: HTML5
+IDE: Various
+Standards: HTML5, CSS3, JavaScript ES6+
+Components: Hugo, Bootstrap, Font Awesome
+Software: Hugo Static Site Generator
+
+/* ABOUT THE BREED */
+The Spanish Water Dog is a medium-sized herding dog from Spain.
+Originally bred for herding and water work.
+Known for their curly, woolly coat and versatile abilities.
+Recognized by the AKC in the Herding Group.
+
+/* CLUB MISSION */
+Promoting responsible breeding practices
+Educating the public about the Spanish Water Dog
+Supporting breed health and genetic diversity
+Fostering a community of dedicated owners and breeders

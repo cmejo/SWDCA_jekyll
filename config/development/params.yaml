@@ -1,0 +1,72 @@
+# Development Environment Parameters
+# Override production settings for local development
+
+# Development-specific settings
+environment: "development"
+debug: true
+enableGitInfo: false
+
+# Local development URLs
+baseURL: "http://localhost:1313"
+
+# Disable external services in development
+google_analytics: ""
+google_tag_manager: ""
+facebook_pixel: ""
+
+# Development contact information
+contact_email: "dev@localhost"
+contact_phone: "+1-000-000-0000"
+
+# Social media (use test accounts or disable)
+facebook_site: ""
+instagram_site: ""
+twitter_site: ""
+youtube_site: ""
+
+# Disable minification for easier debugging
+minify:
+  disableCSS: true
+  disableHTML: true
+  disableJS: true
+  disableJSON: true
+  disableSVG: true
+  disableXML: true
+
+# Development-specific performance settings
+build:
+  writeStats: true
+  useResourceCacheWhen: "never"
+
+# Enable development features
+params:
+  # Show development indicators
+  show_dev_banner: true
+  
+  # Enable debug information
+  debug_mode: true
+  
+  # Disable external integrations
+  enable_analytics: false
+  enable_social_sharing: false
+  
+  # Use local assets
+  use_cdn: false
+  
+  # Development contact form
+  contact_form_ajax: false
+  formspree_action: ""
+  
+  # Development search
+  enable_search: true
+  search_provider: "local"
+  
+  # Development SEO
+  robots: "noindex, nofollow"
+  
+  # Development organization info
+  organization:
+    name: "Spanish Water Dog Club of America (DEV)"
+    description: "Development environment for the Spanish Water Dog Club website"
+    telephone: "+1-000-000-0000"
+    email: "dev@localhost"

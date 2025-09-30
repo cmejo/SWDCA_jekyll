@@ -1,0 +1,459 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-9">
+            <div class="box">
+                <!-- Resource Header -->
+                <div class="resource-header">
+                    <h1>{{ .Title }}</h1>
+                    <p class="lead">{{ .Description }}</p>
+                    
+                    <!-- Resource Metadata -->
+                    <div class="resource-meta">
+                        {{ with .Params.resource_categories }}
+                        {{ range . }}
+                        <span class="badge badge-{{ . }}">{{ . | title }}</span>
+                        {{ end }}
+                        {{ end }}
+                        
+                        {{ with .Params.resource_types }}
+                        {{ range . }}
+                        <span class="type-badge">{{ . | upper }}</span>
+                        {{ end }}
+                        {{ end }}
+                    </div>
+                    
+                    <!-- Topics -->
+                    {{ with .Params.topics }}
+                    <div class="resource-topics">
+                        <strong>Topics:</strong>
+                        {{ range . }}
+                        <span class="topic-tag">{{ . | title }}</span>
+                        {{ end }}
+                    </div>
+                    {{ end }}
+                </div>
+
+                <!-- Quick Navigation -->
+                <div class="quick-nav">
+                    <h4>Quick Navigation</h4>
+                    <div id="resource-toc"></div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="resource-content">
+                    {{ .Content }}
+                </div>
+
+                <!-- Download Section -->
+                {{ if eq .Section "resources" }}
+                {{ if or (in .Params.resource_categories "documents") (in .Params.resource_categories "forms") }}
+                <div class="download-section">
+                    <h3><i class="fa fa-download"></i> Available Downloads</h3>
+                    <div class="download-grid">
+                        <div class="download-item">
+                            <h5>PDF Documents</h5>
+                            <p>High-quality PDF versions of all guides and forms</p>
+                            <span class="file-info">Various sizes • PDF format</span>
+                        </div>
+                        <div class="download-item">
+                            <h5>Interactive Forms</h5>
+                            <p>Fillable PDF forms for easy completion</p>
+                            <span class="file-info">Fillable • PDF format</span>
+                        </div>
+                        <div class="download-item">
+                            <h5>Mobile Versions</h5>
+                            <p>Mobile-optimized versions for smartphones</p>
+                            <span class="file-info">Optimized • PDF format</span>
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+                {{ end }}
+
+                <!-- Related Resources -->
+                <div class="related-resources">
+                    <h3>Related Resources</h3>
+                    <div class="row">
+                        {{ $currentPage := . }}
+                        {{ range .Site.Pages }}
+                            {{ if and (eq .Section "resources") (ne .Permalink $currentPage.Permalink) }}
+                                {{ $hasCommonTopic := false }}
+                                {{ range $currentPage.Params.topics }}
+                                    {{ if in $.Params.topics . }}
+                                        {{ $hasCommonTopic = true }}
+                                    {{ end }}
+                                {{ end }}
+                                {{ if $hasCommonTopic }}
+                                <div class="col-md-6">
+                                    <div class="related-item">
+                                        <h5><a href="{{ .Permalink }}">{{ .Title }}</a></h5>
+                                        <p>{{ .Description | truncate 100 }}</p>
+                                        {{ with .Params.resource_categories }}
+                                        {{ range first 1 . }}
+                                        <span class="badge badge-{{ . }}">{{ . | title }}</span>
+                                        {{ end }}
+                                        {{ end }}
+                                    </div>
+                                </div>
+                                {{ end }}
+                            {{ end }}
+                        {{ end }}
+                    </div>
+                </div>
+
+                <!-- Help and Support -->
+                <div class="help-support">
+                    <h3>Need Help?</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="help-item">
+                                <h5><i class="fa fa-question-circle"></i> Questions about Resources</h5>
+                                <p>Contact our resources committee for help with any materials or questions about content.</p>
+                                <a href="mailto:resources@swdclub.org" class="btn btn-sm btn-outline-primary">Contact Resources Team</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="help-item">
+                                <h5><i class="fa fa-bug"></i> Technical Issues</h5>
+                                <p>Having trouble downloading or accessing resources? Our tech support team can help.</p>
+                                <a href="mailto:tech-support@swdclub.org" class="btn btn-sm btn-outline-primary">Get Technical Help</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-md-3">
+            <div class="box">
+                <h4>Resource Navigation</h4>
+                <ul class="nav nav-pills nav-stacked">
+                    {{ range .Site.Menus.resources }}
+                    <li{{ if eq .URL $.RelPermalink }} class="active"{{ end }}>
+                        <a href="{{ .URL }}">{{ .Name }}</a>
+                    </li>
+                    {{ end }}
+                </ul>
+            </div>
+
+            <!-- Quick Downloads -->
+            <div class="box">
+                <h4>Quick Downloads</h4>
+                <div class="quick-download-list">
+                    <a href="/downloads/new-owner-guide.pdf" class="quick-download-item">
+                        <i class="fa fa-file-pdf-o"></i>
+                        <span>New Owner Guide</span>
+                        <small>2.1 MB</small>
+                    </a>
+                    <a href="/downloads/health-testing-checklist.pdf" class="quick-download-item">
+                        <i class="fa fa-file-pdf-o"></i>
+                        <span>Health Testing Checklist</span>
+                        <small>650 KB</small>
+                    </a>
+                    <a href="/downloads/training-tracker.pdf" class="quick-download-item">
+                        <i class="fa fa-file-pdf-o"></i>
+                        <span>Training Tracker</span>
+                        <small>420 KB</small>
+                    </a>
+                    <a href="/downloads/emergency-contact-card.pdf" class="quick-download-item">
+                        <i class="fa fa-file-pdf-o"></i>
+                        <span>Emergency Contacts</span>
+                        <small>120 KB</small>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Resource Tips -->
+            <div class="box">
+                <h4>Resource Tips</h4>
+                <div class="resource-tip">
+                    <p><strong>Tip:</strong> Bookmark frequently used resources for quick access. Most PDFs can be saved to your device for offline use.</p>
+                </div>
+                <div class="resource-tip">
+                    <p><strong>Mobile Access:</strong> Many resources are optimized for mobile viewing. Look for mobile versions when available.</p>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="box">
+                <h4>Resource Support</h4>
+                <p><strong>Resources Committee:</strong><br>
+                <a href="mailto:resources@swdclub.org">resources@swdclub.org</a></p>
+                
+                <p><strong>Technical Support:</strong><br>
+                <a href="mailto:tech-support@swdclub.org">tech-support@swdclub.org</a></p>
+                
+                <p><strong>Content Suggestions:</strong><br>
+                <a href="mailto:education@swdclub.org">education@swdclub.org</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.resource-header {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.resource-meta {
+    margin: 20px 0;
+}
+
+.resource-meta .badge {
+    margin-right: 10px;
+}
+
+.type-badge {
+    display: inline-block;
+    background-color: #6c757d;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.75em;
+    margin-right: 5px;
+}
+
+.resource-topics {
+    margin: 15px 0;
+}
+
+.topic-tag {
+    display: inline-block;
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 0.85em;
+    margin-right: 5px;
+    margin-bottom: 3px;
+}
+
+.quick-nav {
+    background-color: #f8f9fa;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 5px;
+}
+
+.resource-content {
+    line-height: 1.6;
+}
+
+.resource-content h2 {
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.resource-content h3 {
+    color: #555;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.download-section {
+    background-color: #f8f9fa;
+    padding: 30px;
+    margin: 40px 0;
+    border-radius: 5px;
+    border-left: 4px solid #28a745;
+}
+
+.download-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.download-item {
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    border: 1px solid #dee2e6;
+}
+
+.download-item h5 {
+    color: #28a745;
+    margin-bottom: 10px;
+}
+
+.file-info {
+    font-size: 0.85em;
+    color: #6c757d;
+    font-style: italic;
+}
+
+.related-resources {
+    background-color: #f8f9fa;
+    padding: 20px;
+    margin-top: 40px;
+    border-radius: 5px;
+}
+
+.related-item {
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 3px;
+    border-left: 3px solid #007bff;
+}
+
+.related-item h5 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.related-item a {
+    text-decoration: none;
+}
+
+.help-support {
+    border-top: 2px solid #eee;
+    padding-top: 30px;
+    margin-top: 40px;
+}
+
+.help-item {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.help-item h5 {
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.help-item i {
+    margin-right: 8px;
+}
+
+.quick-download-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.quick-download-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 3px;
+    margin-bottom: 5px;
+    text-decoration: none;
+    color: #333;
+    transition: background-color 0.2s;
+}
+
+.quick-download-item:hover {
+    background-color: #f8f9fa;
+    text-decoration: none;
+    color: #007bff;
+}
+
+.quick-download-item i {
+    margin-right: 10px;
+    color: #dc3545;
+}
+
+.quick-download-item span {
+    flex: 1;
+    font-weight: 500;
+}
+
+.quick-download-item small {
+    color: #6c757d;
+}
+
+.resource-tip {
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.resource-tip p {
+    margin-bottom: 0;
+}
+
+.badge-documents {
+    background-color: #007bff;
+}
+
+.badge-publications {
+    background-color: #6f42c1;
+}
+
+.badge-educational {
+    background-color: #28a745;
+}
+
+.badge-links {
+    background-color: #fd7e14;
+}
+
+.badge-forms {
+    background-color: #20c997;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .download-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .help-support .col-md-6 {
+        margin-bottom: 20px;
+    }
+    
+    .quick-download-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .quick-download-item i {
+        margin-bottom: 5px;
+    }
+}
+</style>
+
+<script>
+// Generate table of contents for resources
+document.addEventListener('DOMContentLoaded', function() {
+    var toc = document.getElementById('resource-toc');
+    var headings = document.querySelectorAll('.resource-content h2, .resource-content h3');
+    
+    if (headings.length > 0) {
+        var tocList = document.createElement('ul');
+        tocList.className = 'toc-list';
+        
+        headings.forEach(function(heading, index) {
+            var li = document.createElement('li');
+            var a = document.createElement('a');
+            var id = 'resource-heading-' + index;
+            
+            heading.id = id;
+            a.href = '#' + id;
+            a.textContent = heading.textContent;
+            a.className = heading.tagName.toLowerCase();
+            
+            li.appendChild(a);
+            tocList.appendChild(li);
+        });
+        
+        toc.appendChild(tocList);
+    } else {
+        toc.innerHTML = '<p>No sections found</p>';
+    }
+});
+</script>
+{{ end }}

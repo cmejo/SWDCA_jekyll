@@ -1,0 +1,81 @@
+{{ if isset .Site.Params "features" }}
+{{ if .Site.Params.features.enable }}
+{{ if isset .Site.Data "features" }}
+{{ if gt (len .Site.Data.features) 0 }}
+<section class="bar background-white breed-highlights" role="region" aria-labelledby="breed-highlights-title">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h2 id="breed-highlights-title" class="text-center section-title">About Spanish Water Dogs</h2>
+                <p class="text-center section-subtitle">Discover what makes this remarkable breed special</p>
+            </div>
+        </div>
+        
+        {{ $elements := default 3 .Site.Params.features.cols }}
+        {{ $features := sort .Site.Data.features "weight" }}
+
+        {{ $total_rows := div (len $features) $elements }}
+
+        {{ if gt (mod (len $features) $elements) 0 }}
+          {{ $total_rows = add $total_rows 1 }}
+        {{ end }}
+
+        {{ range $i, $sequence := seq $total_rows }}
+          <div class="row row-{{ $i }} row-{{ if eq (mod $i 2) 0 }}odd{{ else }}even{{ end }}">
+            {{ range $j, $sequence2 := (seq $elements) }}
+
+                {{ $feature_index := add (mul $i $elements) $j }}
+                {{ if lt $feature_index (len $features) }}
+                    {{ $element := index $features $feature_index }}
+
+                    <div class="col-md-{{ div 12 $elements }} col-{{ $j }} col-{{ if eq (mod $j 2) 0 }}odd{{ else }}even{{ end }}">
+                        <article class="box-simple breed-feature" role="article">
+                            {{ with $element.url }}
+                            <a href="{{ $element.url }}" aria-label="Learn more about {{ $element.name | plainify }}">
+                            {{ end }}
+                                <div class="icon" role="img" aria-label="{{ $element.name | plainify }} icon">
+                                    <i class="{{ $element.icon }}" aria-hidden="true"></i>
+                                </div>
+                            {{ with $element.url }}
+                            </a>
+                            {{ end }}
+                            <h3 class="feature-title">
+                                {{ with $element.url }}
+                                <a href="{{ $element.url }}">{{ $element.name | markdownify }}</a>
+                                {{ else }}
+                                {{ $element.name | markdownify }}
+                                {{ end }}
+                            </h3>
+                            <p class="feature-description">{{ $element.description | markdownify }}</p>
+                            {{ if $element.learn_more_url }}
+                            <p class="feature-link">
+                                <a href="{{ $element.learn_more_url }}" class="btn btn-template-transparent-primary btn-sm" aria-label="Learn more about {{ $element.name | plainify }}">
+                                    Learn More <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            </p>
+                            {{ end }}
+                        </article>
+                    </div>
+                {{ end }}
+            {{ end }}
+          </div>
+        {{ end }}
+        
+        <!-- Call to action for breed information -->
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <div class="breed-cta">
+                    <h3>Want to Learn More About Spanish Water Dogs?</h3>
+                    <p class="lead">Explore our comprehensive breed information, health resources, and training guides.</p>
+                    <a href="/breed/" class="btn btn-template-main btn-lg" aria-label="Explore detailed breed information">
+                        Explore Breed Information <i class="fas fa-paw" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ end }}
+{{ end }}
+{{ end }}
+{{ end }}

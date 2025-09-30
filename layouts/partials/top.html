@@ -1,0 +1,30 @@
+{{ if .Site.Params.topbar.enable }}
+<header role="banner">
+  <div id="top" class="club-topbar">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-5 col-sm-6 col-md-8">
+          <div class="topbar-text" role="complementary" aria-label="Club contact information">
+            {{ .Site.Params.topbar.text | safeHTML }}
+          </div>
+        </div>
+        <div class="col-xs-7 col-sm-6 col-md-4">
+          <div class="social" role="navigation" aria-label="Social media and contact links">
+            {{ range .Site.Menus.topbar.ByWeight }}
+            <a href="{{ .URL | safeURL }}" 
+               {{ if .Params.target }}target="{{ .Params.target }}"{{ else }}target="_blank"{{ end }}
+               {{ if .Params.rel }}rel="{{ .Params.rel }}"{{ else }}rel="noopener"{{ end }}
+               aria-label="{{ .Name }}"
+               class="social-link"
+               data-animate-hover="pulse">
+               {{ .Pre | safeHTML }}
+               <span class="sr-only">{{ .Name }}</span>
+            </a>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+{{ end }}

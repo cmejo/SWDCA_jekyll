@@ -1,0 +1,475 @@
+{{ define "main" }}
+<div class="health-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-9">
+                <div class="health-article">
+                    <!-- Health Article Header -->
+                    <header class="health-header">
+                        <h1 class="health-title">{{ .Title }}</h1>
+                        {{ if .Params.description }}
+                        <p class="health-description">{{ .Params.description }}</p>
+                        {{ end }}
+                        
+                        <!-- Health-specific metadata -->
+                        {{ if .Params.health_topic }}
+                        <div class="health-metadata">
+                            <div class="health-meta-item">
+                                <strong>Health Topic:</strong> {{ .Params.health_topic }}
+                            </div>
+                            {{ if .Params.condition_type }}
+                            <div class="health-meta-item">
+                                <strong>Type:</strong> {{ .Params.condition_type }}
+                            </div>
+                            {{ end }}
+                            {{ if .Params.testing_available }}
+                            <div class="health-meta-item">
+                                <strong>Testing Available:</strong> 
+                                <span class="badge badge-success">Yes</span>
+                            </div>
+                            {{ end }}
+                        </div>
+                        {{ end }}
+                    </header>
+
+                    <!-- Health Content -->
+                    <div class="health-body">
+                        {{ .Content }}
+                    </div>
+
+                    <!-- Health-specific information boxes -->
+                    {{ if or .Params.symptoms .Params.treatment_options .Params.prevention_measures }}
+                    <div class="health-info-boxes">
+                        {{ if .Params.symptoms }}
+                        <div class="health-info-box symptoms">
+                            <h4><i class="fas fa-exclamation-triangle"></i> Symptoms</h4>
+                            <ul>
+                                {{ range .Params.symptoms }}
+                                <li>{{ . }}</li>
+                                {{ end }}
+                            </ul>
+                        </div>
+                        {{ end }}
+
+                        {{ if .Params.treatment_options }}
+                        <div class="health-info-box treatment">
+                            <h4><i class="fas fa-medkit"></i> Treatment Options</h4>
+                            <ul>
+                                {{ range .Params.treatment_options }}
+                                <li>{{ . }}</li>
+                                {{ end }}
+                            </ul>
+                        </div>
+                        {{ end }}
+
+                        {{ if .Params.prevention_measures }}
+                        <div class="health-info-box prevention">
+                            <h4><i class="fas fa-shield-alt"></i> Prevention</h4>
+                            <ul>
+                                {{ range .Params.prevention_measures }}
+                                <li>{{ . }}</li>
+                                {{ end }}
+                            </ul>
+                        </div>
+                        {{ end }}
+                    </div>
+                    {{ end }}
+
+                    <!-- Testing Information -->
+                    {{ if .Params.testing_available }}
+                    <div class="testing-info">
+                        <h3>Testing Information</h3>
+                        {{ if .Params.test_type }}
+                        <p><strong>Test Type:</strong> {{ .Params.test_type }}</p>
+                        {{ end }}
+                        {{ if .Params.testing_labs }}
+                        <p><strong>Testing Laboratories:</strong> {{ delimit .Params.testing_labs ", " }}</p>
+                        {{ end }}
+                        {{ if .Params.recommended_frequency }}
+                        <p><strong>Recommended Frequency:</strong> {{ .Params.recommended_frequency }}</p>
+                        {{ end }}
+                    </div>
+                    {{ end }}
+
+                    <!-- Related Resources -->
+                    {{ if .Params.external_resources }}
+                    <div class="external-resources">
+                        <h3>Additional Resources</h3>
+                        <ul>
+                            {{ range .Params.external_resources }}
+                            <li>{{ . }}</li>
+                            {{ end }}
+                        </ul>
+                    </div>
+                    {{ end }}
+
+                    <!-- Article Footer -->
+                    <footer class="health-footer">
+                        <div class="health-tags">
+                            {{ if .Params.tags }}
+                            <strong>Tags:</strong>
+                            {{ range .Params.tags }}
+                            <span class="tag">{{ . }}</span>
+                            {{ end }}
+                            {{ end }}
+                        </div>
+                        
+                        <div class="health-updated">
+                            <small>Last updated: {{ .Date.Format "January 2, 2006" }}</small>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+
+            <!-- Health Sidebar -->
+            <div class="col-md-3">
+                <div class="health-sidebar">
+                    <!-- Quick Navigation -->
+                    <div class="sidebar-section">
+                        <h4>Health Topics</h4>
+                        <ul class="health-nav">
+                            <li><a href="/health/testing/">Health Testing</a></li>
+                            <li><a href="/health/requirements-summary/">Requirements Summary</a></li>
+                            <li><a href="/health/genetics/">Genetic Information</a></li>
+                            <li><a href="/health/conditions/">Health Conditions</a></li>
+                            <li><a href="/health/database/">Health Database</a></li>
+                            <li><a href="/health/wellness/">Wellness Guidelines</a></li>
+                            <li><a href="/health/research/">Research & Studies</a></li>
+                            <li><a href="/health/resources/">Health Resources</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Emergency Contacts -->
+                    <div class="sidebar-section emergency">
+                        <h4><i class="fas fa-phone-alt"></i> Emergency Contacts</h4>
+                        <div class="emergency-contact">
+                            <strong>ASPCA Poison Control</strong><br>
+                            <a href="tel:+18884264435">(888) 426-4435</a>
+                        </div>
+                        <div class="emergency-contact">
+                            <strong>Pet Poison Helpline</strong><br>
+                            <a href="tel:+18557647661">(855) 764-7661</a>
+                        </div>
+                    </div>
+
+                    <!-- Health Committee Contact -->
+                    <div class="sidebar-section contact">
+                        <h4><i class="fas fa-envelope"></i> Health Committee</h4>
+                        <p>Questions about breed health?</p>
+                        <a href="mailto:health@swdclub.org" class="btn btn-primary btn-sm">
+                            Contact Health Committee
+                        </a>
+                    </div>
+
+                    <!-- Related Articles -->
+                    {{ $related := .Site.RegularPages.Related . | first 5 }}
+                    {{ if $related }}
+                    <div class="sidebar-section">
+                        <h4>Related Articles</h4>
+                        <ul class="related-articles">
+                            {{ range $related }}
+                            <li><a href="{{ .Permalink }}">{{ .Title }}</a></li>
+                            {{ end }}
+                        </ul>
+                    </div>
+                    {{ end }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.health-content {
+    padding: 2rem 0;
+}
+
+.health-article {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.health-header {
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.health-title {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+.health-description {
+    font-size: 1.2rem;
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+.health-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.health-meta-item {
+    background: #f8f9fa;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.health-body {
+    line-height: 1.7;
+    font-size: 1.1rem;
+}
+
+.health-body h2 {
+    color: #2c3e50;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid #007bff;
+    padding-left: 1rem;
+}
+
+.health-body h3 {
+    color: #495057;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.health-info-boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.health-info-box {
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid;
+}
+
+.health-info-box.symptoms {
+    background: #fff5f5;
+    border-left-color: #e53e3e;
+}
+
+.health-info-box.treatment {
+    background: #f0fff4;
+    border-left-color: #38a169;
+}
+
+.health-info-box.prevention {
+    background: #f7fafc;
+    border-left-color: #3182ce;
+}
+
+.health-info-box h4 {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.health-info-box ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.health-info-box li {
+    margin-bottom: 0.5rem;
+}
+
+.testing-info {
+    background: #e3f2fd;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 2rem 0;
+    border-left: 4px solid #1976d2;
+}
+
+.external-resources {
+    background: #f3e5f5;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 2rem 0;
+    border-left: 4px solid #7b1fa2;
+}
+
+.health-footer {
+    border-top: 1px solid #e9ecef;
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.health-tags .tag {
+    background: #e9ecef;
+    color: #495057;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+}
+
+.health-sidebar {
+    padding-left: 1rem;
+}
+
+.sidebar-section {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.sidebar-section h4 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.health-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.health-nav li {
+    margin-bottom: 0.5rem;
+}
+
+.health-nav a {
+    color: #007bff;
+    text-decoration: none;
+    padding: 0.25rem 0;
+    display: block;
+    transition: color 0.2s ease;
+}
+
+.health-nav a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+.emergency {
+    border-left: 4px solid #dc3545;
+}
+
+.emergency-contact {
+    margin-bottom: 1rem;
+}
+
+.emergency-contact:last-child {
+    margin-bottom: 0;
+}
+
+.emergency-contact strong {
+    display: block;
+    color: #dc3545;
+}
+
+.emergency-contact a {
+    color: #dc3545;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.contact {
+    border-left: 4px solid #28a745;
+}
+
+.related-articles {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.related-articles li {
+    margin-bottom: 0.5rem;
+}
+
+.related-articles a {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.related-articles a:hover {
+    text-decoration: underline;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.25rem;
+}
+
+.badge-success {
+    color: #fff;
+    background-color: #28a745;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .health-title {
+        font-size: 2rem;
+    }
+    
+    .health-metadata {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .health-info-boxes {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .health-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .health-sidebar {
+        padding-left: 0;
+        margin-top: 2rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .health-sidebar {
+        display: none;
+    }
+    
+    .health-article {
+        box-shadow: none;
+        padding: 0;
+    }
+    
+    .health-info-boxes {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{{ end }}

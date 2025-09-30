@@ -1,0 +1,69 @@
+User-agent: *
+{{ if hugo.IsServer }}
+# Development environment - disallow all
+Disallow: /
+{{ else }}
+# Production environment
+Disallow: /admin/
+Disallow: /private/
+Disallow: /.git/
+Disallow: /search/
+Disallow: /*?*
+Disallow: /404.html
+Disallow: /offline.html
+
+# Allow specific paths
+Allow: /css/
+Allow: /js/
+Allow: /img/
+Allow: /fonts/
+
+# Crawl delay for respectful crawling
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: {{ .Site.BaseURL }}sitemap.xml
+
+# Additional sitemaps
+Sitemap: {{ .Site.BaseURL }}index.xml
+{{ end }}
+
+# Specific bot instructions
+User-agent: Googlebot
+Disallow: /admin/
+Disallow: /private/
+Allow: /
+
+User-agent: Bingbot
+Disallow: /admin/
+Disallow: /private/
+Allow: /
+
+User-agent: Slurp
+Disallow: /admin/
+Disallow: /private/
+Allow: /
+
+# Social media bots
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+# Archive bots
+User-agent: ia_archiver
+Allow: /
+
+# Block problematic bots
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /

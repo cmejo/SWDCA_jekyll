@@ -1,0 +1,233 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <article class="membership-article">
+                <header class="membership-header">
+                    <h1>{{ .Title }}</h1>
+                    {{ if .Params.description }}
+                    <p class="lead">{{ .Params.description }}</p>
+                    {{ end }}
+                    
+                    <!-- Membership Type Badge -->
+                    {{ if .Params.membership_type }}
+                    <div class="membership-badges mb-3">
+                        <span class="badge badge-primary badge-lg">{{ .Params.membership_type }} Membership</span>
+                        {{ if .Params.annual_dues }}
+                        <span class="badge badge-info badge-lg">{{ .Params.annual_dues }}/year</span>
+                        {{ end }}
+                    </div>
+                    {{ end }}
+                </header>
+
+                <div class="membership-content">
+                    {{ .Content }}
+                </div>
+
+                <!-- Membership Details -->
+                {{ if or .Params.eligibility_requirements .Params.benefits .Params.responsibilities }}
+                <div class="membership-details mt-5">
+                    <div class="row">
+                        <!-- Eligibility Requirements -->
+                        {{ if .Params.eligibility_requirements }}
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0"><i class="fa fa-check-circle"></i> Eligibility Requirements</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled">
+                                        {{ range .Params.eligibility_requirements }}
+                                        <li><i class="fa fa-arrow-right text-primary"></i> {{ . }}</li>
+                                        {{ end }}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        {{ end }}
+
+                        <!-- Benefits -->
+                        {{ if .Params.benefits }}
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-header bg-success text-white">
+                                    <h5 class="mb-0"><i class="fa fa-star"></i> Member Benefits</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled">
+                                        {{ range .Params.benefits }}
+                                        <li><i class="fa fa-check text-success"></i> {{ . }}</li>
+                                        {{ end }}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        {{ end }}
+                    </div>
+
+                    <!-- Responsibilities -->
+                    {{ if .Params.responsibilities }}
+                    <div class="row">
+                        <div class="col-12 mb-4">
+                            <div class="card">
+                                <div class="card-header bg-warning text-dark">
+                                    <h5 class="mb-0"><i class="fa fa-handshake-o"></i> Member Responsibilities</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled">
+                                        {{ range .Params.responsibilities }}
+                                        <li><i class="fa fa-circle-o text-warning"></i> {{ . }}</li>
+                                        {{ end }}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{ end }}
+                </div>
+                {{ end }}
+
+                <!-- Application Process -->
+                {{ if .Params.application_process }}
+                <div class="application-process mt-5">
+                    <h3><i class="fa fa-clipboard"></i> Application Process</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <ol class="application-steps">
+                                {{ range .Params.application_process }}
+                                <li class="mb-2">{{ . }}</li>
+                                {{ end }}
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Contact Information -->
+                {{ if or .Params.contact_email .Params.contact_phone .Params.membership_chair }}
+                <div class="membership-contact mt-5">
+                    <h3><i class="fa fa-envelope"></i> Contact Information</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            {{ if .Params.membership_chair }}
+                            <p><strong>{{ .Params.membership_chair }}</strong><br>
+                            Membership Chair</p>
+                            {{ end }}
+                            {{ if .Params.contact_email }}
+                            <p><i class="fa fa-envelope"></i> <a href="mailto:{{ .Params.contact_email }}">{{ .Params.contact_email }}</a></p>
+                            {{ end }}
+                            {{ if .Params.contact_phone }}
+                            <p><i class="fa fa-phone"></i> {{ .Params.contact_phone }}</p>
+                            {{ end }}
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Action Buttons -->
+                <div class="membership-actions mt-5">
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                        <a href="/membership/application/" class="btn btn-primary btn-lg">Apply Now</a>
+                        <a href="/membership/" class="btn btn-outline-secondary">Back to Membership</a>
+                        {{ if .Params.application_form_url }}
+                        <a href="{{ .Params.application_form_url }}" class="btn btn-outline-primary" target="_blank">Download Form</a>
+                        {{ end }}
+                    </div>
+                </div>
+
+                <!-- Metadata -->
+                <div class="membership-meta mt-4 pt-4 border-top">
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ if .Date }}
+                            <small class="text-muted">Last updated: {{ .Date.Format "January 2, 2006" }}</small>
+                            {{ end }}
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            {{ if .Params.categories }}
+                            {{ range .Params.categories }}
+                            <span class="badge badge-secondary">{{ . }}</span>
+                            {{ end }}
+                            {{ end }}
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <!-- Membership Sidebar -->
+            <div class="membership-sidebar">
+                <!-- Quick Info -->
+                {{ if or .Params.annual_dues .Params.application_fee .Params.renewal_date }}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Quick Info</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ if .Params.annual_dues }}
+                        <p><strong>Annual Dues:</strong> {{ .Params.annual_dues }}</p>
+                        {{ end }}
+                        {{ if .Params.application_fee }}
+                        <p><strong>Application Fee:</strong> {{ .Params.application_fee }}</p>
+                        {{ end }}
+                        {{ if .Params.renewal_date }}
+                        <p><strong>Renewal Date:</strong> {{ .Params.renewal_date }}</p>
+                        {{ end }}
+                        {{ if .Params.voting_rights }}
+                        <p><strong>Voting Rights:</strong> {{ if .Params.voting_rights }}Yes{{ else }}No{{ end }}</p>
+                        {{ end }}
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Payment Methods -->
+                {{ if .Params.payment_methods }}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Payment Methods</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            {{ range .Params.payment_methods }}
+                            <li><i class="fa fa-credit-card text-success"></i> {{ . }}</li>
+                            {{ end }}
+                        </ul>
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Related Membership Pages -->
+                {{ $related := where (where .Site.RegularPages "Section" "membership") "Title" "!=" .Title | first 5 }}
+                {{ if $related }}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Related Information</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ range $related }}
+                        <div class="mb-2">
+                            <a href="{{ .Permalink }}">{{ .Title }}</a>
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Contact Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Need Help?</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Have questions about membership? Contact our membership team.</p>
+                        <div class="d-grid">
+                            <a href="/contact/" class="btn btn-outline-primary">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{ end }}

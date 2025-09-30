@@ -1,0 +1,237 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Page Header -->
+            <div class="membership-header text-center mb-5">
+                <h1 class="display-4">{{ .Title }}</h1>
+                {{ if .Params.description }}
+                <p class="lead">{{ .Params.description }}</p>
+                {{ end }}
+                
+                <!-- Call to Action -->
+                <div class="cta-buttons mt-4">
+                    <a href="/membership/application/" class="btn btn-primary btn-lg me-3">
+                        <i class="fa fa-user-plus"></i> Join Now
+                    </a>
+                    <a href="/membership/benefits/" class="btn btn-outline-primary btn-lg">
+                        <i class="fa fa-star"></i> View Benefits
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="row">
+        <div class="col-md-8">
+            <div class="membership-content">
+                {{ .Content }}
+            </div>
+
+            <!-- Membership Types Overview -->
+            <div class="membership-types mt-5">
+                <h2><i class="fa fa-users"></i> Membership Types</h2>
+                <div class="row">
+                    {{ range where .Site.RegularPages "Section" "membership" }}
+                    {{ if and (ne .Title "Membership") (ne .Title "Member Directory") }}
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h5 class="card-title">
+                                    <a href="{{ .Permalink }}" class="text-decoration-none">{{ .Title }}</a>
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                {{ if .Params.description }}
+                                <p class="card-text">{{ .Params.description }}</p>
+                                {{ else }}
+                                <p class="card-text">{{ .Summary | truncate 120 }}</p>
+                                {{ end }}
+                                
+                                <!-- Membership Details -->
+                                {{ if .Params.annual_dues }}
+                                <div class="membership-details mb-3">
+                                    <span class="badge badge-info">{{ .Params.annual_dues }}/year</span>
+                                    {{ if .Params.voting_rights }}
+                                    <span class="badge badge-success">Voting Rights</span>
+                                    {{ end }}
+                                </div>
+                                {{ end }}
+                            </div>
+                            <div class="card-footer">
+                                <a href="{{ .Permalink }}" class="btn btn-outline-primary btn-sm">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    {{ end }}
+                    {{ end }}
+                </div>
+            </div>
+
+            <!-- Application Process Overview -->
+            <div class="application-overview mt-5">
+                <h2><i class="fa fa-clipboard"></i> How to Join</h2>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 text-center mb-3">
+                                <div class="step-icon">
+                                    <i class="fa fa-file-text fa-3x text-primary"></i>
+                                </div>
+                                <h5>1. Choose Type</h5>
+                                <p>Select the membership type that fits your needs</p>
+                            </div>
+                            <div class="col-md-3 text-center mb-3">
+                                <div class="step-icon">
+                                    <i class="fa fa-edit fa-3x text-primary"></i>
+                                </div>
+                                <h5>2. Complete Application</h5>
+                                <p>Fill out the membership application form</p>
+                            </div>
+                            <div class="col-md-3 text-center mb-3">
+                                <div class="step-icon">
+                                    <i class="fa fa-credit-card fa-3x text-primary"></i>
+                                </div>
+                                <h5>3. Pay Dues</h5>
+                                <p>Submit payment for annual membership dues</p>
+                            </div>
+                            <div class="col-md-3 text-center mb-3">
+                                <div class="step-icon">
+                                    <i class="fa fa-check-circle fa-3x text-success"></i>
+                                </div>
+                                <h5>4. Welcome!</h5>
+                                <p>Receive confirmation and member materials</p>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <a href="/membership/application/" class="btn btn-primary btn-lg">
+                                <i class="fa fa-arrow-right"></i> Start Application
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <div class="membership-sidebar">
+                <!-- Quick Actions -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fa fa-bolt"></i> Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="/membership/application/" class="btn btn-primary">
+                                <i class="fa fa-user-plus"></i> Apply for Membership
+                            </a>
+                            <a href="/membership/benefits/" class="btn btn-outline-primary">
+                                <i class="fa fa-star"></i> View Benefits
+                            </a>
+                            <a href="/membership/directory/" class="btn btn-outline-secondary">
+                                <i class="fa fa-users"></i> Member Directory
+                            </a>
+                            <a href="/contact/" class="btn btn-outline-info">
+                                <i class="fa fa-envelope"></i> Contact Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Membership Stats -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fa fa-bar-chart"></i> Membership Info</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="stat-item mb-2">
+                            <strong>Active Members:</strong> 500+
+                        </div>
+                        <div class="stat-item mb-2">
+                            <strong>Founded:</strong> 1986
+                        </div>
+                        <div class="stat-item mb-2">
+                            <strong>Regions:</strong> Nationwide
+                        </div>
+                        <div class="stat-item">
+                            <strong>International:</strong> 15+ Countries
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fa fa-envelope"></i> Membership Contact</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Membership Secretary</strong><br>
+                        Jane Smith</p>
+                        <p><i class="fa fa-envelope"></i> <a href="mailto:membership@swdclub.org">membership@swdclub.org</a></p>
+                        <p><i class="fa fa-phone"></i> (555) 987-6543</p>
+                        <p><i class="fa fa-clock-o"></i> Mon-Fri, 9 AM - 5 PM EST</p>
+                    </div>
+                </div>
+
+                <!-- Testimonial -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fa fa-quote-left"></i> Member Testimonial</h5>
+                    </div>
+                    <div class="card-body">
+                        <blockquote class="blockquote">
+                            <p class="mb-0">"Joining the Spanish Water Dog Club has been one of the best decisions I've made. The community support and educational resources are invaluable."</p>
+                            <footer class="blockquote-footer mt-2">
+                                <cite title="Source Title">Sarah Johnson, Member since 2018</cite>
+                            </footer>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Membership Benefits Preview -->
+<div class="membership-benefits-preview bg-light py-5 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <h2>Why Join Our Club?</h2>
+                <p class="lead">Discover the benefits of Spanish Water Dog Club membership</p>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-3 text-center mb-4">
+                <i class="fa fa-graduation-cap fa-3x text-primary mb-3"></i>
+                <h5>Education</h5>
+                <p>Access to breed-specific training resources and expert guidance</p>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <i class="fa fa-users fa-3x text-primary mb-3"></i>
+                <h5>Community</h5>
+                <p>Connect with fellow Spanish Water Dog enthusiasts nationwide</p>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <i class="fa fa-calendar fa-3x text-primary mb-3"></i>
+                <h5>Events</h5>
+                <p>Discounted entry to shows, matches, and educational seminars</p>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <i class="fa fa-heart fa-3x text-primary mb-3"></i>
+                <h5>Support</h5>
+                <p>Lifetime support for you and your Spanish Water Dog</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <a href="/membership/benefits/" class="btn btn-primary btn-lg">
+                    <i class="fa fa-arrow-right"></i> View All Benefits
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{{ end }}

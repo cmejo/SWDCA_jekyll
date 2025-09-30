@@ -1,0 +1,409 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <article class="breeder-article">
+                <header class="breeder-header">
+                    <h1>{{ .Params.breeder_name }}</h1>
+                    {{ if .Params.kennel_name }}
+                    <h2 class="kennel-name">{{ .Params.kennel_name }}</h2>
+                    {{ end }}
+                    {{ if .Params.description }}
+                    <p class="lead">{{ .Params.description }}</p>
+                    {{ end }}
+                    
+                    <!-- Breeder Status Badges -->
+                    <div class="breeder-badges mb-3">
+                        {{ if .Params.club_member }}
+                        <span class="badge badge-primary badge-lg">Club Member</span>
+                        {{ end }}
+                        {{ if .Params.akc_member }}
+                        <span class="badge badge-success badge-lg">AKC Member</span>
+                        {{ end }}
+                        {{ if .Params.health_testing }}
+                        <span class="badge badge-info badge-lg">Health Testing</span>
+                        {{ end }}
+                        {{ if .Params.accepting_inquiries }}
+                        <span class="badge badge-warning badge-lg">Accepting Inquiries</span>
+                        {{ else }}
+                        <span class="badge badge-secondary badge-lg">Not Accepting Inquiries</span>
+                        {{ end }}
+                    </div>
+                </header>
+
+                <!-- Breeder Quick Info -->
+                <div class="breeder-quick-info mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6><i class="fa fa-map-marker"></i> Location</h6>
+                                    <p>{{ .Params.location }}</p>
+                                    {{ if .Params.years_breeding }}
+                                    <h6><i class="fa fa-calendar"></i> Experience</h6>
+                                    <p>{{ .Params.years_breeding }}</p>
+                                    {{ end }}
+                                </div>
+                                <div class="col-md-6">
+                                    {{ if .Params.puppy_price_range }}
+                                    <h6><i class="fa fa-dollar"></i> Price Range</h6>
+                                    <p>{{ .Params.puppy_price_range }}</p>
+                                    {{ end }}
+                                    {{ if .Params.next_litter_expected }}
+                                    <h6><i class="fa fa-clock-o"></i> Next Litter</h6>
+                                    <p>{{ .Params.next_litter_expected }}</p>
+                                    {{ end }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Breeder Content -->
+                <div class="breeder-content">
+                    {{ .Content }}
+                </div>
+
+                <!-- Breeding Philosophy -->
+                {{ if .Params.breeding_philosophy }}
+                <div class="breeding-philosophy mt-5">
+                    <h3><i class="fa fa-heart"></i> Breeding Philosophy</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="lead">{{ .Params.breeding_philosophy }}</p>
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Health Testing -->
+                {{ if .Params.health_testing }}
+                <div class="health-testing mt-5">
+                    <h3><i class="fa fa-stethoscope"></i> Health Testing</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <p>All breeding dogs undergo the following health tests:</p>
+                                    <ul class="health-test-list">
+                                        {{ range .Params.health_testing }}
+                                        <li><i class="fa fa-check text-success"></i> {{ . }}</li>
+                                        {{ end }}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Specialties and Titles -->
+                {{ if or .Params.specialties .Params.titles_earned }}
+                <div class="specialties-titles mt-5">
+                    <div class="row">
+                        {{ if .Params.specialties }}
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0"><i class="fa fa-star"></i> Specializations</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled">
+                                        {{ range .Params.specialties }}
+                                        <li><i class="fa fa-arrow-right text-primary"></i> {{ . }}</li>
+                                        {{ end }}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        {{ end }}
+                        
+                        {{ if .Params.titles_earned }}
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header bg-success text-white">
+                                    <h5 class="mb-0"><i class="fa fa-trophy"></i> Titles Earned</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled">
+                                        {{ range .Params.titles_earned }}
+                                        <li><i class="fa fa-medal text-success"></i> {{ . }}</li>
+                                        {{ end }}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Current Status -->
+                <div class="current-status mt-5">
+                    <h3><i class="fa fa-info-circle"></i> Current Status</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6>Puppy Availability</h6>
+                                    {{ if .Params.current_litters }}
+                                    <p class="text-success"><i class="fa fa-check-circle"></i> Current litters available</p>
+                                    {{ else }}
+                                    <p class="text-muted"><i class="fa fa-times-circle"></i> No current litters</p>
+                                    {{ end }}
+                                    
+                                    {{ if .Params.planned_litters }}
+                                    <p class="text-info"><i class="fa fa-calendar"></i> Planned litters</p>
+                                    {{ else }}
+                                    <p class="text-muted"><i class="fa fa-calendar"></i> No planned litters</p>
+                                    {{ end }}
+                                    
+                                    {{ if .Params.waiting_list }}
+                                    <p class="text-warning"><i class="fa fa-list"></i> Maintaining waiting list</p>
+                                    {{ else }}
+                                    <p class="text-muted"><i class="fa fa-list"></i> No waiting list</p>
+                                    {{ end }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6>Inquiry Status</h6>
+                                    {{ if .Params.accepting_inquiries }}
+                                    <p class="text-success"><i class="fa fa-envelope-open"></i> Accepting inquiries</p>
+                                    {{ else }}
+                                    <p class="text-danger"><i class="fa fa-envelope"></i> Not accepting inquiries</p>
+                                    {{ end }}
+                                    
+                                    {{ if .Params.shipping_available }}
+                                    <p class="text-info"><i class="fa fa-plane"></i> Shipping available</p>
+                                    {{ else }}
+                                    <p class="text-muted"><i class="fa fa-car"></i> Pickup required</p>
+                                    {{ end }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Breeding Practices -->
+                <div class="breeding-practices mt-5">
+                    <h3><i class="fa fa-clipboard"></i> Breeding Practices</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li><i class="fa fa-{{ if .Params.health_guarantees }}check text-success{{ else }}times text-danger{{ end }}"></i> Health guarantees provided</li>
+                                        <li><i class="fa fa-{{ if .Params.contracts_required }}check text-success{{ else }}times text-danger{{ end }}"></i> Contracts required</li>
+                                        <li><i class="fa fa-{{ if .Params.co_ownership_available }}check text-success{{ else }}times text-danger{{ end }}"></i> Co-ownership available</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li><i class="fa fa-{{ if .Params.references_available }}check text-success{{ else }}times text-danger{{ end }}"></i> References available</li>
+                                        <li><i class="fa fa-{{ if .Params.home_visits_required }}check text-success{{ else }}times text-danger{{ end }}"></i> Home visits required</li>
+                                        <li><i class="fa fa-{{ if .Params.shipping_available }}check text-success{{ else }}times text-danger{{ end }}"></i> Shipping available</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            {{ if .Params.breeding_rights }}
+                            <div class="mt-3">
+                                <h6>Breeding Rights Policy:</h6>
+                                <p>{{ .Params.breeding_rights }}</p>
+                            </div>
+                            {{ end }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Awards and Recognition -->
+                {{ if .Params.awards_recognition }}
+                <div class="awards-recognition mt-5">
+                    <h3><i class="fa fa-award"></i> Awards and Recognition</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <ul class="awards-list">
+                                {{ range .Params.awards_recognition }}
+                                <li><i class="fa fa-trophy text-warning"></i> {{ . }}</li>
+                                {{ end }}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Contact Actions -->
+                {{ if .Params.accepting_inquiries }}
+                <div class="contact-actions mt-5">
+                    <div class="card bg-light">
+                        <div class="card-body text-center">
+                            <h5>Interested in a Puppy?</h5>
+                            <p>Contact {{ .Params.breeder_name }} to learn more about available puppies and upcoming litters.</p>
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                                {{ if .Params.contact_email }}
+                                <a href="mailto:{{ .Params.contact_email }}" class="btn btn-success btn-lg">
+                                    <i class="fa fa-envelope"></i> Send Email
+                                </a>
+                                {{ end }}
+                                {{ if .Params.contact_phone }}
+                                <a href="tel:{{ .Params.contact_phone }}" class="btn btn-primary btn-lg">
+                                    <i class="fa fa-phone"></i> Call Now
+                                </a>
+                                {{ end }}
+                                {{ if .Params.website }}
+                                <a href="{{ .Params.website }}" class="btn btn-outline-primary btn-lg" target="_blank">
+                                    <i class="fa fa-globe"></i> Visit Website
+                                </a>
+                                {{ end }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{ else }}
+                <div class="contact-actions mt-5">
+                    <div class="alert alert-warning">
+                        <h5><i class="fa fa-exclamation-triangle"></i> Not Currently Accepting Inquiries</h5>
+                        <p>{{ .Params.breeder_name }} is not currently accepting new inquiries. Please check back in the future or contact other breeders in our directory.</p>
+                        <a href="/breeders/" class="btn btn-primary">View Other Breeders</a>
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Metadata -->
+                <div class="breeder-meta mt-4 pt-4 border-top">
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ if .Date }}
+                            <small class="text-muted">Listing updated: {{ .Date.Format "January 2, 2006" }}</small>
+                            {{ end }}
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            {{ if .Params.categories }}
+                            {{ range .Params.categories }}
+                            <span class="badge badge-secondary">{{ . }}</span>
+                            {{ end }}
+                            {{ end }}
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <!-- Breeder Sidebar -->
+            <div class="breeder-sidebar">
+                <!-- Contact Information -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Contact Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>{{ .Params.breeder_name }}</strong></p>
+                        {{ if .Params.location }}
+                        <p><i class="fa fa-map-marker"></i> {{ .Params.location }}</p>
+                        {{ end }}
+                        {{ if .Params.contact_email }}
+                        <p><i class="fa fa-envelope"></i> <a href="mailto:{{ .Params.contact_email }}">{{ .Params.contact_email }}</a></p>
+                        {{ end }}
+                        {{ if .Params.contact_phone }}
+                        <p><i class="fa fa-phone"></i> <a href="tel:{{ .Params.contact_phone }}">{{ .Params.contact_phone }}</a></p>
+                        {{ end }}
+                        {{ if .Params.website }}
+                        <p><i class="fa fa-globe"></i> <a href="{{ .Params.website }}" target="_blank">Visit Website</a></p>
+                        {{ end }}
+                        
+                        <!-- Social Media -->
+                        {{ if or .Params.facebook .Params.instagram }}
+                        <div class="social-media mt-3">
+                            <h6>Follow Us:</h6>
+                            {{ if .Params.facebook }}
+                            <a href="{{ .Params.facebook }}" class="btn btn-outline-primary btn-sm" target="_blank">
+                                <i class="fa fa-facebook"></i> Facebook
+                            </a>
+                            {{ end }}
+                            {{ if .Params.instagram }}
+                            <a href="{{ .Params.instagram }}" class="btn btn-outline-info btn-sm" target="_blank">
+                                <i class="fa fa-instagram"></i> Instagram
+                            </a>
+                            {{ end }}
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+
+                <!-- Quick Facts -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Quick Facts</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ if .Params.years_breeding }}
+                        <p><strong>Experience:</strong> {{ .Params.years_breeding }}</p>
+                        {{ end }}
+                        {{ if .Params.puppy_price_range }}
+                        <p><strong>Price Range:</strong> {{ .Params.puppy_price_range }}</p>
+                        {{ end }}
+                        <p><strong>Preferred Contact:</strong> {{ .Params.preferred_contact | default "Email" | title }}</p>
+                        <p><strong>Club Member:</strong> {{ if .Params.club_member }}Yes{{ else }}No{{ end }}</p>
+                        <p><strong>AKC Member:</strong> {{ if .Params.akc_member }}Yes{{ else }}No{{ end }}</p>
+                    </div>
+                </div>
+
+                <!-- References -->
+                {{ if .Params.veterinarian_reference }}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Veterinary Reference</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>{{ .Params.veterinarian_reference }}</p>
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Other Breeders -->
+                {{ $otherBreeders := where .Site.RegularPages "Type" "breeder" }}
+                {{ $otherBreeders = where $otherBreeders "Title" "!=" .Title }}
+                {{ if .Params.regions }}
+                {{ $otherBreeders = where $otherBreeders "Params.regions" "intersect" .Params.regions }}
+                {{ end }}
+                {{ $otherBreeders = $otherBreeders | first 5 }}
+                
+                {{ if $otherBreeders }}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Other Breeders in Region</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ range $otherBreeders }}
+                        <div class="mb-3">
+                            <h6><a href="{{ .Permalink }}">{{ .Params.breeder_name }}</a></h6>
+                            {{ if .Params.location }}
+                            <small class="text-muted">{{ .Params.location }}</small>
+                            {{ end }}
+                            {{ if .Params.accepting_inquiries }}
+                            <br><small class="text-success">Accepting inquiries</small>
+                            {{ end }}
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Important Notice -->
+                <div class="card">
+                    <div class="card-header bg-warning text-dark">
+                        <h5><i class="fa fa-exclamation-triangle"></i> Important</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><small>Always verify health testing, visit facilities, and check references before purchasing a puppy.</small></p>
+                        <p><small>The Spanish Water Dog Club of America does not guarantee or endorse any breeder listings.</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{ end }}

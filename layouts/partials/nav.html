@@ -1,0 +1,166 @@
+<!-- Skip Links for Accessibility -->
+<a href="#main" class="skip-link">Skip to main content</a>
+<a href="#navigation" class="skip-link">Skip to navigation</a>
+
+<header class="navbar-affixed-top" data-spy="affix" data-offset-top="62">
+    <div class="navbar navbar-default yamm {{ if .Site.Params.dropdown_mouse_over }}mouseover{{ end }}" role="navigation" id="navigation" aria-label="Main navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand home" href="{{ "/" | relLangURL }}" aria-label="Spanish Water Dog Club of America - Home">
+                    {{ if default false .Site.Params.disabled_logo }}
+                      <h1 class="logo-text">{{ .Site.Params.logo_text }}</h1>
+                    {{ else }}
+                      <img src="{{ .Site.Params.logo | relURL }}" alt="Spanish Water Dog Club of America logo" class="hidden-xs hidden-sm main-logo" />
+                      <img src="{{ .Site.Params.logo_small | relURL }}" alt="Spanish Water Dog Club of America logo" class="visible-xs visible-sm mobile-logo" />
+                    {{ end }}
+                    <span class="sr-only">{{ .Title }} - {{ i18n "navHome" }}</span>
+                </a>
+                <div class="navbar-buttons">
+                    <button type="button" class="navbar-toggle btn-template-main" data-toggle="collapse" data-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation menu" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'false' ? 'true' : 'false')">
+                      <span class="sr-only">{{ i18n "navToggle" }}</span>
+                        <i class="fas fa-bars" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <!--/.navbar-header -->
+
+            <div class="navbar-collapse collapse" id="navigation" role="menubar">
+                <ul class="nav navbar-nav navbar-right" role="menu">
+                  {{ $current := . }}
+
+                  {{ range .Site.Menus.main.ByWeight }}
+                  {{ $topLevel := replace .URL "/" "" }}
+                  {{ $active := "" }}
+
+                  {{ if eq $current.RelPermalink .URL }}
+                    {{ $active = "active" }}
+                  {{ end }}
+
+                  {{ if eq $current.Type $topLevel }}
+                    {{ $active = "active" }}
+                  {{ end }}
+
+                  {{ if and (or (eq $current.RelPermalink .URL) (eq "term" $current.Kind)) (in (slice "page" "term") $current.Kind) }}
+                    {{ range (split .URL "/") }}
+                      {{ if eq "blog" . }}
+                        {{ $active = "active" }}
+                      {{ end }}
+                    {{ end }}
+                  {{ end }}
+
+                  {{ if .HasChildren }}
+                    <!-- Check if the first child marks a menu section identifier -->
+                    {{ $hasSections := (hasPrefix (index .Children 0).Identifier "section.") }}
+                    <li class="dropdown{{ if $hasSections }} use-yamm yamm-fw{{end}} {{ $active }}" role="menuitem">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" tabindex="0">{{ .Name }} <span class="caret" aria-hidden="true"></span></a>
+                        {{ if $hasSections }}
+                        <ul class="dropdown-menu" role="menu" aria-label="{{ .Name }} submenu">
+                            <li>
+                            <div class="yamm-content">
+                            <div class="row">
+                                {{ if ne .URL "" }}
+                                <div class="col-sm-6">
+                                    <img src="{{ .URL }}" class="img-responsive hidden-xs" alt=""/>
+                                </div>
+                                {{ end }}
+                                <div class="col-sm-3">
+                                {{ range .Children.ByWeight }}
+                                    {{ $column := printf "%s" .Post }}
+                                    {{ if eq $column "1" }}
+                                    <h5>{{ .Name }}</h5>
+                                    {{ if .HasChildren }}
+                                    <ul role="menu">
+                                    {{ range .Children.ByWeight }}
+                                    <li role="menuitem"><a href="{{ .URL }}" tabindex="0">{{ .Name }}</a></li>
+                                    {{- end }}
+                                    </ul>
+                                    {{ end }}
+                                    {{ end }}
+                                {{ end }}
+                                </div>
+                                <div class="col-sm-3">
+                                {{ range .Children.ByWeight }}
+                                    {{ $column := printf "%s" .Post }}
+                                    {{ if eq $column "2" }}
+                                    <h5>{{ .Name }}</h5>
+                                    {{ if .HasChildren }}
+                                    <ul role="menu">
+                                    {{ range .Children.ByWeight }}
+                                    <li role="menuitem"><a href="{{ .URL }}" tabindex="0">{{ .Name }}</a></li>
+                                    {{ end }}
+                                    </ul>
+                                    {{ end }}
+                                    {{ end }}
+                                {{ end }}
+                                </div>
+                                {{ if eq .URL "" }}
+                                <div class="col-sm-3">
+                                {{ range .Children }}
+                                    {{ $column := printf "%s" .Post }}
+                                    {{ if eq $column "3" }}
+                                    <h5>{{ .Name }}</h5>
+                                    {{ if .HasChildren }}
+                                    <ul role="menu">
+                                    {{ range .Children.ByWeight }}
+                                    <li role="menuitem"><a href="{{ .URL }}" tabindex="0">{{ .Name }}</a></li>
+                                    {{ end }}
+                                    </ul>
+                                    {{ end }}
+                                    {{ end }}
+                                {{ end }}
+                                </div>
+                                <div class="col-sm-3">
+                                {{ range .Children }}
+                                    {{ $column := printf "%s" .Post }}
+                                    {{ if eq $column "4" }}
+                                    <h5>{{ .Name }}</h5>
+                                    {{ if .HasChildren }}
+                                    <ul role="menu">
+                                    {{ range .Children.ByWeight }}
+                                    <li role="menuitem"><a href="{{ .URL }}" tabindex="0">{{ .Name }}</a></li>
+                                    {{ end }}
+                                    </ul>
+                                    {{ end }}
+                                    {{ end }}
+                                {{ end }}
+                                </div>
+                                {{ end }}
+                            </div>
+                            </div>
+                            </li>
+                        </ul>
+                        {{ else }}
+                        <ul class="dropdown-menu" role="menu" aria-label="{{ .Name }} submenu">
+                            {{ range .Children.ByWeight }}
+                            <li role="menuitem"><a href="{{ .URL }}" tabindex="0">{{ .Name }}</a></li>
+                            {{ end }}
+                        </ul>
+                        {{ end }}
+                    </li>
+                  {{ else }}
+                  <li class="dropdown {{ $active }}" role="menuitem">
+                    <a href="{{ .URL }}" tabindex="0">{{ .Name }}</a>
+                  </li>
+                  {{ end }}
+                  {{ end }}
+                </ul>
+            </div>
+            <!--/.nav-collapse -->
+
+            <div class="collapse clearfix" id="search" role="search" aria-label="Site search">
+                <form class="navbar-form" role="search" action="/search/" method="get">
+                    <div class="input-group">
+                        <label for="search-input" class="sr-only">Search the website</label>
+                        <input type="text" id="search-input" name="q" class="form-control" placeholder="Search Spanish Water Dog Club..." aria-label="Search the website">
+                        <span class="input-group-btn">
+                    <button type="submit" class="btn btn-template-main" aria-label="Submit search"><i class="fas fa-search" aria-hidden="true"></i></button>
+                </span>
+                    </div>
+                </form>
+            </div>
+            <!--/.nav-collapse -->
+        </div>
+    </div>
+</header>
+
+<!-- *** NAVBAR END ***-->

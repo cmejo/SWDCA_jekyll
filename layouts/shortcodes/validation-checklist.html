@@ -1,0 +1,115 @@
+{{/* 
+Validation Checklist Shortcode
+Usage: {{< validation-checklist type="breed" >}}
+Displays a checklist of required fields for the specified content type
+*/}}
+
+{{ $type := .Get "type" | default "default" }}
+
+<div class="validation-checklist alert alert-info">
+  <h4><i class="fa fa-check-circle"></i> Content Validation Checklist</h4>
+  
+  {{ if eq $type "breed" }}
+    <p>Ensure all required breed information is complete:</p>
+    <ul class="list-unstyled">
+      <li><input type="checkbox"> Breed name is specified</li>
+      <li><input type="checkbox"> Origin country is provided</li>
+      <li><input type="checkbox"> AKC group classification is set</li>
+      <li><input type="checkbox"> Size category is defined</li>
+      <li><input type="checkbox"> Coat type is described</li>
+      <li><input type="checkbox"> Accepted colors are listed</li>
+      <li><input type="checkbox"> Temperament traits are documented</li>
+      <li><input type="checkbox"> Exercise needs are specified</li>
+      <li><input type="checkbox"> Grooming needs are documented</li>
+      <li><input type="checkbox"> Featured image is provided</li>
+      <li><input type="checkbox"> SEO keywords are added</li>
+      <li><input type="checkbox"> Categories are assigned</li>
+    </ul>
+  {{ else if eq $type "event" }}
+    <p>Ensure all required event information is complete:</p>
+    <ul class="list-unstyled">
+      <li><input type="checkbox"> Event date is specified</li>
+      <li><input type="checkbox"> Location and venue are provided</li>
+      <li><input type="checkbox"> Event type is defined</li>
+      <li><input type="checkbox"> Contact email is provided</li>
+      <li><input type="checkbox"> Event description is complete</li>
+      <li><input type="checkbox"> Registration information is provided (if applicable)</li>
+      <li><input type="checkbox"> Featured image is added</li>
+      <li><input type="checkbox"> Categories are assigned</li>
+      <li><input type="checkbox"> SEO keywords are added</li>
+    </ul>
+  {{ else if eq $type "health" }}
+    <p>Ensure all required health information is complete:</p>
+    <ul class="list-unstyled">
+      <li><input type="checkbox"> Health topic is clearly defined</li>
+      <li><input type="checkbox"> Condition type is specified</li>
+      <li><input type="checkbox"> Severity level is indicated</li>
+      <li><input type="checkbox"> Affected breeds are listed</li>
+      <li><input type="checkbox"> Symptoms are documented</li>
+      <li><input type="checkbox"> Testing information is provided (if available)</li>
+      <li><input type="checkbox"> Categories are assigned</li>
+      <li><input type="checkbox"> SEO keywords are added</li>
+    </ul>
+  {{ else if eq $type "breeder" }}
+    <p>Ensure all required breeder information is complete:</p>
+    <ul class="list-unstyled">
+      <li><input type="checkbox"> Breeder name is provided</li>
+      <li><input type="checkbox"> Location is specified</li>
+      <li><input type="checkbox"> Contact email is provided</li>
+      <li><input type="checkbox"> Breeding philosophy is described</li>
+      <li><input type="checkbox"> Health testing information is complete</li>
+      <li><input type="checkbox"> Current status is updated</li>
+      <li><input type="checkbox"> Categories and regions are assigned</li>
+      <li><input type="checkbox"> Featured image is added</li>
+      <li><input type="checkbox"> SEO keywords are added</li>
+    </ul>
+  {{ else if eq $type "training" }}
+    <p>Ensure all required training information is complete:</p>
+    <ul class="list-unstyled">
+      <li><input type="checkbox"> Training level is specified</li>
+      <li><input type="checkbox"> Age group is defined</li>
+      <li><input type="checkbox"> Difficulty level is set</li>
+      <li><input type="checkbox"> Training method is described</li>
+      <li><input type="checkbox"> Skills taught are listed</li>
+      <li><input type="checkbox"> Equipment needed is documented</li>
+      <li><input type="checkbox"> Training steps are detailed</li>
+      <li><input type="checkbox"> Categories are assigned</li>
+      <li><input type="checkbox"> SEO keywords are added</li>
+    </ul>
+  {{ else if eq $type "membership" }}
+    <p>Ensure all required membership information is complete:</p>
+    <ul class="list-unstyled">
+      <li><input type="checkbox"> Membership type is clearly defined</li>
+      <li><input type="checkbox"> Annual dues are specified</li>
+      <li><input type="checkbox"> Eligibility requirements are listed</li>
+      <li><input type="checkbox"> Benefits are documented</li>
+      <li><input type="checkbox"> Application process is detailed</li>
+      <li><input type="checkbox"> Contact information is provided</li>
+      <li><input type="checkbox"> Categories are assigned</li>
+      <li><input type="checkbox"> SEO keywords are added</li>
+    </ul>
+  {{ else if eq $type "resource" }}
+    <p>Ensure all required resource information is complete:</p>
+    <ul class="list-unstyled">
+      <li><input type="checkbox"> Resource type is specified</li>
+      <li><input type="checkbox"> Target audience is defined</li>
+      <li><input type="checkbox"> Content description is complete</li>
+      <li><input type="checkbox"> Access information is provided</li>
+      <li><input type="checkbox"> Categories are assigned</li>
+      <li><input type="checkbox"> SEO keywords are added</li>
+      <li><input type="checkbox"> Featured image is provided</li>
+    </ul>
+  {{ else }}
+    <p>Ensure all required page information is complete:</p>
+    <ul class="list-unstyled">
+      <li><input type="checkbox"> Page title is descriptive and clear</li>
+      <li><input type="checkbox"> Content is complete and informative</li>
+      <li><input type="checkbox"> Categories are assigned (if applicable)</li>
+      <li><input type="checkbox"> SEO keywords are added</li>
+      <li><input type="checkbox"> Meta description is written</li>
+      <li><input type="checkbox"> Featured image is provided (if applicable)</li>
+    </ul>
+  {{ end }}
+  
+  <p class="text-muted"><small><i class="fa fa-info-circle"></i> Check off items as you complete them to ensure all required information is included.</small></p>
+</div>

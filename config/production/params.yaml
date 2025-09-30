@@ -1,0 +1,88 @@
+# Production Environment Parameters
+# Production-ready settings for live deployment
+
+# Production environment settings
+environment: "production"
+debug: false
+enableGitInfo: true
+
+# Production URLs
+baseURL: "https://swdclub.org"
+
+# Analytics and tracking (configure with actual IDs)
+google_analytics: "G-XXXXXXXXXX"  # Replace with actual GA4 ID
+google_tag_manager: "GTM-XXXXXXX"  # Replace with actual GTM ID
+facebook_pixel: ""  # Add if using Facebook Pixel
+
+# Production contact information
+contact_email: "info@swdclub.org"
+contact_phone: "+1-XXX-XXX-XXXX"  # Replace with actual phone
+
+# Social media (production accounts)
+facebook_site: "https://facebook.com/swdclub"
+instagram_site: "https://instagram.com/swdclub"
+twitter_site: "https://twitter.com/swdclub"
+youtube_site: "https://youtube.com/@swdclub"
+
+# Enable minification for production
+minify:
+  disableCSS: false
+  disableHTML: false
+  disableJS: false
+  disableJSON: false
+  disableSVG: false
+  disableXML: false
+  minifyOutput: true
+
+# Production performance settings
+build:
+  writeStats: false
+  useResourceCacheWhen: "fallback"
+
+# Production-specific parameters
+params:
+  # Hide development features
+  show_dev_banner: false
+  
+  # Disable debug information
+  debug_mode: false
+  
+  # Enable external integrations
+  enable_analytics: true
+  enable_social_sharing: true
+  
+  # Use CDN for assets
+  use_cdn: true
+  
+  # Production contact form
+  contact_form_ajax: true
+  formspree_action: "https://formspree.io/f/XXXXXXXX"  # Replace with actual Formspree ID
+  
+  # Production search
+  enable_search: true
+  search_provider: "lunr"
+  
+  # Production SEO
+  robots: "index, follow"
+  
+  # Production organization info
+  organization:
+    name: "Spanish Water Dog Club of America"
+    description: "The Spanish Water Dog Club of America is the official AKC parent club for the Spanish Water Dog breed, dedicated to promoting responsible breeding, education, and breed preservation."
+    telephone: "+1-XXX-XXX-XXXX"  # Replace with actual phone
+    email: "info@swdclub.org"
+    
+# Security headers for production
+security:
+  enableInlineShortcodes: false
+  
+# Cache control for production
+caches:
+  getjson:
+    maxAge: "1h"
+  getcsv:
+    maxAge: "1h"
+  images:
+    maxAge: "24h"
+  assets:
+    maxAge: "24h"

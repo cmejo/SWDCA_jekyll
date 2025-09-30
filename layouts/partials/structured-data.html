@@ -1,0 +1,295 @@
+{{/* Advanced Structured Data (JSON-LD) */}}
+
+{{/* Dog Breed specific structured data */}}
+{{ if or (eq .Type "breed") (and .IsHome) }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Thing",
+  "name": "Spanish Water Dog",
+  "alternateName": ["Perro de Agua Español", "SWD"],
+  "description": "The Spanish Water Dog is a medium-sized herding and water dog breed from Spain, known for their curly coat and versatile working abilities.",
+  "url": "{{ .Site.BaseURL }}breed/",
+  "sameAs": [
+    "https://www.akc.org/dog-breeds/spanish-water-dog/",
+    "https://en.wikipedia.org/wiki/Spanish_Water_Dog"
+  ],
+  "additionalType": "https://schema.org/AnimalBreed",
+  "category": "Dog Breed",
+  "keywords": "spanish water dog, perro de agua español, herding dog, water dog, medium size dog, curly coat",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ .Site.BaseURL }}breed/"
+  }
+}
+</script>
+{{ end }}
+
+{{/* Breeder Directory structured data */}}
+{{ if eq .Type "breeders" }}
+{{ if eq .Kind "page" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "{{ .Permalink }}",
+  "name": "{{ .Title }}",
+  "description": "{{ .Summary | default .Site.Params.defaultDescription }}",
+  "url": "{{ .Permalink }}",
+  {{ if .Params.contact_email }}
+  "email": "{{ .Params.contact_email }}",
+  {{ end }}
+  {{ if .Params.contact_phone }}
+  "telephone": "{{ .Params.contact_phone }}",
+  {{ end }}
+  {{ if .Params.website }}
+  "url": "{{ .Params.website }}",
+  {{ end }}
+  {{ if .Params.location }}
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "{{ .Params.location }}"
+  },
+  {{ end }}
+  "additionalType": "https://schema.org/PetStore",
+  "category": "Dog Breeder",
+  "serviceType": "Spanish Water Dog Breeding",
+  "areaServed": "{{ .Params.region | default "United States" }}",
+  "memberOf": {
+    "@type": "Organization",
+    "name": "{{ .Site.Params.organization.name }}",
+    "url": "{{ .Site.BaseURL }}"
+  }
+}
+</script>
+{{ end }}
+{{ end }}
+
+{{/* Event structured data with enhanced details */}}
+{{ if eq .Type "events" }}
+{{ if and (eq .Kind "page") .Params.event_date }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "{{ .Title }}",
+  "description": "{{ .Summary | default .Description }}",
+  "startDate": "{{ .Params.event_date }}",
+  {{ if .Params.end_date }}
+  "endDate": "{{ .Params.end_date }}",
+  {{ end }}
+  {{ if .Params.registration_deadline }}
+  "validFrom": "{{ .Date.Format "2006-01-02" }}",
+  "validThrough": "{{ .Params.registration_deadline }}",
+  {{ end }}
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/{{ .Params.attendance_mode | default "OfflineEventAttendanceMode" }}",
+  {{ if .Params.location }}
+  "location": {
+    "@type": "Place",
+    "name": "{{ .Params.location }}",
+    {{ if .Params.address }}
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ .Params.address }}"
+    }
+    {{ end }}
+  },
+  {{ end }}
+  "organizer": {
+    "@type": "Organization",
+    "name": "{{ .Site.Params.organization.name }}",
+    "url": "{{ .Site.BaseURL }}",
+    "email": "{{ .Site.Params.organization.email }}"
+  },
+  {{ if .Params.registration_fee }}
+  "offers": {
+    "@type": "Offer",
+    "price": "{{ .Params.registration_fee }}",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "{{ .Permalink }}"
+  },
+  {{ end }}
+  "url": "{{ .Permalink }}",
+  {{ if .Params.image }}
+  "image": "{{ .Params.image | absURL }}",
+  {{ end }}
+  "category": "{{ .Params.event_category | default "Dog Show" }}",
+  "keywords": "{{ delimit (.Params.tags | default (slice "spanish water dog" "dog show" "club event")) ", " }}"
+}
+</script>
+{{ end }}
+{{ end }}
+
+{{/* Health information structured data */}}
+{{ if eq .Type "health" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "{{ .Title }}",
+  "description": "{{ .Summary | default .Description }}",
+  "url": "{{ .Permalink }}",
+  "mainEntity": {
+    "@type": "MedicalCondition",
+    "name": "{{ .Title }}",
+    "description": "{{ .Summary | default .Description }}",
+    "relevantSpecialty": {
+      "@type": "MedicalSpecialty",
+      "name": "Veterinary Medicine"
+    }
+  },
+  "audience": {
+    "@type": "PeopleAudience",
+    "audienceType": "Dog Owners and Breeders"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ .Site.Params.organization.name }}",
+    "url": "{{ .Site.BaseURL }}"
+  },
+  "datePublished": "{{ .Date.Format "2006-01-02" }}",
+  {{ if .Lastmod }}
+  "dateModified": "{{ .Lastmod.Format "2006-01-02" }}",
+  {{ end }}
+  "medicalAudience": {
+    "@type": "MedicalAudience",
+    "audienceType": "Pet Owner"
+  }
+}
+</script>
+{{ end }}
+
+{{/* Training resources structured data */}}
+{{ if eq .Type "training" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "{{ .Title }}",
+  "description": "{{ .Summary | default .Description }}",
+  "url": "{{ .Permalink }}",
+  {{ if .Params.image }}
+  "image": "{{ .Params.image | absURL }}",
+  {{ end }}
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ .Site.Params.organization.name }}",
+    "url": "{{ .Site.BaseURL }}"
+  },
+  "datePublished": "{{ .Date.Format "2006-01-02" }}",
+  {{ if .Lastmod }}
+  "dateModified": "{{ .Lastmod.Format "2006-01-02" }}",
+  {{ end }}
+  "about": {
+    "@type": "Thing",
+    "name": "Spanish Water Dog Training"
+  },
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "Dog Owners"
+  },
+  {{ if .Params.difficulty_level }}
+  "difficulty": "{{ .Params.difficulty_level }}",
+  {{ end }}
+  {{ if .Params.time_required }}
+  "totalTime": "{{ .Params.time_required }}",
+  {{ end }}
+  "keywords": "{{ delimit (.Params.tags | default (slice "dog training" "spanish water dog" "obedience")) ", " }}"
+}
+</script>
+{{ end }}
+
+{{/* Membership structured data */}}
+{{ if eq .Type "membership" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MembershipOrganization",
+  "name": "{{ .Site.Params.organization.name }}",
+  "description": "{{ .Site.Params.organization.description }}",
+  "url": "{{ .Site.BaseURL }}",
+  "foundingDate": "{{ .Site.Params.organization.founding_date }}",
+  "membershipType": "Club Membership",
+  "benefits": [
+    "Access to club events and shows",
+    "Breeding resources and guidelines",
+    "Health testing information",
+    "Training resources and support",
+    "Community networking"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "membership",
+    "email": "{{ .Site.Params.organization.email }}",
+    "telephone": "{{ .Site.Params.organization.telephone }}"
+  },
+  "memberOf": {
+    "@type": "Organization",
+    "name": "American Kennel Club",
+    "url": "https://www.akc.org"
+  }
+}
+</script>
+{{ end }}
+
+{{/* Resource/Document structured data */}}
+{{ if eq .Type "resources" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DigitalDocument",
+  "name": "{{ .Title }}",
+  "description": "{{ .Summary | default .Description }}",
+  "url": "{{ .Permalink }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ .Site.Params.organization.name }}",
+    "url": "{{ .Site.BaseURL }}"
+  },
+  "datePublished": "{{ .Date.Format "2006-01-02" }}",
+  {{ if .Lastmod }}
+  "dateModified": "{{ .Lastmod.Format "2006-01-02" }}",
+  {{ end }}
+  "about": {
+    "@type": "Thing",
+    "name": "Spanish Water Dog Resources"
+  },
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "Dog Owners and Breeders"
+  },
+  {{ if .Params.file_format }}
+  "encodingFormat": "{{ .Params.file_format }}",
+  {{ end }}
+  "keywords": "{{ delimit (.Params.tags | default (slice "spanish water dog" "resources" "documents")) ", " }}"
+}
+</script>
+{{ end }}
+
+{{/* Contact page structured data */}}
+{{ if eq .Type "contact" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Contact {{ .Site.Params.organization.name }}",
+  "description": "Contact information for the {{ .Site.Params.organization.name }}",
+  "url": "{{ .Permalink }}",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "{{ .Site.Params.organization.name }}",
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "{{ .Site.Params.organization.email }}",
+        "telephone": "{{ .Site.Params.organization.telephone }}",
+        "areaServed": "US"
+      }
+    ]
+  }
+}
+</script>
+{{ end }}

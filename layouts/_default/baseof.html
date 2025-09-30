@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode | default "en" }}">
+<head>
+    {{ partial "head.html" . }}
+</head>
+<body>
+    {{ partial "nav.html" . }}
+    
+    <main id="main" role="main">
+        {{ block "main" . }}{{ end }}
+    </main>
+    
+    {{ partial "footer.html" . }}
+    
+    <!-- JavaScript -->
+    <script src="{{ "js/jquery.min.js" | relURL }}"></script>
+    <script src="{{ "js/bootstrap.min.js" | relURL }}"></script>
+    <script src="{{ "js/owl.carousel.min.js" | relURL }}"></script>
+    <script src="{{ "js/front.js" | relURL }}"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="{{ "js/accessibility.js" | relURL }}"></script>
+    <script src="{{ "js/mobile-nav.js" | relURL }}"></script>
+    <script src="{{ "js/performance.js" | relURL }}"></script>
+    
+    {{ if .Site.Params.enableGoogleMaps }}
+    <script src="https://maps.googleapis.com/maps/api/js?key={{ .Site.Params.googleMapsApiKey }}"></script>
+    <script src="{{ "js/gmaps.init.js" | relURL }}"></script>
+    {{ end }}
+    
+    {{ partial "performance-scripts.html" . }}
+</body>
+</html>

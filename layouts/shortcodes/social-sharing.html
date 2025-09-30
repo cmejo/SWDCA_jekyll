@@ -1,0 +1,143 @@
+{{/*
+Social Sharing Shortcode
+Usage: {{< social-sharing >}}
+Optional parameters:
+- title: Custom title for sharing (defaults to page title)
+- description: Custom description (defaults to page description)
+- image: Custom image URL (defaults to page image or site default)
+- url: Custom URL (defaults to current page URL)
+- platforms: Comma-separated list of platforms (default: "facebook,twitter,linkedin,email")
+- style: "horizontal", "vertical", or "floating" (default: "horizontal")
+*/}}
+
+{{ $title := .Get "title" | default .Page.Title }}
+{{ $description := .Get "description" | default (.Page.Description | default .Site.Params.defaultDescription) }}
+{{ $image := .Get "image" | default (.Page.Params.image | default .Site.Params.default_sharing_image) }}
+{{ $url := .Get "url" | default .Page.Permalink }}
+{{ $platforms := .Get "platforms" | default "facebook,twitter,linkedin,email" }}
+{{ $style := .Get "style" | default "horizontal" }}
+
+{{ $platformList := split $platforms "," }}
+
+<div class="social-sharing social-sharing-{{ $style }}" role="region" aria-label="Share this content on social media">
+    <div class="social-sharing-header">
+        <h4 class="social-sharing-title">Share This</h4>
+        <p class="social-sharing-subtitle">Help spread the word about Spanish Water Dogs</p>
+    </div>
+    
+    <div class="social-sharing-buttons">
+        {{ range $platformList }}
+        {{ $platform := . | lower | strings.TrimSpace }}
+        
+        {{ if eq $platform "facebook" }}
+        <a href="#" 
+           class="social-share-btn facebook-share" 
+           data-platform="facebook"
+           data-url="{{ $url }}"
+           data-title="{{ $title }}"
+           data-description="{{ $description }}"
+           data-image="{{ $image }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Share on Facebook">
+            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+            <span class="share-text">Facebook</span>
+        </a>
+        {{ end }}
+        
+        {{ if eq $platform "twitter" }}
+        <a href="#" 
+           class="social-share-btn twitter-share" 
+           data-platform="twitter"
+           data-url="{{ $url }}"
+           data-title="{{ $title }}"
+           data-description="{{ $description }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Share on Twitter">
+            <i class="fab fa-twitter" aria-hidden="true"></i>
+            <span class="share-text">Twitter</span>
+        </a>
+        {{ end }}
+        
+        {{ if eq $platform "linkedin" }}
+        <a href="#" 
+           class="social-share-btn linkedin-share" 
+           data-platform="linkedin"
+           data-url="{{ $url }}"
+           data-title="{{ $title }}"
+           data-description="{{ $description }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Share on LinkedIn">
+            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+            <span class="share-text">LinkedIn</span>
+        </a>
+        {{ end }}
+        
+        {{ if eq $platform "pinterest" }}
+        <a href="#" 
+           class="social-share-btn pinterest-share" 
+           data-platform="pinterest"
+           data-url="{{ $url }}"
+           data-title="{{ $title }}"
+           data-description="{{ $description }}"
+           data-image="{{ $image }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Share on Pinterest">
+            <i class="fab fa-pinterest-p" aria-hidden="true"></i>
+            <span class="share-text">Pinterest</span>
+        </a>
+        {{ end }}
+        
+        {{ if eq $platform "email" }}
+        <a href="#" 
+           class="social-share-btn email-share" 
+           data-platform="email"
+           data-url="{{ $url }}"
+           data-title="{{ $title }}"
+           data-description="{{ $description }}"
+           aria-label="Share via email">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <span class="share-text">Email</span>
+        </a>
+        {{ end }}
+        
+        {{ if eq $platform "copy" }}
+        <button class="social-share-btn copy-link" 
+                data-platform="copy"
+                data-url="{{ $url }}"
+                type="button"
+                aria-label="Copy link to clipboard">
+            <i class="fas fa-link" aria-hidden="true"></i>
+            <span class="share-text">Copy Link</span>
+        </button>
+        {{ end }}
+        
+        {{ if eq $platform "print" }}
+        <button class="social-share-btn print-page" 
+                data-platform="print"
+                type="button"
+                onclick="window.print()"
+                aria-label="Print this page">
+            <i class="fas fa-print" aria-hidden="true"></i>
+            <span class="share-text">Print</span>
+        </button>
+        {{ end }}
+        
+        {{ end }}
+    </div>
+    
+    <!-- Share count display (optional) -->
+    <div class="social-sharing-stats" style="display: none;">
+        <span class="share-count" id="shareCount">0</span>
+        <span class="share-label">shares</span>
+    </div>
+</div>
+
+<!-- Success message for copy link -->
+<div class="alert alert-success copy-success" id="copySuccess" style="display: none;" role="alert">
+    <i class="fas fa-check" aria-hidden="true"></i>
+    Link copied to clipboard!
+</div>

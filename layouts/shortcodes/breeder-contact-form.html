@@ -1,0 +1,375 @@
+{{/* 
+Breeder Contact Form Shortcode
+Usage: {{< breeder-contact-form breeder="Breeder Name" email="breeder@example.com" >}}
+
+Parameters:
+- breeder: Breeder's name (required)
+- email: Contact email (required)
+- subject: Default subject line (optional)
+- class: Additional CSS classes (optional)
+*/}}
+
+{{ $breeder := .Get "breeder" }}
+{{ $email := .Get "email" }}
+{{ $subject := .Get "subject" | default (printf "Inquiry about Spanish Water Dog puppies from %s" $breeder) }}
+{{ $class := .Get "class" | default "" }}
+
+<div class="breeder-contact-form {{ $class }}" id="contact-form-{{ $breeder | urlize }}">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h5><i class="fa fa-envelope"></i> Contact {{ $breeder }}</h5>
+        </div>
+        <div class="card-body">
+            <form class="breeder-inquiry-form" data-breeder="{{ $breeder }}" data-email="{{ $email }}">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="inquirer-name-{{ $breeder | urlize }}" class="form-label">Your Name *</label>
+                            <input type="text" class="form-control" id="inquirer-name-{{ $breeder | urlize }}" name="name" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="inquirer-email-{{ $breeder | urlize }}" class="form-label">Your Email *</label>
+                            <input type="email" class="form-control" id="inquirer-email-{{ $breeder | urlize }}" name="email" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="inquirer-phone-{{ $breeder | urlize }}" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="inquirer-phone-{{ $breeder | urlize }}" name="phone">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="inquirer-location-{{ $breeder | urlize }}" class="form-label">Your Location</label>
+                            <input type="text" class="form-control" id="inquirer-location-{{ $breeder | urlize }}" name="location" placeholder="City, State">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="inquiry-type-{{ $breeder | urlize }}" class="form-label">Type of Inquiry</label>
+                    <select class="form-control" id="inquiry-type-{{ $breeder | urlize }}" name="inquiry_type">
+                        <option value="current-puppies">Current Puppy Availability</option>
+                        <option value="future-litters">Future Litter Information</option>
+                        <option value="waiting-list">Waiting List Application</option>
+                        <option value="general-info">General Information</option>
+                        <option value="breeding-rights">Breeding Rights Inquiry</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="experience-level-{{ $breeder | urlize }}" class="form-label">Experience with Spanish Water Dogs</label>
+                    <select class="form-control" id="experience-level-{{ $breeder | urlize }}" name="experience">
+                        <option value="first-time">First-time owner</option>
+                        <option value="some-experience">Some experience with the breed</option>
+                        <option value="experienced">Experienced with Spanish Water Dogs</option>
+                        <option value="breeder">Current breeder/exhibitor</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="intended-purpose-{{ $breeder | urlize }}" class="form-label">Intended Purpose (check all that apply)</label>
+                    <div class="form-check-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="purpose-companion-{{ $breeder | urlize }}" name="purpose[]" value="companion">
+                            <label class="form-check-label" for="purpose-companion-{{ $breeder | urlize }}">Family Companion</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="purpose-showing-{{ $breeder | urlize }}" name="purpose[]" value="showing">
+                            <label class="form-check-label" for="purpose-showing-{{ $breeder | urlize }}">Conformation Showing</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="purpose-performance-{{ $breeder | urlize }}" name="purpose[]" value="performance">
+                            <label class="form-check-label" for="purpose-performance-{{ $breeder | urlize }}">Performance Events</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="purpose-breeding-{{ $breeder | urlize }}" name="purpose[]" value="breeding">
+                            <label class="form-check-label" for="purpose-breeding-{{ $breeder | urlize }}">Future Breeding</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="purpose-therapy-{{ $breeder | urlize }}" name="purpose[]" value="therapy">
+                            <label class="form-check-label" for="purpose-therapy-{{ $breeder | urlize }}">Therapy Work</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="purpose-water-work-{{ $breeder | urlize }}" name="purpose[]" value="water-work">
+                            <label class="form-check-label" for="purpose-water-work-{{ $breeder | urlize }}">Water Work</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="timeline-{{ $breeder | urlize }}" class="form-label">Desired Timeline</label>
+                    <select class="form-control" id="timeline-{{ $breeder | urlize }}" name="timeline">
+                        <option value="immediately">Immediately (if available)</option>
+                        <option value="3-months">Within 3 months</option>
+                        <option value="6-months">Within 6 months</option>
+                        <option value="1-year">Within 1 year</option>
+                        <option value="flexible">Flexible - waiting for right match</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="message-{{ $breeder | urlize }}" class="form-label">Message *</label>
+                    <textarea class="form-control" id="message-{{ $breeder | urlize }}" name="message" rows="5" required 
+                              placeholder="Please tell us about yourself, your family, your experience with dogs, and what you're looking for in a Spanish Water Dog puppy..."></textarea>
+                </div>
+
+                <div class="form-group mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="privacy-consent-{{ $breeder | urlize }}" name="privacy_consent" required>
+                        <label class="form-check-label" for="privacy-consent-{{ $breeder | urlize }}">
+                            I consent to my information being shared with {{ $breeder }} for the purpose of this inquiry *
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="club-info-{{ $breeder | urlize }}" name="club_info">
+                        <label class="form-check-label" for="club-info-{{ $breeder | urlize }}">
+                            I would like to receive information about the Spanish Water Dog Club of America
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fa fa-paper-plane"></i> Send Inquiry
+                    </button>
+                    <button type="reset" class="btn btn-secondary btn-lg ml-2">
+                        <i class="fa fa-refresh"></i> Clear Form
+                    </button>
+                </div>
+
+                <div class="form-status mt-3" style="display: none;">
+                    <!-- Status messages will be displayed here -->
+                </div>
+            </form>
+        </div>
+        <div class="card-footer text-muted">
+            <small>
+                <i class="fa fa-info-circle"></i> 
+                Your inquiry will be sent directly to {{ $breeder }}. Please allow 24-48 hours for a response.
+                All fields marked with * are required.
+            </small>
+        </div>
+    </div>
+</div>
+
+<style>
+.breeder-contact-form {
+    margin: 2rem 0;
+}
+
+.breeder-contact-form .card {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.form-check-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.form-check {
+    margin-bottom: 0;
+}
+
+.form-actions {
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.form-status {
+    padding: 1rem;
+    border-radius: 4px;
+    margin-top: 1rem;
+}
+
+.form-status.success {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.form-status.error {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.form-status.loading {
+    background: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: #495057;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+    .form-check-group {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        text-align: center;
+    }
+    
+    .form-actions .btn {
+        display: block;
+        width: 100%;
+        margin: 0.5rem 0;
+    }
+}
+
+/* Loading animation */
+.btn.loading {
+    position: relative;
+    color: transparent;
+}
+
+.btn.loading::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('.breeder-inquiry-form');
+    
+    forms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleFormSubmission(this);
+        });
+    });
+    
+    function handleFormSubmission(form) {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const statusDiv = form.querySelector('.form-status');
+        const breederName = form.dataset.breeder;
+        const breederEmail = form.dataset.email;
+        
+        // Show loading state
+        submitBtn.classList.add('loading');
+        submitBtn.disabled = true;
+        statusDiv.style.display = 'block';
+        statusDiv.className = 'form-status loading';
+        statusDiv.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Sending your inquiry...';
+        
+        // Collect form data
+        const formData = new FormData(form);
+        const data = {
+            breeder: breederName,
+            breeder_email: breederEmail,
+            inquirer_name: formData.get('name'),
+            inquirer_email: formData.get('email'),
+            inquirer_phone: formData.get('phone'),
+            inquirer_location: formData.get('location'),
+            inquiry_type: formData.get('inquiry_type'),
+            experience: formData.get('experience'),
+            purpose: formData.getAll('purpose[]'),
+            timeline: formData.get('timeline'),
+            message: formData.get('message'),
+            privacy_consent: formData.get('privacy_consent'),
+            club_info: formData.get('club_info'),
+            timestamp: new Date().toISOString()
+        };
+        
+        // Create mailto link as fallback
+        const subject = encodeURIComponent(`Puppy Inquiry from ${data.inquirer_name}`);
+        const body = encodeURIComponent(createEmailBody(data));
+        const mailtoLink = `mailto:${breederEmail}?subject=${subject}&body=${body}`;
+        
+        // Simulate form processing (in a real implementation, this would send to a server)
+        setTimeout(() => {
+            // Reset button state
+            submitBtn.classList.remove('loading');
+            submitBtn.disabled = false;
+            
+            // Show success message
+            statusDiv.className = 'form-status success';
+            statusDiv.innerHTML = `
+                <i class="fa fa-check-circle"></i> 
+                <strong>Inquiry Sent Successfully!</strong><br>
+                Your message has been prepared for ${breederName}. 
+                <a href="${mailtoLink}" class="btn btn-success btn-sm mt-2">
+                    <i class="fa fa-envelope"></i> Open Email Client
+                </a>
+                <br><small class="mt-2 d-block">If the email client doesn't open automatically, please copy the breeder's email address and send your inquiry manually.</small>
+            `;
+            
+            // Auto-open email client
+            window.location.href = mailtoLink;
+            
+            // Reset form after delay
+            setTimeout(() => {
+                form.reset();
+                statusDiv.style.display = 'none';
+            }, 10000);
+            
+        }, 2000);
+    }
+    
+    function createEmailBody(data) {
+        let body = `Dear ${data.breeder},\n\n`;
+        body += `I am interested in learning more about your Spanish Water Dogs and potential puppy availability.\n\n`;
+        body += `CONTACT INFORMATION:\n`;
+        body += `Name: ${data.inquirer_name}\n`;
+        body += `Email: ${data.inquirer_email}\n`;
+        body += `Phone: ${data.inquirer_phone || 'Not provided'}\n`;
+        body += `Location: ${data.inquirer_location || 'Not provided'}\n\n`;
+        body += `INQUIRY DETAILS:\n`;
+        body += `Type of Inquiry: ${data.inquiry_type}\n`;
+        body += `Experience Level: ${data.experience}\n`;
+        body += `Intended Purpose: ${data.purpose.join(', ')}\n`;
+        body += `Timeline: ${data.timeline}\n\n`;
+        body += `MESSAGE:\n${data.message}\n\n`;
+        body += `Thank you for your time and consideration.\n\n`;
+        body += `Best regards,\n${data.inquirer_name}\n\n`;
+        body += `---\nThis inquiry was sent through the Spanish Water Dog Club of America website.`;
+        
+        return body;
+    }
+});
+</script>

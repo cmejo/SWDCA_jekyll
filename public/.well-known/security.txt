@@ -1,0 +1,10 @@
+Contact: mailto:info@swdclub.org
+Expires: 2025-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://swdclub.org/.well-known/security.txt
+Policy: https://swdclub.org/privacy-policy/
+
+# Spanish Water Dog Club of America Security Contact
+# If you discover any security issues with our website,
+# please contact us at the email address above.
+# We appreciate responsible disclosure of security vulnerabilities.

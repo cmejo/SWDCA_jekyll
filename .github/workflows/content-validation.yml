@@ -1,0 +1,188 @@
+name: Content Validation
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'content/**'
+      - 'static/**'
+      - 'archetypes/**'
+      - 'config.yaml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'content/**'
+      - 'static/**'
+      - 'archetypes/**'
+      - 'config.yaml'
+
+jobs:
+  validate-content:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        submodules: true
+        fetch-depth: 0
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Setup Hugo
+      uses: peaceiris/actions-hugo@v2
+      with:
+        hugo-version: 'latest'
+        extended: true
+
+    - name: Validate content structure and front matter
+      run: npm run validate
+
+    - name: Check internal and external links
+      run: npm run lint:links
+      continue-on-error: true  # Don't fail on external link issues
+
+    - name: Validate image optimization
+      run: npm run lint:images
+
+    - name: Build site to check for Hugo errors
+      run: hugo --minify --environment production
+
+    - name: Upload validation reports
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: validation-reports
+        path: |
+          validation-report.json
+          link-check-report.json
+          image-optimization-report.json
+        retention-days: 30
+
+    - name: Comment PR with validation results
+      if: github.event_name == 'pull_request'
+      uses: actions/github-script@v6
+      with:
+        script: |
+          const fs = require('fs');
+          
+          let comment = '## 🔍 Content Validation Results\n\n';
+          
+          // Read validation report
+          try {
+            const validationReport = JSON.parse(fs.readFileSync('validation-report.json', 'utf8'));
+            comment += `### Content Validation\n`;
+            comment += `- **Score**: ${validationReport.summary.score}/100\n`;
+            comment += `- **Errors**: ${validationReport.summary.errors}\n`;
+            comment += `- **Warnings**: ${validationReport.summary.warnings}\n`;
+            comment += `- **Info**: ${validationReport.summary.info}\n\n`;
+            
+            if (validationReport.summary.errors > 0) {
+              comment += `#### ❌ Errors (${validationReport.summary.errors})\n`;
+              validationReport.details.errors.slice(0, 5).forEach(error => {
+                comment += `- ${error.message}\n`;
+              });
+              if (validationReport.details.errors.length > 5) {
+                comment += `- ... and ${validationReport.details.errors.length - 5} more\n`;
+              }
+              comment += '\n';
+            }
+          } catch (e) {
+            comment += '### Content Validation\n❌ Validation failed to run\n\n';
+          }
+          
+          // Read link check report
+          try {
+            const linkReport = JSON.parse(fs.readFileSync('link-check-report.json', 'utf8'));
+            comment += `### Link Checking\n`;
+            comment += `- **Total Links**: ${linkReport.summary.total}\n`;
+            comment += `- **Working**: ${linkReport.summary.working}\n`;
+            comment += `- **Broken**: ${linkReport.summary.broken}\n`;
+            comment += `- **Success Rate**: ${linkReport.summary.successRate}%\n\n`;
+            
+            if (linkReport.summary.broken > 0) {
+              comment += `#### ❌ Broken Links (${linkReport.summary.broken})\n`;
+              linkReport.brokenLinks.slice(0, 5).forEach(link => {
+                comment += `- ${link.file}: ${link.url} (${link.reason})\n`;
+              });
+              if (linkReport.brokenLinks.length > 5) {
+                comment += `- ... and ${linkReport.brokenLinks.length - 5} more\n`;
+              }
+              comment += '\n';
+            }
+          } catch (e) {
+            comment += '### Link Checking\n❌ Link checking failed to run\n\n';
+          }
+          
+          // Read image optimization report
+          try {
+            const imageReport = JSON.parse(fs.readFileSync('image-optimization-report.json', 'utf8'));
+            comment += `### Image Optimization\n`;
+            comment += `- **Total Images**: ${imageReport.summary.totalImages}\n`;
+            comment += `- **Total Size**: ${imageReport.summary.totalSizeFormatted}\n`;
+            comment += `- **Images with Issues**: ${imageReport.summary.imagesWithIssues}\n`;
+            comment += `- **Missing Images**: ${imageReport.summary.missingImages}\n`;
+            comment += `- **Oversized Images**: ${imageReport.summary.oversizedImages}\n\n`;
+          } catch (e) {
+            comment += '### Image Optimization\n❌ Image checking failed to run\n\n';
+          }
+          
+          comment += '---\n';
+          comment += '*This comment was automatically generated by the content validation workflow.*';
+          
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: comment
+          });
+
+  lighthouse-audit:
+    runs-on: ubuntu-latest
+    needs: validate-content
+    if: github.event_name == 'pull_request'
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        submodules: true
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+
+    - name: Setup Hugo
+      uses: peaceiris/actions-hugo@v2
+      with:
+        hugo-version: 'latest'
+        extended: true
+
+    - name: Build site
+      run: hugo --minify --baseURL "http://localhost:3000"
+
+    - name: Serve site
+      run: |
+        cd public
+        npx http-server -p 3000 &
+        sleep 5
+      
+    - name: Run Lighthouse audit
+      uses: treosh/lighthouse-ci-action@v10
+      with:
+        urls: |
+          http://localhost:3000
+          http://localhost:3000/breed/
+          http://localhost:3000/health/
+          http://localhost:3000/events/
+        configPath: './.lighthouserc.json'
+        uploadArtifacts: true
+        temporaryPublicStorage: true

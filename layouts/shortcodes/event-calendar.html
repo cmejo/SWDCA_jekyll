@@ -1,0 +1,433 @@
+{{/* 
+Event Calendar Shortcode
+Usage: {{< event-calendar limit="5" category="shows" upcoming="true" >}}
+
+Parameters:
+- limit: Number of events to display (default: 10)
+- category: Filter by event category (optional)
+- upcoming: Show only upcoming events (true/false, default: true)
+- class: Additional CSS classes (optional)
+*/}}
+
+{{ $limit := .Get "limit" | default 10 }}
+{{ $category := .Get "category" }}
+{{ $upcoming := .Get "upcoming" | default "true" }}
+{{ $class := .Get "class" | default "" }}
+
+{{ $events := slice }}
+{{ $now := now }}
+
+{{ range where site.RegularPages "Type" "event" }}
+  {{ $eventDate := .Params.event_date | time.AsTime }}
+  {{ $includeEvent := true }}
+  
+  {{ if eq $upcoming "true" }}
+    {{ if $eventDate.Before $now }}
+      {{ $includeEvent = false }}
+    {{ end }}
+  {{ end }}
+  
+  {{ if $category }}
+    {{ if not (in .Params.categories $category) }}
+      {{ $includeEvent = false }}
+    {{ end }}
+  {{ end }}
+  
+  {{ if $includeEvent }}
+    {{ $events = $events | append . }}
+  {{ end }}
+{{ end }}
+
+{{ $events = $events | sort "Params.event_date" }}
+{{ if gt $limit 0 }}
+  {{ $events = first $limit $events }}
+{{ end }}
+
+<section class="event-calendar {{ $class }}" role="region" aria-labelledby="event-calendar-title">
+  <header class="event-calendar-header">
+    <h3 id="event-calendar-title">
+      <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+      {{ if eq $upcoming "true" }}Upcoming {{ end }}Events
+      {{ if $category }}
+        <span class="category-filter">{{ $category | title }}</span>
+      {{ end }}
+    </h3>
+  </header>
+  
+  {{ if $events }}
+  <div class="events-list" role="list" aria-label="List of events">
+    {{ range $events }}
+      {{ $eventDate := .Params.event_date | time.AsTime }}
+      {{ $isToday := eq ($eventDate.Format "2006-01-02") ($now.Format "2006-01-02") }}
+      {{ $isPast := $eventDate.Before $now }}
+      
+      <article class="event-item {{ if $isToday }}today{{ else if $isPast }}past{{ else }}upcoming{{ end }}" role="listitem" aria-labelledby="event-title-{{ .File.UniqueID }}">
+        <div class="event-date" role="img" aria-label="Event date: {{ $eventDate.Format "January 2, 2006" }}">
+          <div class="event-month" aria-hidden="true">{{ $eventDate.Format "Jan" }}</div>
+          <div class="event-day" aria-hidden="true">{{ $eventDate.Format "2" }}</div>
+          <div class="event-year" aria-hidden="true">{{ $eventDate.Format "2006" }}</div>
+          <time datetime="{{ $eventDate.Format "2006-01-02" }}" class="sr-only">{{ $eventDate.Format "January 2, 2006" }}</time>
+        </div>
+        
+        <div class="event-details">
+          <h4 class="event-title" id="event-title-{{ .File.UniqueID }}">
+            <a href="{{ .RelPermalink }}" aria-describedby="event-meta-{{ .File.UniqueID }}">{{ .Title }}</a>
+          </h4>
+          
+          <div id="event-meta-{{ .File.UniqueID }}" class="event-meta">
+            {{ if .Params.location }}
+            <div class="event-location">
+              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+              <span class="sr-only">Location: </span>
+              {{ .Params.location }}
+            </div>
+            {{ end }}
+            
+            {{ if .Params.event_time }}
+            <div class="event-time">
+              <i class="fas fa-clock" aria-hidden="true"></i>
+              <span class="sr-only">Time: </span>
+              <time datetime="{{ .Params.event_time }}">{{ .Params.event_time }}</time>
+            </div>
+            {{ end }}
+            
+            {{ if .Params.categories }}
+            <div class="event-categories" role="group" aria-label="Event categories">
+              {{ range .Params.categories }}
+                <span class="event-category" role="img" aria-label="Category: {{ . | title }}">{{ . | title }}</span>
+              {{ end }}
+            </div>
+            {{ end }}
+          </div>
+          
+          {{ if .Summary }}
+          <div class="event-summary">
+            {{ .Summary }}
+          </div>
+          {{ end }}
+        </div>
+        
+        <div class="event-actions">
+          {{ if $isToday }}
+            <span class="event-status today" role="img" aria-label="Event is today">Today</span>
+          {{ else if $isPast }}
+            <span class="event-status past" role="img" aria-label="Past event">Past</span>
+          {{ else }}
+            {{ $daysUntil := div ($eventDate.Sub $now).Hours 24 }}
+            {{ if lt $daysUntil 7 }}
+              <span class="event-status soon" role="img" aria-label="Event in {{ printf "%.0f" $daysUntil }} days">{{ printf "%.0f" $daysUntil }} days</span>
+            {{ end }}
+          {{ end }}
+          
+          <a href="{{ .RelPermalink }}" class="event-link" aria-label="View details for {{ .Title }}">
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            <span class="sr-only">View event details</span>
+          </a>
+        </div>
+      </article>
+    {{ end }}
+  </div>
+  {{ else }}
+  <div class="no-events" role="status" aria-live="polite">
+    <i class="fas fa-calendar-times" aria-hidden="true"></i>
+    <p>No {{ if eq $upcoming "true" }}upcoming {{ end }}events found{{ if $category }} in {{ $category }}{{ end }}.</p>
+  </div>
+  {{ end }}
+</section>
+
+<style>
+.event-calendar {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin: 2rem 0;
+  overflow: hidden;
+}
+
+.event-calendar-header {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.event-calendar-header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.category-filter {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.25rem 0.75rem;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  margin-left: 0.5rem;
+}
+
+.events-list {
+  padding: 0;
+}
+
+.event-item {
+  display: flex;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.2s ease;
+  gap: 1.5rem;
+}
+
+.event-item:last-child {
+  border-bottom: none;
+}
+
+.event-item:hover {
+  background-color: #f8f9fa;
+}
+
+.event-item.today {
+  background-color: #fff3cd;
+  border-left: 4px solid #ffc107;
+}
+
+.event-item.past {
+  opacity: 0.7;
+}
+
+.event-date {
+  flex-shrink: 0;
+  text-align: center;
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 1rem;
+  min-width: 80px;
+  border: 2px solid #dee2e6;
+}
+
+.event-item.today .event-date {
+  background: #ffc107;
+  color: #000;
+  border-color: #ffc107;
+}
+
+.event-item.upcoming .event-date {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.event-month {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.event-day {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0.25rem 0;
+}
+
+.event-year {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.event-details {
+  flex-grow: 1;
+}
+
+.event-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.event-title a {
+  color: #333;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.event-title a:hover {
+  color: #007bff;
+}
+
+.event-location,
+.event-time {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.event-categories {
+  margin: 0.5rem 0;
+}
+
+.event-category {
+  display: inline-block;
+  background: #e9ecef;
+  color: #495057;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  margin-right: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.event-summary {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  margin-top: 0.5rem;
+}
+
+.event-actions {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.event-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.event-status.today {
+  background: #ffc107;
+  color: #000;
+}
+
+.event-status.past {
+  background: #6c757d;
+  color: white;
+}
+
+.event-status.soon {
+  background: #28a745;
+  color: white;
+}
+
+.event-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #007bff;
+  color: white;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.event-link:hover {
+  background: #0056b3;
+  transform: scale(1.1);
+  color: white;
+}
+
+.no-events {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #666;
+}
+
+.no-events i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.no-events p {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .event-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .event-date {
+    align-self: flex-start;
+    min-width: 70px;
+    padding: 0.75rem;
+  }
+  
+  .event-day {
+    font-size: 1.5rem;
+  }
+  
+  .event-actions {
+    align-self: flex-end;
+    flex-direction: row;
+    gap: 1rem;
+  }
+  
+  .event-calendar-header h3 {
+    font-size: 1.25rem;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .event-item {
+    padding: 0.75rem;
+  }
+  
+  .event-calendar-header {
+    padding: 1rem;
+  }
+  
+  .event-title {
+    font-size: 1.1rem;
+  }
+  
+  .event-date {
+    min-width: 60px;
+    padding: 0.5rem;
+  }
+  
+  .event-day {
+    font-size: 1.25rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .event-calendar {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  
+  .event-link {
+    display: none;
+  }
+  
+  .event-actions {
+    display: none;
+  }
+}
+</style>

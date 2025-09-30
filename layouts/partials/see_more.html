@@ -1,0 +1,62 @@
+{{ if isset .Site.Params "see_more" }}
+{{ if .Site.Params.see_more.enable }}
+<section class="bar background-image-fixed-2 no-mb color-white text-center club-cta-section" role="region" aria-labelledby="club-cta-title">
+    <div class="dark-mask"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="icon icon-lg" role="img" aria-label="{{ .Site.Params.see_more.title | plainify }} icon">
+                    <i class="{{ .Site.Params.see_more.icon }}" aria-hidden="true"></i>
+                </div>
+                <h2 id="club-cta-title" class="text-uppercase cta-title">{{ .Site.Params.see_more.title | markdownify }}</h2>
+                <p class="lead cta-subtitle">{{ .Site.Params.see_more.subtitle | markdownify }}</p>
+                
+                <!-- Multiple call-to-action buttons -->
+                <div class="cta-buttons">
+                    {{ with .Site.Params.see_more.link_url }}
+                    <a href="{{ . }}" class="btn btn-template-transparent-black btn-lg cta-primary" aria-label="{{ $.Site.Params.see_more.link_text | plainify }}">
+                        {{ with $.Site.Params.see_more.link_text }}
+                        {{ . | markdownify }}
+                        {{ end }}
+                    </a>
+                    {{ end }}
+                    
+                    <!-- Additional CTA buttons for club activities -->
+                    <a href="/membership/" class="btn btn-template-transparent-white btn-lg cta-secondary" aria-label="Join the Spanish Water Dog Club of America">
+                        <i class="fas fa-users" aria-hidden="true"></i> Join Our Club
+                    </a>
+                    
+                    <a href="/events/" class="btn btn-template-transparent-white btn-lg cta-secondary" aria-label="View upcoming club events">
+                        <i class="fas fa-calendar-alt" aria-hidden="true"></i> Upcoming Events
+                    </a>
+                </div>
+                
+                <!-- Quick stats or highlights -->
+                <div class="club-stats">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="stat-item">
+                                <div class="stat-number">{{ .Site.Params.club_stats.members | default "500+" }}</div>
+                                <div class="stat-label">Active Members</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-item">
+                                <div class="stat-number">{{ .Site.Params.club_stats.years | default "35+" }}</div>
+                                <div class="stat-label">Years Serving the Breed</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-item">
+                                <div class="stat-number">{{ .Site.Params.club_stats.events | default "50+" }}</div>
+                                <div class="stat-label">Annual Events</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ end }}
+{{ end }}

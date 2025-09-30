@@ -1,0 +1,302 @@
+{{/*
+External Links Shortcode
+Usage: {{< external-links category="akc" >}}
+Categories: akc, health, training, rescue, international, general
+*/}}
+
+{{ $category := .Get "category" | default "general" }}
+
+<div class="external-links-container" role="region" aria-label="External resources and partner links">
+    {{ if eq $category "akc" }}
+    <div class="external-links-section">
+        <h3>American Kennel Club Resources</h3>
+        <div class="external-links-grid">
+            <a href="https://www.akc.org/dog-breeds/spanish-water-dog/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-external-link" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>AKC Breed Profile</h4>
+                    <p>Official AKC information about Spanish Water Dogs</p>
+                </div>
+            </a>
+            
+            <a href="https://www.akc.org/sports/conformation/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-trophy" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>Conformation Shows</h4>
+                    <p>Information about AKC conformation events</p>
+                </div>
+            </a>
+            
+            <a href="https://www.akc.org/sports/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-running" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>AKC Sports & Events</h4>
+                    <p>Agility, obedience, rally, and other AKC sports</p>
+                </div>
+            </a>
+            
+            <a href="https://www.akc.org/register/information/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-certificate" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>Dog Registration</h4>
+                    <p>Register your Spanish Water Dog with the AKC</p>
+                </div>
+            </a>
+        </div>
+    </div>
+    {{ end }}
+
+    {{ if eq $category "health" }}
+    <div class="external-links-section">
+        <h3>Health & Genetic Resources</h3>
+        <div class="external-links-grid">
+            <a href="https://www.ofa.org/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-heartbeat" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>Orthopedic Foundation for Animals</h4>
+                    <p>Hip, elbow, and genetic health testing database</p>
+                </div>
+            </a>
+            
+            <a href="https://www.akcchf.org/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-flask" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>AKC Canine Health Foundation</h4>
+                    <p>Canine health research and funding</p>
+                </div>
+            </a>
+            
+            <a href="https://www.embarkvet.com/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-dna" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>Embark Veterinary</h4>
+                    <p>Genetic testing and health screening</p>
+                </div>
+            </a>
+            
+            <a href="https://www.pennhip.org/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-x-ray" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>PennHIP</h4>
+                    <p>Hip dysplasia evaluation and certification</p>
+                </div>
+            </a>
+        </div>
+    </div>
+    {{ end }}
+
+    {{ if eq $category "training" }}
+    <div class="external-links-section">
+        <h3>Training & Education Resources</h3>
+        <div class="external-links-grid">
+            <a href="https://www.ccpdt.org/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-graduation-cap" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>CCPDT</h4>
+                    <p>Certification Council for Professional Dog Trainers</p>
+                </div>
+            </a>
+            
+            <a href="https://www.akc.org/products-services/training-programs/canine-good-citizen/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-award" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>Canine Good Citizen</h4>
+                    <p>AKC's premier canine training and certification program</p>
+                </div>
+            </a>
+            
+            <a href="https://www.whole-dog-journal.com/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-book" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>Whole Dog Journal</h4>
+                    <p>Training tips, health advice, and dog care information</p>
+                </div>
+            </a>
+            
+            <a href="https://www.patriciamcconnell.com/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-user-graduate" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>Patricia McConnell</h4>
+                    <p>Animal behaviorist and training expert resources</p>
+                </div>
+            </a>
+        </div>
+    </div>
+    {{ end }}
+
+    {{ if eq $category "international" }}
+    <div class="external-links-section">
+        <h3>International Spanish Water Dog Organizations</h3>
+        <div class="external-links-grid">
+            <a href="https://www.fci.be/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-globe" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>Fédération Cynologique Internationale</h4>
+                    <p>International canine organization and breed standards</p>
+                </div>
+            </a>
+            
+            <a href="#" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-flag" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>Spanish Water Dog Club of Spain</h4>
+                    <p>Original breed club from the breed's country of origin</p>
+                </div>
+            </a>
+            
+            <a href="#" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-maple-leaf" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>Spanish Water Dog Club of Canada</h4>
+                    <p>Canadian Spanish Water Dog breed club</p>
+                </div>
+            </a>
+            
+            <a href="#" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-crown" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>Spanish Water Dog Club of Great Britain</h4>
+                    <p>UK Spanish Water Dog breed club</p>
+                </div>
+            </a>
+        </div>
+    </div>
+    {{ end }}
+
+    {{ if eq $category "rescue" }}
+    <div class="external-links-section">
+        <h3>Rescue & Rehoming Resources</h3>
+        <div class="external-links-grid">
+            <a href="https://www.petfinder.com/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>Petfinder</h4>
+                    <p>Search for Spanish Water Dogs available for adoption</p>
+                </div>
+            </a>
+            
+            <a href="https://www.adopt-a-pet.com/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-heart" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>Adopt-a-Pet</h4>
+                    <p>Pet adoption search and resources</p>
+                </div>
+            </a>
+            
+            <a href="https://www.akc.org/breeder-programs/akc-rescue-network/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-shield-alt" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>AKC Rescue Network</h4>
+                    <p>AKC's breed-specific rescue network</p>
+                </div>
+            </a>
+            
+            <a href="mailto:rescue@swdclub.org" 
+               class="external-link-card">
+                <div class="link-icon">
+                    <i class="fa fa-envelope" aria-hidden="true"></i>
+                </div>
+                <div class="link-content">
+                    <h4>SWD Club Rescue</h4>
+                    <p>Contact our rescue committee for assistance</p>
+                </div>
+            </a>
+        </div>
+    </div>
+    {{ end }}
+</div>

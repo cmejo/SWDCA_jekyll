@@ -1,0 +1,254 @@
+{{/* 
+Health Test Shortcode
+Usage: {{< health-test name="Hip Dysplasia" type="OFA" required="true" description="Orthopedic Foundation for Animals hip evaluation" >}}
+
+Parameters:
+- name: Test name (required)
+- type: Testing organization/type (required)
+- required: Whether test is required (true/false, default: false)
+- description: Test description (optional)
+- link: Link to more information (optional)
+- class: Additional CSS classes (optional)
+*/}}
+
+{{ $name := .Get "name" }}
+{{ $type := .Get "type" }}
+{{ $required := .Get "required" | default "false" }}
+{{ $description := .Get "description" }}
+{{ $link := .Get "link" }}
+{{ $class := .Get "class" | default "" }}
+
+<div class="health-test-card {{ if eq $required "true" }}required{{ else }}recommended{{ end }} {{ $class }}">
+  <div class="health-test-header">
+    <div class="health-test-title">
+      <h4>{{ $name }}</h4>
+      <span class="health-test-type">{{ $type }}</span>
+    </div>
+    <div class="health-test-status">
+      {{ if eq $required "true" }}
+        <span class="status-badge required">
+          <i class="fas fa-exclamation-circle"></i> Required
+        </span>
+      {{ else }}
+        <span class="status-badge recommended">
+          <i class="fas fa-check-circle"></i> Recommended
+        </span>
+      {{ end }}
+    </div>
+  </div>
+  
+  {{ if $description }}
+  <div class="health-test-description">
+    {{ $description | markdownify }}
+  </div>
+  {{ end }}
+  
+  {{ if .Inner }}
+  <div class="health-test-content">
+    {{ .Inner | markdownify }}
+  </div>
+  {{ end }}
+  
+  {{ if $link }}
+  <div class="health-test-link">
+    <a href="{{ $link }}" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-external-link-alt"></i> Learn More
+    </a>
+  </div>
+  {{ end }}
+</div>
+
+<style>
+.health-test-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #28a745;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.health-test-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.health-test-card.required {
+  border-left-color: #dc3545;
+}
+
+.health-test-card.recommended {
+  border-left-color: #28a745;
+}
+
+.health-test-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.health-test-title h4 {
+  margin: 0 0 0.25rem 0;
+  color: #333;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.health-test-type {
+  background: #f8f9fa;
+  color: #6c757d;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.health-test-status {
+  flex-shrink: 0;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.required {
+  background: #dc3545;
+  color: white;
+}
+
+.status-badge.recommended {
+  background: #28a745;
+  color: white;
+}
+
+.health-test-description {
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.health-test-description p {
+  margin-bottom: 0.5rem;
+}
+
+.health-test-content {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  border-left: 3px solid #007bff;
+}
+
+.health-test-content p {
+  margin-bottom: 0.75rem;
+}
+
+.health-test-content p:last-child {
+  margin-bottom: 0;
+}
+
+.health-test-content ul,
+.health-test-content ol {
+  margin-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.health-test-content li {
+  margin-bottom: 0.25rem;
+}
+
+.health-test-link {
+  margin-top: 1rem;
+}
+
+.health-test-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.health-test-link a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* Health tests grid container */
+.health-tests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.health-tests-grid .health-test-card {
+  margin: 0;
+  height: fit-content;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .health-test-card {
+    padding: 1rem;
+  }
+  
+  .health-test-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  
+  .health-test-title h4 {
+    font-size: 1.1rem;
+  }
+  
+  .status-badge {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .health-tests-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .health-test-content {
+    padding: 0.75rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .health-test-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  
+  .health-test-link a {
+    color: #000;
+  }
+  
+  .health-test-link a::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #666;
+  }
+}
+</style>

@@ -1,0 +1,97 @@
+# Production Configuration for Spanish Water Dog Club Website
+
+# Override base URL for production
+baseURL: "https://swdclub.org"
+
+# Production-specific parameters
+params:
+  # Analytics
+  google_analytics: "G-XXXXXXXXXX"  # Replace with actual GA4 tracking ID
+  google_tag_manager: "GTM-XXXXXXX"  # Replace with actual GTM ID
+  
+  # Performance optimizations
+  minify_html: true
+  minify_css: true
+  minify_js: true
+  
+  # CDN settings
+  use_cdn: true
+  cdn_url: "https://cdn.swdclub.org"
+  
+  # Security headers
+  enable_security_headers: true
+  
+  # Contact information (production)
+  contact_email: "info@swdclub.org"
+  contact_phone: "+1-555-SWD-CLUB"  # Replace with actual phone
+  
+  # Social media (production)
+  facebook: "https://facebook.com/swdclub"
+  instagram: "https://instagram.com/swdclub"
+  twitter: "https://twitter.com/swdclub"
+  
+  # Form handling
+  formspree_action: "https://formspree.io/f/xxxxxxxx"  # Replace with actual Formspree endpoint
+  contact_form_ajax: true
+  enableRecaptchaInContactForm: true
+  googleRecaptchaKey: "6LeXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"  # Replace with actual key
+
+# Build settings for production
+build:
+  writeStats: true
+  useResourceCacheWhen: "always"
+
+# Minification settings
+minify:
+  disableCSS: false
+  disableHTML: false
+  disableJS: false
+  disableJSON: false
+  disableSVG: false
+  disableXML: false
+  minifyOutput: true
+  tdewolff:
+    html:
+      keepComments: false
+      keepConditionalComments: true
+      keepDefaultAttrVals: true
+      keepDocumentTags: true
+      keepEndTags: true
+      keepQuotes: false
+      keepWhitespace: false
+    css:
+      keepCSS2: true
+      precision: 0
+    js:
+      keepVarNames: false
+      precision: 0
+
+# Caching
+caches:
+  assets:
+    dir: ":cacheDir/:project"
+    maxAge: "1h"
+  getcsv:
+    dir: ":cacheDir/:project"
+    maxAge: "1h"
+  getjson:
+    dir: ":cacheDir/:project"
+    maxAge: "1h"
+  images:
+    dir: ":cacheDir/:project"
+    maxAge: "1h"
+  modules:
+    dir: ":cacheDir/:project"
+    maxAge: "1h"
+
+# Security
+security:
+  enableInlineShortcodes: false
+  exec:
+    allow: ["^git$"]
+    osEnv: ["(?i)^(PATH|PATHEXT|APPDATA|TMP|TEMP|TERM)$"]
+  funcs:
+    getenv: ["^HUGO_", "^CI$"]
+  http:
+    methods: ["GET"]
+    urls: [".*"]

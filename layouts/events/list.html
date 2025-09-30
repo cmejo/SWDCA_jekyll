@@ -1,0 +1,480 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="events-header">
+                <h1>{{ .Title }}</h1>
+                {{ if .Params.description }}
+                <p class="lead">{{ .Params.description }}</p>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Event Filters -->
+            <div class="event-filters mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fa fa-filter"></i> Filter & Search Events</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label for="event-search">Search:</label>
+                                <input type="text" id="event-search" class="form-control event-filter" placeholder="Search events...">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="event-category">Category:</label>
+                                <select id="event-category" class="form-control event-filter">
+                                    <option value="">All Categories</option>
+                                    <option value="shows">Shows</option>
+                                    <option value="training">Training</option>
+                                    <option value="social">Social</option>
+                                    <option value="educational">Educational</option>
+                                    <option value="specialty">Specialty</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="event-type">Type:</label>
+                                <select id="event-type" class="form-control event-filter">
+                                    <option value="">All Types</option>
+                                    <option value="conformation">Conformation</option>
+                                    <option value="agility">Agility</option>
+                                    <option value="obedience">Obedience</option>
+                                    <option value="rally">Rally</option>
+                                    <option value="water-work">Water Work</option>
+                                    <option value="seminar">Seminar</option>
+                                    <option value="fun-day">Fun Day</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="event-region">Region:</label>
+                                <select id="event-region" class="form-control event-filter">
+                                    <option value="">All Regions</option>
+                                    <option value="northeast">Northeast</option>
+                                    <option value="southeast">Southeast</option>
+                                    <option value="midwest">Midwest</option>
+                                    <option value="southwest">Southwest</option>
+                                    <option value="west">West</option>
+                                    <option value="canada">Canada</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-4">
+                                <label for="date-from">From Date:</label>
+                                <input type="date" id="date-from" class="form-control event-filter">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="date-to">To Date:</label>
+                                <input type="date" id="date-to" class="form-control event-filter">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="sort-by">Sort By:</label>
+                                <select id="sort-by" class="form-control">
+                                    <option value="date-asc">Date (Earliest First)</option>
+                                    <option value="date-desc">Date (Latest First)</option>
+                                    <option value="title-asc">Title (A-Z)</option>
+                                    <option value="title-desc">Title (Z-A)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-12">
+                                <button type="button" class="btn btn-secondary" id="clear-filters">Clear Filters</button>
+                                <button type="button" class="btn btn-primary" id="apply-filters">Apply Filters</button>
+                                <div class="float-end">
+                                    <span id="results-count" class="text-muted"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Content -->
+            <div class="events-content">
+                {{ .Content }}
+            </div>
+
+            <!-- Upcoming Events -->
+            {{ $upcomingEvents := where .Site.RegularPages "Section" "events" }}
+            {{ $upcomingEvents = where $upcomingEvents "Params.event_date" "ge" (now.Format "2006-01-02") }}
+            {{ $upcomingEvents = $upcomingEvents.ByParam "event_date" }}
+            
+            {{ if $upcomingEvents }}
+            <div class="upcoming-events">
+                <h2><i class="fa fa-calendar"></i> Upcoming Events</h2>
+                <div class="events-list">
+                    {{ range $upcomingEvents }}
+                    <div class="event-card card mb-4" 
+                         data-category="{{ delimit .Params.event_categories "," }}"
+                         data-type="{{ delimit .Params.event_types "," }}"
+                         data-region="{{ delimit .Params.regions "," }}"
+                         data-date="{{ .Params.event_date }}">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="event-date">
+                                        {{ if .Params.event_date }}
+                                        {{ $eventDate := time .Params.event_date }}
+                                        <div class="date-display">
+                                            <span class="month">{{ $eventDate.Format "Jan" }}</span>
+                                            <span class="day">{{ $eventDate.Format "2" }}</span>
+                                            <span class="year">{{ $eventDate.Format "2006" }}</span>
+                                        </div>
+                                        {{ end }}
+                                    </div>
+                                </div>
+                                <div class="col-md-9">
+                                    <h5 class="card-title">
+                                        <a href="{{ .Permalink }}">{{ .Title }}</a>
+                                    </h5>
+                                    {{ if .Params.description }}
+                                    <p class="card-text">{{ .Params.description }}</p>
+                                    {{ else if .Summary }}
+                                    <p class="card-text">{{ .Summary | truncate 150 }}</p>
+                                    {{ end }}
+                                    
+                                    <div class="event-meta">
+                                        {{ if .Params.location }}
+                                        <span class="event-location">
+                                            <i class="fa fa-map-marker"></i> {{ .Params.location }}
+                                        </span>
+                                        {{ end }}
+                                        {{ if .Params.event_type }}
+                                        <span class="badge badge-primary">{{ .Params.event_type }}</span>
+                                        {{ end }}
+                                        {{ if .Params.registration_required }}
+                                        <span class="badge badge-warning">Registration Required</span>
+                                        {{ end }}
+                                        {{ if .Params.cost }}
+                                        <span class="event-cost">
+                                            <i class="fa fa-dollar"></i> {{ .Params.cost }}
+                                        </span>
+                                        {{ end }}
+                                    </div>
+                                    
+                                    <div class="event-actions mt-2">
+                                        <a href="{{ .Permalink }}" class="btn btn-primary btn-sm">View Details</a>
+                                        {{ if .Params.registration_url }}
+                                        <a href="{{ .Params.registration_url }}" class="btn btn-success btn-sm" target="_blank">Register</a>
+                                        {{ end }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{ end }}
+                </div>
+            </div>
+            {{ end }}
+
+            <!-- Past Events -->
+            {{ $pastEvents := where .Site.RegularPages "Section" "events" }}
+            {{ $pastEvents = where $pastEvents "Params.event_date" "lt" (now.Format "2006-01-02") }}
+            {{ $pastEvents = $pastEvents.ByParam "event_date" }}
+            
+            {{ if $pastEvents }}
+            <div class="past-events mt-5">
+                <h2><i class="fa fa-history"></i> Past Events</h2>
+                <div class="events-list">
+                    {{ range first 10 $pastEvents }}
+                    <div class="event-card card mb-3" 
+                         data-category="{{ delimit .Params.event_categories "," }}"
+                         data-type="{{ delimit .Params.event_types "," }}"
+                         data-region="{{ delimit .Params.regions "," }}"
+                         data-date="{{ .Params.event_date }}">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    {{ if .Params.event_date }}
+                                    {{ $eventDate := time .Params.event_date }}
+                                    <small class="text-muted">{{ $eventDate.Format "Jan 2, 2006" }}</small>
+                                    {{ end }}
+                                </div>
+                                <div class="col-md-10">
+                                    <h6 class="card-title">
+                                        <a href="{{ .Permalink }}">{{ .Title }}</a>
+                                    </h6>
+                                    {{ if .Params.location }}
+                                    <small class="text-muted">
+                                        <i class="fa fa-map-marker"></i> {{ .Params.location }}
+                                    </small>
+                                    {{ end }}
+                                    {{ if .Params.event_type }}
+                                    <span class="badge badge-secondary badge-sm">{{ .Params.event_type }}</span>
+                                    {{ end }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{ end }}
+                </div>
+                {{ if gt (len $pastEvents) 10 }}
+                <div class="text-center mt-3">
+                    <a href="/events/archive/" class="btn btn-outline-primary">View All Past Events</a>
+                </div>
+                {{ end }}
+            </div>
+            {{ end }}
+        </div>
+
+        <div class="col-md-4">
+            <!-- Events Sidebar -->
+            <div class="events-sidebar">
+                <!-- Quick Actions -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="/events/calendar/" class="btn btn-primary">View Calendar</a>
+                            <a href="/events/submit/" class="btn btn-outline-primary">Submit Event</a>
+                            <a href="/events/newsletter/" class="btn btn-outline-secondary">Event Newsletter</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Event -->
+                {{ $nextEvent := where .Site.RegularPages "Section" "events" }}
+                {{ $nextEvent = where $nextEvent "Params.event_date" "ge" (now.Format "2006-01-02") }}
+                {{ $nextEvent = $nextEvent.ByParam "event_date" | first 1 }}
+                
+                {{ if $nextEvent }}
+                {{ range $nextEvent }}
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5><i class="fa fa-star"></i> Next Event</h5>
+                    </div>
+                    <div class="card-body">
+                        <h6><a href="{{ .Permalink }}">{{ .Title }}</a></h6>
+                        {{ if .Params.event_date }}
+                        {{ $eventDate := time .Params.event_date }}
+                        <p><strong>Date:</strong> {{ $eventDate.Format "January 2, 2006" }}</p>
+                        {{ end }}
+                        {{ if .Params.location }}
+                        <p><strong>Location:</strong> {{ .Params.location }}</p>
+                        {{ end }}
+                        {{ if .Params.registration_required }}
+                        <div class="alert alert-warning">
+                            <small>Registration Required</small>
+                        </div>
+                        {{ end }}
+                        <a href="{{ .Permalink }}" class="btn btn-primary btn-sm">Learn More</a>
+                    </div>
+                </div>
+                {{ end }}
+                {{ end }}
+
+                <!-- Event Categories -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Event Categories</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ range .Site.Taxonomies.event_categories }}
+                        <div class="mb-2">
+                            <a href="{{ .Page.Permalink }}" class="d-flex justify-content-between">
+                                <span>{{ .Page.Title | title }}</span>
+                                <span class="badge badge-secondary">{{ .Count }}</span>
+                            </a>
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Event Coordination</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ if .Site.Params.events_coordinator }}
+                        <p><strong>{{ .Site.Params.events_coordinator }}</strong><br>
+                        Events Coordinator</p>
+                        {{ end }}
+                        {{ if .Site.Params.events_email }}
+                        <p><i class="fa fa-envelope"></i> <a href="mailto:{{ .Site.Params.events_email }}">{{ .Site.Params.events_email }}</a></p>
+                        {{ end }}
+                        {{ if .Site.Params.events_phone }}
+                        <p><i class="fa fa-phone"></i> {{ .Site.Params.events_phone }}</p>
+                        {{ end }}
+                    </div>
+                </div>
+
+                <!-- Event Statistics -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Event Statistics</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ $totalEvents := len (where .Site.RegularPages "Section" "events") }}
+                        {{ $upcomingCount := len (where (where .Site.RegularPages "Section" "events") "Params.event_date" "ge" (now.Format "2006-01-02")) }}
+                        {{ $pastCount := len (where (where .Site.RegularPages "Section" "events") "Params.event_date" "lt" (now.Format "2006-01-02")) }}
+                        
+                        <div class="stat-item">
+                            <span class="stat-number">{{ $totalEvents }}</span>
+                            <span class="stat-label">Total Events</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">{{ $upcomingCount }}</span>
+                            <span class="stat-label">Upcoming</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">{{ $pastCount }}</span>
+                            <span class="stat-label">Past Events</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Event Filtering JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const filters = document.querySelectorAll('.event-filter');
+    const eventCards = document.querySelectorAll('.event-card');
+    const applyButton = document.getElementById('apply-filters');
+    const clearButton = document.getElementById('clear-filters');
+    const sortSelect = document.getElementById('sort-by');
+    const resultsCount = document.getElementById('results-count');
+    const searchInput = document.getElementById('event-search');
+
+    // Real-time search
+    searchInput.addEventListener('input', debounce(filterEvents, 300));
+    
+    // Auto-apply filters on change
+    filters.forEach(filter => {
+        filter.addEventListener('change', filterEvents);
+    });
+    
+    sortSelect.addEventListener('change', sortEvents);
+
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    function filterEvents() {
+        const searchTerm = document.getElementById('event-search').value.toLowerCase();
+        const categoryFilter = document.getElementById('event-category').value;
+        const typeFilter = document.getElementById('event-type').value;
+        const regionFilter = document.getElementById('event-region').value;
+        const dateFromFilter = document.getElementById('date-from').value;
+        const dateToFilter = document.getElementById('date-to').value;
+
+        let visibleCount = 0;
+
+        eventCards.forEach(card => {
+            let show = true;
+
+            // Search filter
+            if (searchTerm) {
+                const cardText = card.textContent.toLowerCase();
+                if (!cardText.includes(searchTerm)) {
+                    show = false;
+                }
+            }
+
+            // Category filter
+            if (categoryFilter && !card.dataset.category.includes(categoryFilter)) {
+                show = false;
+            }
+
+            // Type filter
+            if (typeFilter && !card.dataset.type.includes(typeFilter)) {
+                show = false;
+            }
+
+            // Region filter
+            if (regionFilter && !card.dataset.region.includes(regionFilter)) {
+                show = false;
+            }
+
+            // Date filters
+            if (dateFromFilter && card.dataset.date < dateFromFilter) {
+                show = false;
+            }
+            if (dateToFilter && card.dataset.date > dateToFilter) {
+                show = false;
+            }
+
+            card.style.display = show ? 'block' : 'none';
+            if (show) visibleCount++;
+        });
+
+        // Update results count
+        updateResultsCount(visibleCount);
+        
+        // Sort visible events
+        sortEvents();
+    }
+
+    function sortEvents() {
+        const sortBy = sortSelect.value;
+        const container = document.querySelector('.events-list');
+        const visibleCards = Array.from(eventCards).filter(card => card.style.display !== 'none');
+        
+        visibleCards.sort((a, b) => {
+            switch(sortBy) {
+                case 'date-asc':
+                    return new Date(a.dataset.date) - new Date(b.dataset.date);
+                case 'date-desc':
+                    return new Date(b.dataset.date) - new Date(a.dataset.date);
+                case 'title-asc':
+                    return a.querySelector('h5 a').textContent.localeCompare(b.querySelector('h5 a').textContent);
+                case 'title-desc':
+                    return b.querySelector('h5 a').textContent.localeCompare(a.querySelector('h5 a').textContent);
+                default:
+                    return 0;
+            }
+        });
+        
+        // Reorder elements in DOM
+        visibleCards.forEach(card => {
+            container.appendChild(card);
+        });
+    }
+
+    function updateResultsCount(count) {
+        const total = eventCards.length;
+        if (count === total) {
+            resultsCount.textContent = `Showing all ${total} events`;
+        } else {
+            resultsCount.textContent = `Showing ${count} of ${total} events`;
+        }
+    }
+
+    function clearFilters() {
+        filters.forEach(filter => {
+            filter.value = '';
+        });
+        document.getElementById('sort-by').value = 'date-asc';
+        eventCards.forEach(card => {
+            card.style.display = 'block';
+        });
+        updateResultsCount(eventCards.length);
+        sortEvents();
+    }
+
+    // Initialize
+    updateResultsCount(eventCards.length);
+    
+    applyButton.addEventListener('click', filterEvents);
+    clearButton.addEventListener('click', clearFilters);
+});
+</script>
+{{ end }}

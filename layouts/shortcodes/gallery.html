@@ -1,0 +1,570 @@
+{{/* 
+Gallery Shortcode with Lightbox - Accessibility Enhanced
+Usage: {{< gallery folder="dogs" caption="Spanish Water Dogs" columns="3" >}}
+
+Parameters:
+- folder: Folder name in static/img/ (required)
+- caption: Gallery caption (optional)
+- columns: Number of columns (2, 3, 4) default: 3
+- class: Additional CSS classes (optional)
+*/}}
+
+{{ $folder := .Get "folder" }}
+{{ $caption := .Get "caption" }}
+{{ $columns := .Get "columns" | default "3" }}
+{{ $class := .Get "class" | default "" }}
+
+{{ if $folder }}
+<div class="gallery-container {{ $class }}" role="region" aria-labelledby="gallery-title-{{ $folder }}">
+  {{ if $caption }}
+  <h4 class="gallery-caption" id="gallery-title-{{ $folder }}">{{ $caption }}</h4>
+  {{ else }}
+  <h4 class="sr-only" id="gallery-title-{{ $folder }}">Image Gallery</h4>
+  {{ end }}
+  
+  <div class="gallery-grid gallery-cols-{{ $columns }}" id="gallery-{{ $folder }}" role="grid" aria-labelledby="gallery-title-{{ $folder }}">
+    {{ range readDir (printf "static/img/%s" $folder) }}
+      {{ if not .IsDir }}
+        {{ $imagePath := printf "/img/%s/%s" $folder .Name }}
+        {{ $altText := .Name | replaceRE `\.[^.]+$` "" | humanize }}
+        <div class="gallery-item" role="gridcell">
+          <button type="button" 
+                  class="gallery-button"
+                  data-lightbox="gallery-{{ $folder }}"
+                  data-title="{{ $altText }}"
+                  data-src="{{ $imagePath }}"
+                  aria-label="View larger image: {{ $altText }}"
+                  tabindex="0">
+            <img src="{{ $imagePath }}" 
+                 alt="{{ $altText }}"
+                 class="gallery-image"
+                 loading="lazy"
+                 role="img">
+            <div class="gallery-overlay" aria-hidden="true">
+              <i class="fas fa-expand-alt" aria-hidden="true"></i>
+              <span class="sr-only">Click to enlarge</span>
+            </div>
+          </button>
+        </div>
+      {{ end }}
+    {{ end }}
+  </div>
+  
+  <!-- Screen reader instructions -->
+  <div class="sr-only" aria-live="polite" id="gallery-instructions">
+    Use arrow keys to navigate between images when lightbox is open. Press Escape to close.
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div id="lightbox-modal" 
+     class="lightbox-modal" 
+     role="dialog" 
+     aria-modal="true" 
+     aria-labelledby="lightbox-title" 
+     aria-describedby="lightbox-caption"
+     tabindex="-1">
+  
+  <!-- Focus trap elements -->
+  <div class="focus-trap-start" tabindex="0"></div>
+  
+  <div class="lightbox-content-wrapper">
+    <div class="lightbox-header">
+      <h2 id="lightbox-title" class="sr-only">Image Viewer</h2>
+      <button type="button" 
+              class="lightbox-close" 
+              aria-label="Close image viewer"
+              tabindex="0">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    
+    <div class="lightbox-main">
+      <img class="lightbox-content" 
+           id="lightbox-img" 
+           alt="" 
+           role="img"
+           tabindex="0">
+      
+      <div class="lightbox-nav" role="group" aria-label="Image navigation">
+        <button type="button" 
+                class="lightbox-prev" 
+                id="lightbox-prev" 
+                aria-label="Previous image"
+                tabindex="0">
+          <span aria-hidden="true">&#10094;</span>
+        </button>
+        <button type="button" 
+                class="lightbox-next" 
+                id="lightbox-next" 
+                aria-label="Next image"
+                tabindex="0">
+          <span aria-hidden="true">&#10095;</span>
+        </button>
+      </div>
+    </div>
+    
+    <div class="lightbox-footer">
+      <div class="lightbox-caption" 
+           id="lightbox-caption" 
+           role="status" 
+           aria-live="polite"></div>
+      <div class="lightbox-counter" 
+           id="lightbox-counter" 
+           aria-live="polite"></div>
+    </div>
+  </div>
+  
+  <!-- Focus trap elements -->
+  <div class="focus-trap-end" tabindex="0"></div>
+</div>
+
+<style>
+.gallery-container {
+  margin: 2rem 0;
+}
+
+.gallery-caption {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.gallery-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.gallery-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.gallery-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.gallery-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.gallery-button {
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+  display: block;
+  transition: transform 0.3s ease;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.gallery-button:hover,
+.gallery-button:focus {
+  transform: scale(1.05);
+  outline: 3px solid #3498db;
+  outline-offset: 2px;
+}
+
+.gallery-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  color: white;
+  font-size: 1.5rem;
+}
+
+.gallery-button:hover .gallery-overlay,
+.gallery-button:focus .gallery-overlay {
+  opacity: 1;
+}
+
+/* Lightbox Styles */
+.lightbox-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.lightbox-content-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbox-header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10001;
+  padding: 15px;
+}
+
+.lightbox-close {
+  background: rgba(0, 0, 0, 0.7);
+  color: #ffffff;
+  border: none;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 10px 15px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus {
+  background: rgba(0, 0, 0, 0.9);
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.lightbox-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 60px 20px 20px;
+}
+
+.lightbox-content {
+  max-width: 90%;
+  max-height: 80%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.lightbox-content:focus {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  font-size: 24px;
+  padding: 15px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  pointer-events: all;
+  transition: background-color 0.3s ease;
+  min-width: 60px;
+  min-height: 60px;
+}
+
+.lightbox-prev:hover,
+.lightbox-next:hover,
+.lightbox-prev:focus,
+.lightbox-next:focus {
+  background: rgba(0, 0, 0, 0.9);
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.lightbox-prev:disabled,
+.lightbox-next:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.lightbox-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  text-align: center;
+}
+
+.lightbox-caption {
+  color: #ffffff;
+  font-size: 16px;
+  margin-bottom: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px 15px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.lightbox-counter {
+  color: #cccccc;
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 5px 10px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* Focus trap styling */
+.focus-trap-start,
+.focus-trap-end {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .gallery-cols-3,
+  .gallery-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .gallery-image {
+    height: 150px;
+  }
+  
+  .lightbox-content {
+    max-width: 95%;
+    max-height: 70%;
+  }
+  
+  .lightbox-close {
+    font-size: 30px;
+    padding: 8px 12px;
+  }
+  
+  .lightbox-nav {
+    padding: 0 10px;
+  }
+  
+  .lightbox-prev,
+  .lightbox-next {
+    font-size: 20px;
+    padding: 12px 15px;
+    min-width: 50px;
+    min-height: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-cols-2,
+  .gallery-cols-3,
+  .gallery-cols-4 {
+    grid-template-columns: 1fr;
+  }
+  
+  .lightbox-main {
+    padding: 50px 10px 10px;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .gallery-button:focus {
+    outline: 4px solid #000000;
+    background: #ffffff;
+  }
+  
+  .lightbox-close:focus,
+  .lightbox-prev:focus,
+  .lightbox-next:focus {
+    outline: 4px solid #ffffff;
+    background: #000000;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const modal = document.getElementById('lightbox-modal');
+  const modalImg = document.getElementById('lightbox-img');
+  const captionText = document.getElementById('lightbox-caption');
+  const counterText = document.getElementById('lightbox-counter');
+  const closeBtn = document.querySelector('.lightbox-close');
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+  const focusTrapStart = document.querySelector('.focus-trap-start');
+  const focusTrapEnd = document.querySelector('.focus-trap-end');
+  
+  let currentImages = [];
+  let currentIndex = 0;
+  let previousFocus = null;
+  
+  // Initialize gallery buttons
+  document.querySelectorAll('[data-lightbox]').forEach((button, index) => {
+    button.addEventListener('click', function() {
+      openLightbox(this);
+    });
+    
+    button.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(this);
+      }
+    });
+  });
+  
+  function openLightbox(button) {
+    const galleryName = button.getAttribute('data-lightbox');
+    currentImages = Array.from(document.querySelectorAll(`[data-lightbox="${galleryName}"]`));
+    currentIndex = currentImages.indexOf(button);
+    previousFocus = button;
+    
+    showImage(currentIndex);
+    modal.style.display = 'block';
+    modal.focus();
+    
+    // Announce to screen readers
+    const announcement = document.createElement('div');
+    announcement.setAttribute('aria-live', 'assertive');
+    announcement.className = 'sr-only';
+    announcement.textContent = `Image viewer opened. Image ${currentIndex + 1} of ${currentImages.length}`;
+    document.body.appendChild(announcement);
+    setTimeout(() => document.body.removeChild(announcement), 1000);
+  }
+  
+  function showImage(index) {
+    if (currentImages[index]) {
+      const button = currentImages[index];
+      const src = button.getAttribute('data-src');
+      const title = button.getAttribute('data-title');
+      
+      modalImg.src = src;
+      modalImg.alt = title;
+      captionText.textContent = title || '';
+      counterText.textContent = `${index + 1} of ${currentImages.length}`;
+      
+      // Update navigation button states
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === currentImages.length - 1;
+      
+      // Update ARIA labels
+      prevBtn.setAttribute('aria-label', index === 0 ? 'No previous image' : 'Previous image');
+      nextBtn.setAttribute('aria-label', index === currentImages.length - 1 ? 'No next image' : 'Next image');
+    }
+  }
+  
+  function closeLightbox() {
+    modal.style.display = 'none';
+    if (previousFocus) {
+      previousFocus.focus();
+    }
+    
+    // Announce to screen readers
+    const announcement = document.createElement('div');
+    announcement.setAttribute('aria-live', 'assertive');
+    announcement.className = 'sr-only';
+    announcement.textContent = 'Image viewer closed';
+    document.body.appendChild(announcement);
+    setTimeout(() => document.body.removeChild(announcement), 1000);
+  }
+  
+  // Close modal
+  closeBtn.addEventListener('click', closeLightbox);
+  
+  // Navigation
+  prevBtn.addEventListener('click', function() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      showImage(currentIndex);
+    }
+  });
+  
+  nextBtn.addEventListener('click', function() {
+    if (currentIndex < currentImages.length - 1) {
+      currentIndex++;
+      showImage(currentIndex);
+    }
+  });
+  
+  // Keyboard navigation
+  modal.addEventListener('keydown', function(e) {
+    switch(e.key) {
+      case 'Escape':
+        closeLightbox();
+        break;
+      case 'ArrowLeft':
+        if (currentIndex > 0) {
+          prevBtn.click();
+        }
+        break;
+      case 'ArrowRight':
+        if (currentIndex < currentImages.length - 1) {
+          nextBtn.click();
+        }
+        break;
+      case 'Home':
+        currentIndex = 0;
+        showImage(currentIndex);
+        break;
+      case 'End':
+        currentIndex = currentImages.length - 1;
+        showImage(currentIndex);
+        break;
+    }
+  });
+  
+  // Focus trap
+  focusTrapStart.addEventListener('focus', function() {
+    nextBtn.focus();
+  });
+  
+  focusTrapEnd.addEventListener('focus', function() {
+    closeBtn.focus();
+  });
+  
+  // Close on background click
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) {
+      closeLightbox();
+    }
+  });
+  
+  // Prevent body scroll when modal is open
+  const observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+      if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
+        if (modal.style.display === 'block') {
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.body.style.overflow = '';
+        }
+      }
+    });
+  });
+  
+  observer.observe(modal, { attributes: true });
+});
+</script>
+{{ end }}

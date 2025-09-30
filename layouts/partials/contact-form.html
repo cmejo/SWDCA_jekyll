@@ -1,0 +1,121 @@
+<form class="contact-form" id="contactForm" action="#" method="post" novalidate>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label for="contact-name" class="required">Name <span class="required-asterisk" aria-label="required">*</span></label>
+                <input type="text" 
+                       class="form-control" 
+                       id="contact-name" 
+                       name="name" 
+                       required 
+                       aria-describedby="name-error"
+                       autocomplete="name">
+                <div class="invalid-feedback" id="name-error" role="alert"></div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="form-group">
+                <label for="contact-email" class="required">Email <span class="required-asterisk" aria-label="required">*</span></label>
+                <input type="email" 
+                       class="form-control" 
+                       id="contact-email" 
+                       name="email" 
+                       required 
+                       aria-describedby="email-error"
+                       autocomplete="email">
+                <div class="invalid-feedback" id="email-error" role="alert"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label for="contact-phone">Phone</label>
+                <input type="tel" 
+                       class="form-control" 
+                       id="contact-phone" 
+                       name="phone"
+                       autocomplete="tel">
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="form-group">
+                <label for="contact-subject" class="required">Subject <span class="required-asterisk" aria-label="required">*</span></label>
+                <select class="form-control" 
+                        id="contact-subject" 
+                        name="subject" 
+                        required 
+                        aria-describedby="subject-error">
+                    <option value="">Please select a subject</option>
+                    <option value="general">General Information</option>
+                    <option value="membership">Membership Inquiry</option>
+                    <option value="breeding">Breeding Questions</option>
+                    <option value="health">Health Information</option>
+                    <option value="events">Events and Shows</option>
+                    <option value="training">Training Resources</option>
+                    <option value="website">Website Issues</option>
+                    <option value="other">Other</option>
+                </select>
+                <div class="invalid-feedback" id="subject-error" role="alert"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <label for="contact-message" class="required">Message <span class="required-asterisk" aria-label="required">*</span></label>
+        <textarea class="form-control" 
+                  id="contact-message" 
+                  name="message" 
+                  rows="6" 
+                  required 
+                  aria-describedby="message-error message-help"
+                  placeholder="Please provide details about your inquiry..."></textarea>
+        <small id="message-help" class="form-text text-muted">
+            Please be as specific as possible to help us provide the best response.
+        </small>
+        <div class="invalid-feedback" id="message-error" role="alert"></div>
+    </div>
+    
+    <!-- Honeypot field for spam protection -->
+    <div class="form-group" style="display: none;" aria-hidden="true">
+        <label for="contact-honeypot">Leave this field empty</label>
+        <input type="text" id="contact-honeypot" name="honeypot" tabindex="-1">
+    </div>
+    
+    <div class="form-group">
+        <div class="form-check">
+            <input type="checkbox" 
+                   class="form-check-input" 
+                   id="contact-privacy" 
+                   name="privacy" 
+                   required 
+                   aria-describedby="privacy-error">
+            <label class="form-check-label required" for="contact-privacy">
+                I agree to the <a href="/privacy-policy/" target="_blank">privacy policy</a> and consent to my information being used to respond to my inquiry. <span class="required-asterisk" aria-label="required">*</span>
+            </label>
+            <div class="invalid-feedback" id="privacy-error" role="alert"></div>
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary" id="contact-submit">
+            <span class="submit-text">Send Message</span>
+            <span class="submit-loading" style="display: none;">
+                <i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Sending...
+            </span>
+        </button>
+        <button type="reset" class="btn btn-secondary ml-2">Clear Form</button>
+    </div>
+    
+    <!-- Success/Error Messages -->
+    <div class="alert alert-success" id="contact-success" style="display: none;" role="alert">
+        <strong>Thank you!</strong> Your message has been sent successfully. We'll get back to you within 2-3 business days.
+    </div>
+    
+    <div class="alert alert-danger" id="contact-error" style="display: none;" role="alert">
+        <strong>Error:</strong> There was a problem sending your message. Please try again or contact us directly at <a href="mailto:info@swdclub.org">info@swdclub.org</a>.
+    </div>
+</form>

@@ -1,0 +1,815 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="calendar-header">
+                <h1>{{ .Title }}</h1>
+                {{ if .Params.description }}
+                <p class="lead">{{ .Params.description }}</p>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-9">
+            <!-- Calendar Controls -->
+            <div class="calendar-controls mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <div class="btn-group" role="group" aria-label="Calendar view options">
+                                    <button type="button" class="btn btn-outline-primary active" id="month-view">Month</button>
+                                    <button type="button" class="btn btn-outline-primary" id="list-view">List</button>
+                                    <button type="button" class="btn btn-outline-primary" id="upcoming-view">Upcoming</button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <div class="calendar-navigation">
+                                    <button type="button" class="btn btn-outline-secondary" id="prev-month">
+                                        <i class="fa fa-chevron-left"></i> Previous
+                                    </button>
+                                    <span id="current-month" class="mx-3 fw-bold"></span>
+                                    <button type="button" class="btn btn-outline-secondary" id="next-month">
+                                        Next <i class="fa fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-12">
+                                <div class="calendar-filters">
+                                    <label for="category-filter" class="form-label">Filter by Category:</label>
+                                    <select id="category-filter" class="form-select d-inline-block w-auto">
+                                        <option value="">All Categories</option>
+                                        <option value="shows">Shows</option>
+                                        <option value="training">Training</option>
+                                        <option value="social">Social</option>
+                                        <option value="educational">Educational</option>
+                                        <option value="specialty">Specialty</option>
+                                    </select>
+                                    <button type="button" class="btn btn-sm btn-outline-primary ms-2" id="today-btn">Today</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div id="calendar-grid" class="calendar-grid">
+                <div class="calendar-month-view">
+                    <div class="calendar-header-row">
+                        <div class="calendar-day-header">Sun</div>
+                        <div class="calendar-day-header">Mon</div>
+                        <div class="calendar-day-header">Tue</div>
+                        <div class="calendar-day-header">Wed</div>
+                        <div class="calendar-day-header">Thu</div>
+                        <div class="calendar-day-header">Fri</div>
+                        <div class="calendar-day-header">Sat</div>
+                    </div>
+                    <div id="calendar-days" class="calendar-days">
+                        <!-- Calendar days will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- List View -->
+            <div id="list-view-container" class="list-view-container" style="display: none;">
+                <div class="events-by-month">
+                    <!-- Events will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Upcoming View -->
+            <div id="upcoming-view-container" class="upcoming-view-container" style="display: none;">
+                {{ $upcomingEvents := where .Site.RegularPages "Section" "events" }}
+                {{ $upcomingEvents = where $upcomingEvents "Params.event_date" "ge" (now.Format "2006-01-02") }}
+                {{ $upcomingEvents = $upcomingEvents.ByParam "event_date" }}
+                
+                {{ if $upcomingEvents }}
+                <div class="upcoming-events-list">
+                    {{ range first 20 $upcomingEvents }}
+                    <div class="event-card card mb-3" 
+                         data-category="{{ delimit .Params.event_categories "," }}"
+                         data-date="{{ .Params.event_date }}">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    {{ if .Params.event_date }}
+                                    {{ $eventDate := time .Params.event_date }}
+                                    <div class="event-date-display">
+                                        <div class="month">{{ $eventDate.Format "Jan" }}</div>
+                                        <div class="day">{{ $eventDate.Format "2" }}</div>
+                                        <div class="year">{{ $eventDate.Format "2006" }}</div>
+                                    </div>
+                                    {{ end }}
+                                </div>
+                                <div class="col-md-10">
+                                    <h5><a href="{{ .Permalink }}">{{ .Title }}</a></h5>
+                                    {{ if .Params.description }}
+                                    <p class="text-muted">{{ .Params.description }}</p>
+                                    {{ end }}
+                                    <div class="event-meta">
+                                        {{ if .Params.location }}
+                                        <span class="me-3"><i class="fa fa-map-marker"></i> {{ .Params.location }}</span>
+                                        {{ end }}
+                                        {{ if .Params.event_time }}
+                                        <span class="me-3"><i class="fa fa-clock"></i> {{ .Params.event_time }}</span>
+                                        {{ end }}
+                                        {{ if .Params.event_categories }}
+                                        {{ range .Params.event_categories }}
+                                        <span class="badge bg-primary me-1">{{ . | title }}</span>
+                                        {{ end }}
+                                        {{ end }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{ end }}
+                </div>
+                {{ else }}
+                <div class="no-events text-center py-5">
+                    <i class="fa fa-calendar-times fa-3x text-muted mb-3"></i>
+                    <h4>No Upcoming Events</h4>
+                    <p class="text-muted">Check back soon for new events!</p>
+                </div>
+                {{ end }}
+            </div>
+
+            <!-- Content -->
+            <div class="calendar-content mt-4">
+                {{ .Content }}
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <!-- Calendar Sidebar -->
+            <div class="calendar-sidebar">
+                <!-- Today's Events -->
+                {{ $todayEvents := where .Site.RegularPages "Section" "events" }}
+                {{ $todayEvents = where $todayEvents "Params.event_date" "eq" (now.Format "2006-01-02") }}
+                
+                {{ if $todayEvents }}
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h5><i class="fa fa-star"></i> Today's Events</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ range $todayEvents }}
+                        <div class="mb-2">
+                            <h6><a href="{{ .Permalink }}">{{ .Title }}</a></h6>
+                            {{ if .Params.event_time }}
+                            <small class="text-muted">{{ .Params.event_time }}</small>
+                            {{ end }}
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- This Week's Events -->
+                {{ $weekStart := now.AddDate 0 0 -7 }}
+                {{ $weekEnd := $weekStart.AddDate 0 0 6 }}
+                {{ $weekEvents := where .Site.RegularPages "Section" "events" }}
+                {{ $weekEvents = where $weekEvents "Params.event_date" "ge" ($weekStart.Format "2006-01-02") }}
+                {{ $weekEvents = where $weekEvents "Params.event_date" "le" ($weekEnd.Format "2006-01-02") }}
+                
+                {{ if $weekEvents }}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fa fa-calendar-week"></i> This Week</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ range $weekEvents }}
+                        <div class="mb-2">
+                            <h6><a href="{{ .Permalink }}">{{ .Title }}</a></h6>
+                            {{ if .Params.event_date }}
+                            {{ $eventDate := time .Params.event_date }}
+                            <small class="text-muted">{{ $eventDate.Format "Monday, Jan 2" }}</small>
+                            {{ end }}
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Event Legend -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Event Types</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="legend-item">
+                            <span class="legend-color shows"></span>
+                            <span>Shows & Competitions</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color training"></span>
+                            <span>Training & Education</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color social"></span>
+                            <span>Social Events</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color specialty"></span>
+                            <span>Specialty Events</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="/events/" class="btn btn-outline-primary btn-sm">All Events</a>
+                            <a href="/events/submit/" class="btn btn-outline-success btn-sm">Submit Event</a>
+                            <button type="button" class="btn btn-outline-info btn-sm" onclick="exportCalendar()">Export Calendar</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="printCalendar()">Print Calendar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Event Questions?</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="small">Need help with events or have questions?</p>
+                        <div class="d-grid">
+                            <a href="mailto:events@swdclub.org" class="btn btn-outline-primary btn-sm">Contact Events Team</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Event Details Modal -->
+<div class="modal fade" id="eventModal" tabindex="-1" aria-labelledby="eventModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="eventModalLabel">Event Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="eventModalBody">
+                <!-- Event details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <a href="#" class="btn btn-primary" id="viewEventBtn">View Full Details</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Calendar JavaScript and Styles -->
+<script>
+// Event data from Hugo
+const events = [
+    {{ range where .Site.RegularPages "Section" "events" }}
+    {
+        title: {{ .Title | jsonify }},
+        date: {{ .Params.event_date | jsonify }},
+        endDate: {{ .Params.event_end_date | default .Params.event_date | jsonify }},
+        time: {{ .Params.event_time | default "" | jsonify }},
+        location: {{ .Params.location | default "" | jsonify }},
+        venue: {{ .Params.venue | default "" | jsonify }},
+        description: {{ .Params.description | default .Summary | jsonify }},
+        categories: {{ .Params.event_categories | default slice | jsonify }},
+        types: {{ .Params.event_types | default slice | jsonify }},
+        url: {{ .Permalink | jsonify }},
+        cost: {{ .Params.cost | default "" | jsonify }},
+        registrationRequired: {{ .Params.registration_required | default false }},
+        registrationUrl: {{ .Params.registration_url | default "" | jsonify }}
+    },
+    {{ end }}
+];
+
+let currentDate = new Date();
+let currentView = 'month';
+let categoryFilter = '';
+
+document.addEventListener('DOMContentLoaded', function() {
+    initializeCalendar();
+    setupEventListeners();
+    renderCalendar();
+});
+
+function initializeCalendar() {
+    updateCurrentMonthDisplay();
+}
+
+function setupEventListeners() {
+    // View switching
+    document.getElementById('month-view').addEventListener('click', () => switchView('month'));
+    document.getElementById('list-view').addEventListener('click', () => switchView('list'));
+    document.getElementById('upcoming-view').addEventListener('click', () => switchView('upcoming'));
+    
+    // Navigation
+    document.getElementById('prev-month').addEventListener('click', () => navigateMonth(-1));
+    document.getElementById('next-month').addEventListener('click', () => navigateMonth(1));
+    document.getElementById('today-btn').addEventListener('click', goToToday);
+    
+    // Filtering
+    document.getElementById('category-filter').addEventListener('change', function() {
+        categoryFilter = this.value;
+        renderCalendar();
+        filterUpcomingEvents();
+    });
+}
+
+function switchView(view) {
+    currentView = view;
+    
+    // Update button states
+    document.querySelectorAll('.btn-group .btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(view + '-view').classList.add('active');
+    
+    // Show/hide appropriate containers
+    document.getElementById('calendar-grid').style.display = view === 'month' ? 'block' : 'none';
+    document.getElementById('list-view-container').style.display = view === 'list' ? 'block' : 'none';
+    document.getElementById('upcoming-view-container').style.display = view === 'upcoming' ? 'block' : 'none';
+    
+    if (view === 'list') {
+        renderListView();
+    } else if (view === 'month') {
+        renderCalendar();
+    }
+}
+
+function navigateMonth(direction) {
+    currentDate.setMonth(currentDate.getMonth() + direction);
+    updateCurrentMonthDisplay();
+    renderCalendar();
+}
+
+function goToToday() {
+    currentDate = new Date();
+    updateCurrentMonthDisplay();
+    renderCalendar();
+}
+
+function updateCurrentMonthDisplay() {
+    const monthNames = ["January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"];
+    document.getElementById('current-month').textContent = 
+        monthNames[currentDate.getMonth()] + ' ' + currentDate.getFullYear();
+}
+
+function renderCalendar() {
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    const firstDay = new Date(year, month, 1);
+    const lastDay = new Date(year, month + 1, 0);
+    const startDate = new Date(firstDay);
+    startDate.setDate(startDate.getDate() - firstDay.getDay());
+    
+    const calendarDays = document.getElementById('calendar-days');
+    calendarDays.innerHTML = '';
+    
+    const today = new Date();
+    const currentMonthEvents = getEventsForMonth(year, month);
+    
+    for (let i = 0; i < 42; i++) {
+        const cellDate = new Date(startDate);
+        cellDate.setDate(startDate.getDate() + i);
+        
+        const dayCell = document.createElement('div');
+        dayCell.className = 'calendar-day';
+        
+        if (cellDate.getMonth() !== month) {
+            dayCell.classList.add('other-month');
+        }
+        
+        if (cellDate.toDateString() === today.toDateString()) {
+            dayCell.classList.add('today');
+        }
+        
+        const dayNumber = document.createElement('div');
+        dayNumber.className = 'day-number';
+        dayNumber.textContent = cellDate.getDate();
+        dayCell.appendChild(dayNumber);
+        
+        const dayEvents = getEventsForDate(cellDate);
+        if (dayEvents.length > 0) {
+            dayCell.classList.add('has-events');
+            const eventsContainer = document.createElement('div');
+            eventsContainer.className = 'day-events';
+            
+            dayEvents.slice(0, 3).forEach(event => {
+                const eventElement = document.createElement('div');
+                eventElement.className = 'day-event';
+                eventElement.textContent = event.title;
+                eventElement.title = event.title + (event.time ? ' at ' + event.time : '');
+                
+                if (event.categories && event.categories.length > 0) {
+                    eventElement.classList.add('event-' + event.categories[0]);
+                }
+                
+                eventElement.addEventListener('click', () => showEventModal(event));
+                eventsContainer.appendChild(eventElement);
+            });
+            
+            if (dayEvents.length > 3) {
+                const moreElement = document.createElement('div');
+                moreElement.className = 'day-event more-events';
+                moreElement.textContent = `+${dayEvents.length - 3} more`;
+                moreElement.addEventListener('click', () => showDayEvents(cellDate, dayEvents));
+                eventsContainer.appendChild(moreElement);
+            }
+            
+            dayCell.appendChild(eventsContainer);
+        }
+        
+        calendarDays.appendChild(dayCell);
+    }
+}
+
+function renderListView() {
+    const container = document.querySelector('#list-view-container .events-by-month');
+    container.innerHTML = '';
+    
+    const eventsByMonth = {};
+    const filteredEvents = getFilteredEvents();
+    
+    filteredEvents.forEach(event => {
+        const eventDate = new Date(event.date);
+        const monthKey = eventDate.getFullYear() + '-' + (eventDate.getMonth() + 1).toString().padStart(2, '0');
+        
+        if (!eventsByMonth[monthKey]) {
+            eventsByMonth[monthKey] = [];
+        }
+        eventsByMonth[monthKey].push(event);
+    });
+    
+    Object.keys(eventsByMonth).sort().forEach(monthKey => {
+        const [year, month] = monthKey.split('-');
+        const monthName = new Date(year, month - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        
+        const monthSection = document.createElement('div');
+        monthSection.className = 'month-section mb-4';
+        
+        const monthHeader = document.createElement('h3');
+        monthHeader.className = 'month-header';
+        monthHeader.textContent = monthName;
+        monthSection.appendChild(monthHeader);
+        
+        const eventsList = document.createElement('div');
+        eventsList.className = 'events-list';
+        
+        eventsByMonth[monthKey].forEach(event => {
+            const eventCard = createEventCard(event);
+            eventsList.appendChild(eventCard);
+        });
+        
+        monthSection.appendChild(eventsList);
+        container.appendChild(monthSection);
+    });
+}
+
+function createEventCard(event) {
+    const eventDate = new Date(event.date);
+    const card = document.createElement('div');
+    card.className = 'card mb-3 event-list-card';
+    
+    card.innerHTML = `
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-2">
+                    <div class="event-date-display">
+                        <div class="month">${eventDate.toLocaleDateString('en-US', { month: 'short' })}</div>
+                        <div class="day">${eventDate.getDate()}</div>
+                        <div class="year">${eventDate.getFullYear()}</div>
+                    </div>
+                </div>
+                <div class="col-md-10">
+                    <h5><a href="${event.url}">${event.title}</a></h5>
+                    ${event.description ? `<p class="text-muted">${event.description}</p>` : ''}
+                    <div class="event-meta">
+                        ${event.location ? `<span class="me-3"><i class="fa fa-map-marker"></i> ${event.location}</span>` : ''}
+                        ${event.time ? `<span class="me-3"><i class="fa fa-clock"></i> ${event.time}</span>` : ''}
+                        ${event.categories ? event.categories.map(cat => `<span class="badge bg-primary me-1">${cat}</span>`).join('') : ''}
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    return card;
+}
+
+function getEventsForMonth(year, month) {
+    return events.filter(event => {
+        const eventDate = new Date(event.date);
+        return eventDate.getFullYear() === year && eventDate.getMonth() === month;
+    });
+}
+
+function getEventsForDate(date) {
+    const dateString = date.toISOString().split('T')[0];
+    return getFilteredEvents().filter(event => event.date === dateString);
+}
+
+function getFilteredEvents() {
+    return events.filter(event => {
+        if (categoryFilter && (!event.categories || !event.categories.includes(categoryFilter))) {
+            return false;
+        }
+        return true;
+    });
+}
+
+function filterUpcomingEvents() {
+    const eventCards = document.querySelectorAll('#upcoming-view-container .event-card');
+    eventCards.forEach(card => {
+        const cardCategory = card.dataset.category;
+        const show = !categoryFilter || cardCategory.includes(categoryFilter);
+        card.style.display = show ? 'block' : 'none';
+    });
+}
+
+function showEventModal(event) {
+    document.getElementById('eventModalLabel').textContent = event.title;
+    document.getElementById('viewEventBtn').href = event.url;
+    
+    const modalBody = document.getElementById('eventModalBody');
+    modalBody.innerHTML = `
+        <div class="event-modal-content">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <strong>Date:</strong> ${new Date(event.date).toLocaleDateString('en-US', { 
+                        weekday: 'long', 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric' 
+                    })}
+                </div>
+                ${event.time ? `<div class="col-md-6"><strong>Time:</strong> ${event.time}</div>` : ''}
+            </div>
+            ${event.location ? `<div class="mb-3"><strong>Location:</strong> ${event.location}</div>` : ''}
+            ${event.venue ? `<div class="mb-3"><strong>Venue:</strong> ${event.venue}</div>` : ''}
+            ${event.description ? `<div class="mb-3">${event.description}</div>` : ''}
+            ${event.cost ? `<div class="mb-3"><strong>Cost:</strong> ${event.cost}</div>` : ''}
+            ${event.registrationRequired ? '<div class="alert alert-warning">Registration Required</div>' : ''}
+        </div>
+    `;
+    
+    const modal = new bootstrap.Modal(document.getElementById('eventModal'));
+    modal.show();
+}
+
+function exportCalendar() {
+    // Create ICS file for calendar export
+    let icsContent = 'BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Spanish Water Dog Club//Events//EN\n';
+    
+    events.forEach(event => {
+        const eventDate = new Date(event.date);
+        const dateString = eventDate.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        
+        icsContent += 'BEGIN:VEVENT\n';
+        icsContent += `UID:${event.url}\n`;
+        icsContent += `DTSTART:${dateString}\n`;
+        icsContent += `SUMMARY:${event.title}\n`;
+        if (event.description) {
+            icsContent += `DESCRIPTION:${event.description.replace(/\n/g, '\\n')}\n`;
+        }
+        if (event.location) {
+            icsContent += `LOCATION:${event.location}\n`;
+        }
+        icsContent += `URL:${event.url}\n`;
+        icsContent += 'END:VEVENT\n';
+    });
+    
+    icsContent += 'END:VCALENDAR';
+    
+    const blob = new Blob([icsContent], { type: 'text/calendar' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'swdclub-events.ics';
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+function printCalendar() {
+    window.print();
+}
+</script>
+
+<style>
+.calendar-grid {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.calendar-header-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.calendar-day-header {
+    padding: 1rem;
+    text-align: center;
+    font-weight: 600;
+    color: #495057;
+    border-right: 1px solid #dee2e6;
+}
+
+.calendar-day-header:last-child {
+    border-right: none;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(6, 120px);
+}
+
+.calendar-day {
+    border-right: 1px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.5rem;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.calendar-day:hover {
+    background-color: #f8f9fa;
+}
+
+.calendar-day:nth-child(7n) {
+    border-right: none;
+}
+
+.calendar-day.other-month {
+    background-color: #f8f9fa;
+    color: #6c757d;
+}
+
+.calendar-day.today {
+    background-color: #fff3cd;
+    border: 2px solid #ffc107;
+}
+
+.calendar-day.has-events {
+    background-color: #e3f2fd;
+}
+
+.day-number {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.day-events {
+    font-size: 0.75rem;
+}
+
+.day-event {
+    background: #007bff;
+    color: white;
+    padding: 0.125rem 0.25rem;
+    margin-bottom: 0.125rem;
+    border-radius: 3px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.day-event.event-shows {
+    background: #dc3545;
+}
+
+.day-event.event-training {
+    background: #28a745;
+}
+
+.day-event.event-social {
+    background: #ffc107;
+    color: #000;
+}
+
+.day-event.event-specialty {
+    background: #6f42c1;
+}
+
+.day-event.more-events {
+    background: #6c757d;
+    text-align: center;
+}
+
+.event-date-display {
+    text-align: center;
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1rem;
+    border: 2px solid #dee2e6;
+}
+
+.event-date-display .month {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #6c757d;
+}
+
+.event-date-display .day {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    margin: 0.25rem 0;
+}
+
+.event-date-display .year {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    margin-right: 0.5rem;
+}
+
+.legend-color.shows {
+    background: #dc3545;
+}
+
+.legend-color.training {
+    background: #28a745;
+}
+
+.legend-color.social {
+    background: #ffc107;
+}
+
+.legend-color.specialty {
+    background: #6f42c1;
+}
+
+.month-header {
+    color: #007bff;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+    .calendar-days {
+        grid-template-rows: repeat(6, 100px);
+    }
+    
+    .calendar-day {
+        padding: 0.25rem;
+    }
+    
+    .day-event {
+        font-size: 0.65rem;
+        padding: 0.1rem 0.2rem;
+    }
+    
+    .calendar-controls .row {
+        flex-direction: column;
+    }
+    
+    .calendar-navigation {
+        margin-top: 1rem;
+        text-align: center;
+    }
+}
+
+@media print {
+    .calendar-controls,
+    .calendar-sidebar {
+        display: none;
+    }
+    
+    .calendar-grid {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+}
+</style>
+{{ end }}

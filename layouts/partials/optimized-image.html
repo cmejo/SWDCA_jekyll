@@ -1,0 +1,130 @@
+{{/*
+Optimized Image Partial for Performance
+Usage: {{ partial "optimized-image.html" (dict "src" "image.jpg" "alt" "Alt text" "class" "custom-class" "lazy" true "critical" false) }}
+*/}}
+
+{{- $src := .src -}}
+{{- $alt := .alt | default "" -}}
+{{- $class := .class | default "" -}}
+{{- $lazy := .lazy | default true -}}
+{{- $critical := .critical | default false -}}
+{{- $width := .width | default "" -}}
+{{- $height := .height | default "" -}}
+{{- $sizes := .sizes | default "" -}}
+
+{{- $image := "" -}}
+{{- $imageResource := "" -}}
+
+{{/* Try to get image as a resource */}}
+{{- if resources.Get $src -}}
+    {{- $imageResource = resources.Get $src -}}
+{{- else if fileExists (printf "static/%s" $src) -}}
+    {{- $image = $src -}}
+{{- else -}}
+    {{- $image = $src -}}
+{{- end -}}
+
+{{/* Generate responsive images if resource is available */}}
+{{- if $imageResource -}}
+    {{- $webp := $imageResource.Resize "800x webp q85" -}}
+    {{- $webp400 := $imageResource.Resize "400x webp q85" -}}
+    {{- $webp800 := $imageResource.Resize "800x webp q85" -}}
+    {{- $webp1200 := $imageResource.Resize "1200x webp q85" -}}
+    
+    {{- $jpg := $imageResource.Resize "800x jpg q85" -}}
+    {{- $jpg400 := $imageResource.Resize "400x jpg q85" -}}
+    {{- $jpg800 := $imageResource.Resize "800x jpg q85" -}}
+    {{- $jpg1200 := $imageResource.Resize "1200x jpg q85" -}}
+
+    <picture class="optimized-image {{ $class }}">
+        {{/* WebP sources for modern browsers */}}
+        <source 
+            type="image/webp"
+            {{- if $lazy and not $critical }}
+                data-srcset="{{ $webp400.RelPermalink }} 400w, {{ $webp800.RelPermalink }} 800w, {{ $webp1200.RelPermalink }} 1200w"
+            {{- else }}
+                srcset="{{ $webp400.RelPermalink }} 400w, {{ $webp800.RelPermalink }} 800w, {{ $webp1200.RelPermalink }} 1200w"
+            {{- end }}
+            {{- if $sizes }}
+                sizes="{{ $sizes }}"
+            {{- else }}
+                sizes="(max-width: 400px) 400px, (max-width: 800px) 800px, 1200px"
+            {{- end }}
+        >
+        
+        {{/* JPEG fallback */}}
+        <source 
+            type="image/jpeg"
+            {{- if $lazy and not $critical }}
+                data-srcset="{{ $jpg400.RelPermalink }} 400w, {{ $jpg800.RelPermalink }} 800w, {{ $jpg1200.RelPermalink }} 1200w"
+            {{- else }}
+                srcset="{{ $jpg400.RelPermalink }} 400w, {{ $jpg800.RelPermalink }} 800w, {{ $jpg1200.RelPermalink }} 1200w"
+            {{- end }}
+            {{- if $sizes }}
+                sizes="{{ $sizes }}"
+            {{- else }}
+                sizes="(max-width: 400px) 400px, (max-width: 800px) 800px, 1200px"
+            {{- end }}
+        >
+        
+        {{/* Fallback img element */}}
+        <img 
+            {{- if $lazy and not $critical }}
+                data-src="{{ $jpg800.RelPermalink }}"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {{ $imageResource.Width }} {{ $imageResource.Height }}'%3E%3C/svg%3E"
+                class="lazy-image {{ if $lazy }}lazy-loading{{ end }}"
+            {{- else }}
+                src="{{ $jpg800.RelPermalink }}"
+                class="loaded"
+            {{- end }}
+            alt="{{ $alt }}"
+            {{- if $width }}
+                width="{{ $width }}"
+            {{- else }}
+                width="{{ $imageResource.Width }}"
+            {{- end }}
+            {{- if $height }}
+                height="{{ $height }}"
+            {{- else }}
+                height="{{ $imageResource.Height }}"
+            {{- end }}
+            {{- if $critical }}
+                data-critical="true"
+            {{- end }}
+            loading="{{ if $lazy }}lazy{{ else }}eager{{ end }}"
+            decoding="async"
+        >
+    </picture>
+
+{{- else -}}
+    {{/* Fallback for non-resource images */}}
+    <img 
+        {{- if $lazy and not $critical }}
+            data-src="{{ $src | relURL }}"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3C/svg%3E"
+            class="lazy-image {{ if $lazy }}lazy-loading{{ end }} {{ $class }}"
+        {{- else }}
+            src="{{ $src | relURL }}"
+            class="loaded {{ $class }}"
+        {{- end }}
+        alt="{{ $alt }}"
+        {{- if $width }}
+            width="{{ $width }}"
+        {{- end }}
+        {{- if $height }}
+            height="{{ $height }}"
+        {{- end }}
+        {{- if $critical }}
+            data-critical="true"
+        {{- end }}
+        loading="{{ if $lazy }}lazy{{ else }}eager{{ end }}"
+        decoding="async"
+    >
+{{- end -}}
+
+{{/* Preload critical images */}}
+{{- if $critical and $imageResource -}}
+    {{- $criticalWebp := $imageResource.Resize "800x webp q85" -}}
+    <link rel="preload" as="image" href="{{ $criticalWebp.RelPermalink }}" type="image/webp">
+    <link rel="preload" as="image" href="{{ ($imageResource.Resize "800x jpg q85").RelPermalink }}" type="image/jpeg">
+{{- end -}}

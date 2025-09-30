@@ -1,0 +1,53 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+{{ partial "seo.html" . }}
+
+<!-- Favicon -->
+<link rel="icon" type="image/x-icon" href="{{ "img/favicon.ico" | relURL }}">
+<link rel="apple-touch-icon" href="{{ "img/apple-touch-icon.png" | relURL }}">
+
+<!-- CSS -->
+<link href="{{ "css/bootstrap.min.css" | relURL }}" rel="stylesheet">
+<link href="{{ "css/animate.css" | relURL }}" rel="stylesheet">
+<link href="{{ "css/owl.carousel.css" | relURL }}" rel="stylesheet">
+<link href="{{ "css/owl.theme.css" | relURL }}" rel="stylesheet">
+
+<!-- Theme CSS -->
+{{ $style := .Site.Params.style | default "default" }}
+<link href="{{ printf "css/style.%s.css" $style | relURL }}" rel="stylesheet" id="theme-stylesheet">
+
+<!-- Custom CSS -->
+<link href="{{ "css/custom.css" | relURL }}" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,300,700,400italic" rel="stylesheet" type="text/css">
+
+{{ partial "performance-head.html" . }}
+
+<!-- Structured Data -->
+{{ partial "structured-data.html" . }}
+
+<!-- Social Media Integration -->
+{{ partial "social-media-integration.html" . }}
+
+<!-- Skip Links for Accessibility -->
+<style>
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: #000;
+    color: #fff;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 1000;
+}
+.skip-link:focus {
+    top: 6px;
+}
+</style>

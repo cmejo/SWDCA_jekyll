@@ -7,6 +7,50 @@ defaultContentLanguage: "en"
 # Site configuration
 summaryLength: 70
 pluralizelisttitles: false
+enableRobotsTXT: true
+enableGitInfo: true
+enableEmoji: true
+disableHugoGeneratorInject: false
+disableKinds: []
+enableMissingTranslationPlaceholders: false
+removePathAccents: true
+titleCaseStyle: "AP"
+
+# SEO and Meta Configuration
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    style: "github"
+    lineNos: true
+
+# Output formats for SEO
+outputs:
+  home: ["HTML", "RSS", "JSON", "MANIFEST"]
+  page: ["HTML"]
+  section: ["HTML", "RSS"]
+  taxonomy: ["HTML", "RSS"]
+  term: ["HTML", "RSS"]
+
+# Media types
+mediaTypes:
+  "application/manifest+json":
+    suffixes: ["webmanifest"]
+
+# Output formats
+outputFormats:
+  RSS:
+    mediaType: "application/rss+xml"
+    baseName: "feed"
+  JSON:
+    mediaType: "application/json"
+    baseName: "feed"
+  MANIFEST:
+    mediaType: "application/manifest+json"
+    baseName: "manifest"
+    isPlainText: true
+    notAlternative: true
 
 # Services
 services:
@@ -18,6 +62,101 @@ services:
 # Pagination
 pagination:
   pagerSize: 10
+
+# Sitemap configuration
+sitemap:
+  changefreq: "monthly"
+  priority: 0.5
+  filename: "sitemap.xml"
+
+# Performance optimizations
+minify:
+  disableCSS: false
+  disableHTML: false
+  disableJS: false
+  disableJSON: false
+  disableSVG: false
+  disableXML: false
+  minifyOutput: true
+  tdewolff:
+    html:
+      keepComments: false
+      keepConditionalComments: true
+      keepDefaultAttrVals: true
+      keepDocumentTags: true
+      keepEndTags: true
+      keepQuotes: false
+      keepWhitespace: false
+    css:
+      keepCSS2: true
+      precision: 0
+    js:
+      keepVarNames: false
+      precision: 0
+    json:
+      precision: 0
+    svg:
+      precision: 0
+    xml:
+      keepWhitespace: false
+
+# Asset processing and bundling
+build:
+  useResourceCacheWhen: "fallback"
+  writeStats: true
+
+# Additional SEO configurations
+related:
+  includeNewer: true
+  indices:
+    - name: "keywords"
+      weight: 100
+    - name: "tags"
+      weight: 80
+    - name: "categories"
+      weight: 60
+    - name: "date"
+      weight: 10
+  threshold: 80
+  toLower: false
+
+# Image processing for performance and SEO
+imaging:
+  resampleFilter: "CatmullRom"
+  quality: 85
+  hint: "photo"
+  anchor: "smart"
+  bgColor: "#ffffff"
+  # Performance optimizations
+  exif:
+    includeFields: ""
+    excludeFields: "GPS.*"
+    disableDate: false
+    disableLatLong: true
+
+# Privacy configuration
+privacy:
+  disqus:
+    disable: false
+  googleAnalytics:
+    disable: false
+    respectDoNotTrack: true
+    anonymizeIP: true
+    useSessionStorage: true
+  instagram:
+    disable: false
+    simple: true
+  x:
+    disable: false
+    enableDNT: true
+    simple: true
+  vimeo:
+    disable: false
+    enableDNT: true
+    simple: true
+  youtube:
+    disable: false
+    privacyEnhanced: true
 
 # Main navigation menu
 menu:
@@ -31,41 +170,156 @@ menu:
       identifier: "menu.breed"
       url: "/breed/"
       weight: 2
+      hasChildren: true
     
     - name: "Health"
       identifier: "menu.health"
       url: "/health/"
       weight: 3
+      hasChildren: true
     
     - name: "Training"
       identifier: "menu.training"
       url: "/training/"
       weight: 4
+      hasChildren: true
     
     - name: "Membership"
       identifier: "menu.membership"
       url: "/membership/"
       weight: 5
+      hasChildren: true
     
     - name: "Events"
       identifier: "menu.events"
       url: "/events/"
       weight: 6
+      hasChildren: true
     
     - name: "Breeders"
       identifier: "menu.breeders"
       url: "/breeders/"
       weight: 7
+      hasChildren: true
     
     - name: "Resources"
       identifier: "menu.resources"
       url: "/resources/"
       weight: 8
+      hasChildren: true
     
     - name: "Contact"
       identifier: "menu.contact"
       url: "/contact/"
       weight: 9
+
+  # Breed submenu
+  breed:
+    - name: "Breed Standard"
+      url: "/breed/breed-standard/"
+      weight: 1
+    - name: "History & Origins"
+      url: "/breed/history/"
+      weight: 2
+    - name: "Characteristics"
+      url: "/breed/characteristics/"
+      weight: 3
+    - name: "Care & Grooming"
+      url: "/breed/care/"
+      weight: 4
+
+  # Health submenu
+  health:
+    - name: "Health Testing"
+      url: "/health/testing/"
+      weight: 1
+    - name: "Genetic Conditions"
+      url: "/health/conditions/"
+      weight: 2
+    - name: "Prevention & Wellness"
+      url: "/health/prevention/"
+      weight: 3
+    - name: "Health Resources"
+      url: "/health/resources/"
+      weight: 4
+
+  # Training submenu
+  training:
+    - name: "Basic Training"
+      url: "/training/basic/"
+      weight: 1
+    - name: "Advanced Training"
+      url: "/training/advanced/"
+      weight: 2
+    - name: "Sport Activities"
+      url: "/training/sports/"
+      weight: 3
+    - name: "Water Work"
+      url: "/training/water-work/"
+      weight: 4
+    - name: "Behavior & Problem Solving"
+      url: "/training/behavior/"
+      weight: 5
+
+  # Membership submenu
+  membership:
+    - name: "Join the Club"
+      url: "/membership/join/"
+      weight: 1
+    - name: "Member Benefits"
+      url: "/membership/benefits/"
+      weight: 2
+    - name: "Member Directory"
+      url: "/membership/directory/"
+      weight: 3
+    - name: "Code of Ethics"
+      url: "/membership/ethics/"
+      weight: 4
+
+  # Events submenu
+  events:
+    - name: "Upcoming Events"
+      url: "/events/upcoming/"
+      weight: 1
+    - name: "Event Calendar"
+      url: "/events/calendar/"
+      weight: 2
+    - name: "Show Results"
+      url: "/events/results/"
+      weight: 3
+    - name: "Educational Seminars"
+      url: "/events/seminars/"
+      weight: 4
+
+  # Breeders submenu
+  breeders:
+    - name: "Breeder Directory"
+      url: "/breeders/directory/"
+      weight: 1
+    - name: "Breeding Guidelines"
+      url: "/breeders/guidelines/"
+      weight: 2
+    - name: "Puppy Information"
+      url: "/breeders/puppies/"
+      weight: 3
+    - name: "Health Testing Requirements"
+      url: "/breeders/health-testing/"
+      weight: 4
+
+  # Resources submenu
+  resources:
+    - name: "Documents & Forms"
+      url: "/resources/documents/"
+      weight: 1
+    - name: "Publications"
+      url: "/resources/publications/"
+      weight: 2
+    - name: "Educational Materials"
+      url: "/resources/educational/"
+      weight: 3
+    - name: "External Links"
+      url: "/resources/links/"
+      weight: 4
 
   # Top bar social links menu
   topbar:
@@ -83,19 +337,138 @@ menu:
       name: "Facebook"
       url: "https://facebook.com/swdclub"
       pre: "<i class='fab fa-2x fa-facebook'></i>"
+      params:
+        rel: "noopener"
+        target: "_blank"
     
     - weight: 4
       name: "Instagram"
       url: "https://instagram.com/swdclub"
       pre: "<i class='fab fa-2x fa-instagram'></i>"
+      params:
+        rel: "noopener"
+        target: "_blank"
+    
+    - weight: 5
+      name: "Twitter"
+      url: "https://twitter.com/swdclub"
+      pre: "<i class='fab fa-2x fa-twitter'></i>"
+      params:
+        rel: "noopener"
+        target: "_blank"
+    
+    - weight: 6
+      name: "YouTube"
+      url: "https://youtube.com/@swdclub"
+      pre: "<i class='fab fa-2x fa-youtube'></i>"
+      params:
+        rel: "noopener"
+        target: "_blank"
+
+  # Footer menu for additional SEO structure
+  footer:
+    - name: "Privacy Policy"
+      url: "/privacy-policy/"
+      weight: 1
+    
+    - name: "Terms of Service"
+      url: "/terms/"
+      weight: 2
+    
+    - name: "Sitemap"
+      url: "/sitemap.xml"
+      weight: 3
 
 # Site parameters
 params:
   # Basic site information
   author: "Spanish Water Dog Club of America"
-  defaultKeywords: ["spanish water dog", "breed club", "AKC", "dog shows", "breeding"]
+  defaultKeywords: ["spanish water dog", "breed club", "AKC", "dog shows", "breeding", "perro de agua español", "water dog", "dog training", "conformation", "agility", "spanish water dog club", "water dog breed", "dog health testing", "responsible breeding", "dog events", "canine sports"]
   mainSections: ["blog", "events", "health"]
-  defaultDescription: "Official website of the Spanish Water Dog Club of America - promoting and protecting the Spanish Water Dog breed"
+  defaultDescription: "Official website of the Spanish Water Dog Club of America - promoting and protecting the Spanish Water Dog breed through education, responsible breeding practices, and community support."
+  
+  # Enhanced SEO Meta Tags
+  meta:
+    robots: "index, follow"
+    revisit_after: "7 days"
+    rating: "general"
+    distribution: "global"
+    classification: "Dog Breed Club, Pet Organization"
+    subject: "Spanish Water Dog breed information, club activities, and resources"
+    copyright: "Spanish Water Dog Club of America"
+    language: "en-US"
+    geo_region: "US"
+    geo_placename: "United States"
+    
+  # Canonical URL settings
+  canonical:
+    disable_canonical: false
+    force_canonical: true
+  
+  # SEO Configuration
+  seo:
+    title_separator: " | "
+    meta_description_length: 160
+    meta_keywords_length: 255
+    enable_jsonld: true
+    enable_opengraph: true
+    enable_twitter_cards: true
+    enable_schema_markup: true
+  
+  # Open Graph Configuration
+  opengraph:
+    site_name: "Spanish Water Dog Club of America"
+    type: "website"
+    locale: "en_US"
+    default_image: "img/sharing-default.png"
+    image_width: 1200
+    image_height: 630
+    image_alt: "Spanish Water Dog Club of America - Official breed club logo and Spanish Water Dog"
+    enable_article_author: true
+    enable_article_publisher: true
+    
+  # Twitter Card Configuration
+  twitter:
+    card: "summary_large_image"
+    site: "@swdclub"
+    creator: "@swdclub"
+    domain: "swdclub.org"
+    title_max_length: 70
+    description_max_length: 200
+    
+  # Schema.org Organization Data
+  organization:
+    name: "Spanish Water Dog Club of America"
+    legal_name: "Spanish Water Dog Club of America"
+    alternate_name: "SWDCA"
+    url: "https://swdclub.org"
+    logo: "https://swdclub.org/img/logo.png"
+    founding_date: "1986"
+    description: "The Spanish Water Dog Club of America is the official AKC parent club for the Spanish Water Dog breed, dedicated to promoting responsible breeding, education, and breed preservation."
+    contact_type: "customer service"
+    area_served: "United States"
+    telephone: "+1-XXX-XXX-XXXX"
+    email: "info@swdclub.org"
+    address:
+      street_address: ""
+      address_locality: ""
+      address_region: ""
+      postal_code: ""
+      address_country: "US"
+    same_as:
+      - "https://facebook.com/swdclub"
+      - "https://instagram.com/swdclub"
+      - "https://twitter.com/swdclub"
+    member_of:
+      - name: "American Kennel Club"
+        url: "https://www.akc.org"
+    knows_about:
+      - "Spanish Water Dog"
+      - "Dog Breeding"
+      - "Canine Health Testing"
+      - "Dog Training"
+      - "Conformation Shows"
+      - "Dog Sports"
   
   # Contact information
   contact_email: "info@swdclub.org"
@@ -104,8 +477,34 @@ params:
   
   # Social media
   facebook_site: "https://facebook.com/swdclub"
-  twitter_site: ""
+  facebook_app_id: ""
+  instagram_site: "https://instagram.com/swdclub"
+  twitter_site: "https://twitter.com/swdclub"
+  youtube_site: "https://youtube.com/@swdclub"
+  linkedin_site: "https://linkedin.com/company/swdclub"
+  pinterest_site: "https://pinterest.com/swdclub"
   default_sharing_image: "img/sharing-default.png"
+  
+  # Social media sharing settings
+  social_sharing:
+    enable: true
+    platforms: ["facebook", "twitter", "linkedin", "pinterest", "email", "copy"]
+    show_counts: false
+    floating_enabled: true
+  
+  # Social media shortcode defaults
+  facebook: "https://facebook.com/swdclub"
+  instagram: "https://instagram.com/swdclub"
+  default_og_image: "img/swd-og-default.jpg"
+  
+  # Social Media Meta Tags
+  social:
+    facebook:
+      admins: ""
+      app_id: ""
+      pages: ""
+    instagram:
+      username: "swdclub"
   
   # Google Maps (disabled for now)
   enableGoogleMaps: false
@@ -125,6 +524,28 @@ params:
   # Club information
   about_us: "<p>The Spanish Water Dog Club of America is dedicated to promoting and protecting the Spanish Water Dog breed through education, responsible breeding practices, and community support.</p>"
   copyright: "Copyright (c) 2024, Spanish Water Dog Club of America; all rights reserved."
+  
+  # Additional SEO settings
+  enable_breadcrumbs: true
+  breadcrumb_separator: " › "
+  enable_reading_time: true
+  enable_word_count: true
+  enable_last_modified: true
+  
+  # Analytics and tracking (placeholders)
+  google_analytics: ""
+  google_tag_manager: ""
+  facebook_pixel: ""
+  
+  # Search engine verification (placeholders)
+  google_site_verification: ""
+  bing_site_verification: ""
+  yandex_site_verification: ""
+  pinterest_site_verification: ""
+  
+  # Feed settings
+  rss_limit: 20
+  rss_full_content: false
   
   # Date formatting
   date_format: "January 2, 2006"
@@ -220,3 +641,15 @@ taxonomies:
   category: "categories"
   tag: "tags"
   author: "authors"
+  # Content-specific taxonomies
+  event_category: "event_categories"
+  event_type: "event_types"
+  health_category: "health_categories"
+  training_category: "training_categories"
+  training_level: "training_levels"
+  membership_type: "membership_types"
+  resource_category: "resource_categories"
+  resource_type: "resource_types"
+  topic: "topics"
+  region: "regions"
+  breeder_category: "breeder_categories"

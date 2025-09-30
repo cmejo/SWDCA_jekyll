@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+
+<head>
+    {{ partial "headers.html" . }}
+    {{ partial "custom_headers.html" . }}
+</head>
+
+<body>
+    <div id="all">
+        {{ partial "top.html" . }}
+        {{ partial "nav.html" . }}
+
+        <div id="content">
+            <div class="container" id="error-page">
+                <div class="row">
+                    <div class="col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1">
+                        <div class="box text-center">
+                <!-- Error Header -->
+                <div class="error-header">
+                    <h1 class="error-code">404</h1>
+                    <h2 class="error-title">Page Not Found</h2>
+                    <p class="error-message">
+                        We're sorry, but the page you're looking for doesn't exist or has been moved.
+                    </p>
+                </div>
+
+                <!-- Search Section -->
+                <div class="error-search">
+                    <h3>Search Our Site</h3>
+                    <p>Try searching for what you're looking for:</p>
+                    <form class="search-form" role="search" action="/search/" method="get">
+                        <div class="input-group">
+                            <label for="error-search-input" class="sr-only">Search the website</label>
+                            <input type="text" 
+                                   id="error-search-input" 
+                                   name="q" 
+                                   class="form-control" 
+                                   placeholder="Search Spanish Water Dog Club..." 
+                                   aria-label="Search the website"
+                                   autocomplete="off">
+                            <span class="input-group-btn">
+                                <button type="submit" class="btn btn-template-main" aria-label="Submit search">
+                                    <i class="fas fa-search" aria-hidden="true"></i>
+                                    Search
+                                </button>
+                            </span>
+                        </div>
+                    </form>
+                    
+                    <!-- Quick search suggestions -->
+                    <div class="search-suggestions">
+                        <p><strong>Popular searches:</strong></p>
+                        <div class="suggestion-tags">
+                            <a href="/search/?q=breed+standard" class="suggestion-tag">Breed Standard</a>
+                            <a href="/search/?q=health+testing" class="suggestion-tag">Health Testing</a>
+                            <a href="/search/?q=training+tips" class="suggestion-tag">Training Tips</a>
+                            <a href="/search/?q=events" class="suggestion-tag">Events</a>
+                            <a href="/search/?q=breeders" class="suggestion-tag">Breeders</a>
+                            <a href="/search/?q=membership" class="suggestion-tag">Membership</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Navigation -->
+                <div class="error-navigation">
+                    <h3>Popular Pages</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="error-nav-list">
+                                <li><a href="/breed/" aria-label="Learn about Spanish Water Dogs">
+                                    <i class="fas fa-dog" aria-hidden="true"></i>
+                                    About the Breed
+                                </a></li>
+                                <li><a href="/health/" aria-label="Health testing and resources">
+                                    <i class="fas fa-heartbeat" aria-hidden="true"></i>
+                                    Health Information
+                                </a></li>
+                                <li><a href="/training/" aria-label="Training guides and tips">
+                                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                                    Training Resources
+                                </a></li>
+                                <li><a href="/membership/" aria-label="Join our club">
+                                    <i class="fas fa-users" aria-hidden="true"></i>
+                                    Membership
+                                </a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="error-nav-list">
+                                <li><a href="/events/" aria-label="Upcoming club events">
+                                    <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                    Events & Shows
+                                </a></li>
+                                <li><a href="/breeders/" aria-label="Find responsible breeders">
+                                    <i class="fas fa-home" aria-hidden="true"></i>
+                                    Breeder Directory
+                                </a></li>
+                                <li><a href="/resources/" aria-label="Additional resources">
+                                    <i class="fas fa-book" aria-hidden="true"></i>
+                                    Resources
+                                </a></li>
+                                <li><a href="/contact/" aria-label="Contact the club">
+                                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                                    Contact Us
+                                </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="error-actions">
+                    <a href="/" class="btn btn-template-main btn-lg" aria-label="Go to homepage">
+                        <i class="fas fa-home" aria-hidden="true"></i>
+                        Go to Homepage
+                    </a>
+                    <a href="javascript:history.back()" class="btn btn-template-transparent-primary btn-lg" aria-label="Go back to previous page">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        Go Back
+                    </a>
+                </div>
+
+                <!-- Help Section -->
+                <div class="error-help">
+                    <h4>Need Help?</h4>
+                    <p>If you believe this is an error or you need assistance, please:</p>
+                    <ul class="help-options">
+                        <li>Check the URL for typos or missing characters</li>
+                        <li>Use the search function above to find what you're looking for</li>
+                        <li>Browse our main sections using the navigation menu</li>
+                        <li>Try one of the popular searches suggested above</li>
+                        <li><a href="/contact/">Contact us</a> if you continue to have problems</li>
+                    </ul>
+                    
+                    <!-- URL Analysis -->
+                    <div class="url-analysis" id="url-analysis" style="display: none;">
+                        <h5>URL Analysis</h5>
+                        <p id="url-suggestion"></p>
+                    </div>
+                </div>
+
+                <!-- Recent Content -->
+                <div class="error-recent">
+                    <h4>Recent Club Updates</h4>
+                    <div class="row">
+                        {{ range first 3 (where .Site.RegularPages "Section" "in" (slice "events" "health" "breed")) }}
+                        <div class="col-md-4">
+                            <div class="recent-item">
+                                <h5><a href="{{ .Permalink }}">{{ .Title }}</a></h5>
+                                <p class="recent-date">
+                                    <i class="fas fa-calendar" aria-hidden="true"></i>
+                                    {{ .Date.Format "January 2, 2006" }}
+                                </p>
+                                <p class="recent-summary">{{ .Summary | truncate 100 }}</p>
+                            </div>
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS for 404 page -->
+<style>
+#error-page {
+    padding: 60px 0;
+}
+
+.error-header {
+    margin-bottom: 40px;
+}
+
+.error-code {
+    font-size: 120px;
+    font-weight: bold;
+    color: #007cba;
+    margin: 0;
+    line-height: 1;
+}
+
+.error-title {
+    font-size: 36px;
+    color: #333;
+    margin: 20px 0 10px;
+}
+
+.error-message {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 0;
+}
+
+.error-search {
+    margin: 40px 0;
+    padding: 30px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.error-search h3 {
+    color: #007cba;
+    margin-bottom: 10px;
+}
+
+.search-form {
+    max-width: 500px;
+    margin: 20px auto 0;
+}
+
+.search-suggestions {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.search-suggestions p {
+    margin-bottom: 10px;
+    color: #666;
+    font-size: 14px;
+}
+
+.suggestion-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.suggestion-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #e9ecef;
+    color: #495057;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.suggestion-tag:hover {
+    background: #007cba;
+    color: white;
+    text-decoration: none;
+}
+
+.url-analysis {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e7f3ff;
+    border: 1px solid #b3d9ff;
+    border-radius: 4px;
+    text-align: left;
+}
+
+.url-analysis h5 {
+    color: #0066cc;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.url-analysis p {
+    color: #333;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.search-suggestions-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.suggestion-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s ease;
+}
+
+.suggestion-item:hover {
+    background-color: #f8f9fa;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.input-group {
+    position: relative;
+}
+
+.field-error {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875em;
+    color: #dc3545;
+}
+
+.error-navigation {
+    margin: 40px 0;
+}
+
+.error-navigation h3 {
+    color: #007cba;
+    margin-bottom: 20px;
+}
+
+.error-nav-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+.error-nav-list li {
+    margin-bottom: 10px;
+}
+
+.error-nav-list a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.error-nav-list a:hover {
+    background: #007cba;
+    color: white;
+    text-decoration: none;
+    border-color: #007cba;
+}
+
+.error-nav-list i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+.error-actions {
+    margin: 40px 0;
+}
+
+.error-actions .btn {
+    margin: 0 10px 10px;
+}
+
+.error-help {
+    margin: 40px 0;
+    padding: 20px;
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 4px;
+}
+
+.error-help h4 {
+    color: #856404;
+    margin-bottom: 15px;
+}
+
+.help-options {
+    text-align: left;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.help-options li {
+    margin-bottom: 5px;
+}
+
+.error-recent {
+    margin: 40px 0;
+}
+
+.error-recent h4 {
+    color: #007cba;
+    margin-bottom: 20px;
+}
+
+.recent-item {
+    text-align: left;
+    padding: 15px;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    height: 100%;
+}
+
+.recent-item h5 {
+    margin-bottom: 10px;
+}
+
+.recent-item h5 a {
+    color: #007cba;
+    text-decoration: none;
+}
+
+.recent-item h5 a:hover {
+    text-decoration: underline;
+}
+
+.recent-date {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.recent-summary {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .error-code {
+        font-size: 80px;
+    }
+    
+    .error-title {
+        font-size: 28px;
+    }
+    
+    .error-actions .btn {
+        display: block;
+        margin: 10px auto;
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .error-nav-list {
+        text-align: center;
+    }
+    
+    .suggestion-tags {
+        justify-content: center;
+    }
+    
+    .suggestion-tag {
+        font-size: 12px;
+        padding: 3px 10px;
+    }
+}
+
+/* Focus styles for accessibility */
+.error-nav-list a:focus,
+.search-form input:focus,
+.search-form button:focus {
+    outline: 2px solid #007cba;
+    outline-offset: 2px;
+}
+
+/* Loading state for search */
+.search-form button.loading {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.search-form button.loading::after {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-left: 8px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+</style>
+
+<!-- JavaScript for enhanced functionality -->
+<script>
+(function() {
+    'use strict';
+    
+    // Focus search input when page loads and analyze URL
+    document.addEventListener('DOMContentLoaded', function() {
+        var searchInput = document.getElementById('error-search-input');
+        if (searchInput) {
+            // Small delay to ensure page is fully loaded
+            setTimeout(function() {
+                searchInput.focus();
+            }, 100);
+        }
+        
+        // Analyze URL for potential suggestions
+        analyzeURL();
+    });
+    
+    // Handle search form submission
+    var searchForm = document.querySelector('.search-form');
+    if (searchForm) {
+        searchForm.addEventListener('submit', function(e) {
+            var input = this.querySelector('input[name="q"]');
+            var button = this.querySelector('button[type="submit"]');
+            
+            if (input && input.value.trim() === '') {
+                e.preventDefault();
+                input.focus();
+                return false;
+            }
+            
+            if (button) {
+                button.classList.add('loading');
+                button.disabled = true;
+            }
+        });
+    }
+    
+    // Track 404 errors for analytics (if available)
+    if (typeof gtag === 'function') {
+        gtag('event', 'page_view', {
+            page_title: '404 Error',
+            page_location: window.location.href,
+            custom_map: {
+                'custom_parameter_1': 'error_page'
+            }
+        });
+    }
+    
+    // Log 404 for debugging (in development)
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        console.log('404 Error - Page not found:', window.location.href);
+    }
+    
+    // URL analysis function
+    function analyzeURL() {
+        var currentPath = window.location.pathname.toLowerCase();
+        var urlAnalysis = document.getElementById('url-analysis');
+        var urlSuggestion = document.getElementById('url-suggestion');
+        
+        if (!urlAnalysis || !urlSuggestion) return;
+        
+        var suggestions = [];
+        
+        // Common URL patterns and their corrections
+        var urlMappings = {
+            '/about': '/breed/',
+            '/dogs': '/breed/',
+            '/dog': '/breed/',
+            '/spanish-water-dog': '/breed/',
+            '/swd': '/breed/',
+            '/health-testing': '/health/testing/',
+            '/health-tests': '/health/testing/',
+            '/testing': '/health/testing/',
+            '/train': '/training/',
+            '/training-tips': '/training/',
+            '/member': '/membership/',
+            '/members': '/membership/',
+            '/join': '/membership/join/',
+            '/event': '/events/',
+            '/shows': '/events/',
+            '/calendar': '/events/calendar/',
+            '/breeder': '/breeders/',
+            '/breeding': '/breeders/',
+            '/puppies': '/breeders/puppy-information/',
+            '/puppy': '/breeders/puppy-information/',
+            '/contact-us': '/contact/',
+            '/contacts': '/contact/',
+            '/resource': '/resources/',
+            '/documents': '/resources/documents/',
+            '/links': '/resources/links/'
+        };
+        
+        // Check for exact matches
+        if (urlMappings[currentPath]) {
+            suggestions.push('Did you mean: <a href="' + urlMappings[currentPath] + '">' + urlMappings[currentPath] + '</a>?');
+        }
+        
+        // Check for partial matches
+        if (suggestions.length === 0) {
+            for (var pattern in urlMappings) {
+                if (currentPath.includes(pattern.substring(1)) || pattern.substring(1).includes(currentPath.substring(1))) {
+                    suggestions.push('Did you mean: <a href="' + urlMappings[pattern] + '">' + urlMappings[pattern] + '</a>?');
+                    break;
+                }
+            }
+        }
+        
+        // Check for common typos
+        if (suggestions.length === 0) {
+            var pathParts = currentPath.split('/').filter(function(part) { return part.length > 0; });
+            if (pathParts.length > 0) {
+                var lastPart = pathParts[pathParts.length - 1];
+                
+                // Common typos
+                var typoMappings = {
+                    'heath': 'health',
+                    'helth': 'health',
+                    'trainig': 'training',
+                    'traning': 'training',
+                    'memership': 'membership',
+                    'membership': 'membership',
+                    'evnts': 'events',
+                    'event': 'events',
+                    'breder': 'breeder',
+                    'breaders': 'breeders',
+                    'resouces': 'resources',
+                    'resorces': 'resources'
+                };
+                
+                if (typoMappings[lastPart]) {
+                    var correctedPath = '/' + typoMappings[lastPart] + '/';
+                    suggestions.push('Did you mean: <a href="' + correctedPath + '">' + correctedPath + '</a>?');
+                }
+            }
+        }
+        
+        // Show suggestions if any found
+        if (suggestions.length > 0) {
+            urlSuggestion.innerHTML = suggestions[0];
+            urlAnalysis.style.display = 'block';
+        }
+    }
+    
+    // Auto-suggest search terms based on URL
+    function suggestSearchTerms() {
+        var currentPath = window.location.pathname.toLowerCase();
+        var searchInput = document.getElementById('error-search-input');
+        
+        if (!searchInput) return;
+        
+        var searchTerms = [];
+        
+        if (currentPath.includes('health')) searchTerms.push('health testing');
+        if (currentPath.includes('train')) searchTerms.push('training');
+        if (currentPath.includes('breed')) searchTerms.push('breed standard');
+        if (currentPath.includes('member')) searchTerms.push('membership');
+        if (currentPath.includes('event')) searchTerms.push('events');
+        if (currentPath.includes('breeder')) searchTerms.push('breeders');
+        if (currentPath.includes('puppy')) searchTerms.push('puppies');
+        if (currentPath.includes('show')) searchTerms.push('dog shows');
+        
+        if (searchTerms.length > 0 && !searchInput.value) {
+            searchInput.placeholder = 'Try searching for "' + searchTerms[0] + '"...';
+        }
+    }
+    
+    // Call search term suggestion
+    setTimeout(suggestSearchTerms, 500);
+})();
+</script>
+
+<!-- Include enhanced error handling -->
+<script src="/js/error-handler.js"></script>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /#content -->
+
+        {{ partial "footer.html" . }}
+    </div>
+    <!-- /#all -->
+</body>
+</html>

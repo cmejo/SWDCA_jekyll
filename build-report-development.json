@@ -1,0 +1,28 @@
+{
+  "environment": "development",
+  "timestamp": "2025-09-29T13:28:24.125Z",
+  "hugo_version": "hugo v0.150.1+extended+withdeploy darwin/arm64 BuildDate=2025-09-25T10:26:04Z VendorInfo=brew",
+  "build_stats": {
+    "files": 841,
+    "size": "29.1 MB",
+    "bytes": 30518756
+  },
+  "critical_files": {
+    "index.html": true,
+    "sitemap.xml": true,
+    "robots.txt": true,
+    "manifest.json": true
+  },
+  "content_sections": {
+    "breed": true,
+    "health": true,
+    "training": true,
+    "membership": true,
+    "events": true,
+    "breeders": true,
+    "resources": true,
+    "contact": true
+  },
+  "warnings": [],
+  "errors": []
+}

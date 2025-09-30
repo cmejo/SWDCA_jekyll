@@ -1,0 +1,146 @@
+<!-- Membership Application Form Shortcode -->
+{{ $title := .Get "title" | default "Quick Membership Application" }}
+{{ $action := .Get "action" | default "#" }}
+<div class="membership-form-shortcode">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">
+                <i class="fa fa-user-plus"></i> {{ $title }}
+            </h5>
+        </div>
+        <div class="card-body">
+            <form class="membership-quick-form" action="{{ $action }}" method="post">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="quick-first-name" class="form-label">First Name *</label>
+                            <input type="text" class="form-control" id="quick-first-name" name="firstName" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="quick-last-name" class="form-label">Last Name *</label>
+                            <input type="text" class="form-control" id="quick-last-name" name="lastName" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="quick-email" class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" id="quick-email" name="email" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="quick-phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="quick-phone" name="phone">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label for="quick-membership-type" class="form-label">Membership Type *</label>
+                    <select class="form-control" id="quick-membership-type" name="membershipType" required>
+                        <option value="">Select membership type...</option>
+                        <option value="regular">Regular Membership - $45/year</option>
+                        <option value="associate">Associate Membership - $35/year</option>
+                        <option value="junior">Junior Membership - $15/year</option>
+                    </select>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label for="quick-interest" class="form-label">Primary Interest</label>
+                    <select class="form-control" id="quick-interest" name="interest">
+                        <option value="">Select your primary interest...</option>
+                        <option value="pet-owner">Pet Owner</option>
+                        <option value="breeding">Breeding</option>
+                        <option value="showing">Showing/Conformation</option>
+                        <option value="agility">Agility</option>
+                        <option value="obedience">Obedience</option>
+                        <option value="water-work">Water Work</option>
+                        <option value="therapy">Therapy Work</option>
+                    </select>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="quick-ethics" name="ethics" required>
+                        <label class="form-check-label" for="quick-ethics">
+                            I agree to abide by the club's Code of Ethics *
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-paper-plane"></i> Submit Application
+                    </button>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <small class="text-muted">
+                        Need help? <a href="/contact/">Contact us</a> or 
+                        <a href="/membership/application/">use the full application form</a>
+                    </small>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const quickForm = document.querySelector('.membership-quick-form');
+    if (quickForm) {
+        quickForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Basic validation
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('is-invalid');
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+            
+            if (isValid) {
+                // In a real implementation, this would submit to your backend
+                alert('Thank you for your interest! We will contact you soon with next steps.');
+                this.reset();
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        });
+    }
+});
+</script>
+
+<style>
+.membership-form-shortcode .form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+.membership-form-shortcode .card {
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border: none;
+}
+
+.membership-form-shortcode .btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    padding: 12px 20px;
+    font-weight: 600;
+}
+
+.membership-form-shortcode .btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-1px);
+}
+</style>

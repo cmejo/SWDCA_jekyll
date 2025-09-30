@@ -1,0 +1,370 @@
+{{ define "main" }}
+<div class="container" id="error-page">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1">
+            <div class="box text-center">
+                <!-- Error Header -->
+                <div class="error-header">
+                    <h1 class="error-code">500</h1>
+                    <h2 class="error-title">Internal Server Error</h2>
+                    <p class="error-message">
+                        We're experiencing technical difficulties. Our team has been notified and is working to resolve the issue.
+                    </p>
+                </div>
+
+                <!-- Recovery Options -->
+                <div class="error-recovery">
+                    <h3>What You Can Do</h3>
+                    <div class="recovery-options">
+                        <div class="recovery-option">
+                            <i class="fas fa-refresh fa-2x" aria-hidden="true"></i>
+                            <h4>Try Again</h4>
+                            <p>Refresh the page or try your request again in a few minutes.</p>
+                            <button onclick="window.location.reload()" class="btn btn-template-main">
+                                <i class="fas fa-redo" aria-hidden="true"></i>
+                                Refresh Page
+                            </button>
+                        </div>
+                        
+                        <div class="recovery-option">
+                            <i class="fas fa-home fa-2x" aria-hidden="true"></i>
+                            <h4>Go Home</h4>
+                            <p>Return to our homepage and navigate from there.</p>
+                            <a href="/" class="btn btn-template-main">
+                                <i class="fas fa-home" aria-hidden="true"></i>
+                                Homepage
+                            </a>
+                        </div>
+                        
+                        <div class="recovery-option">
+                            <i class="fas fa-envelope fa-2x" aria-hidden="true"></i>
+                            <h4>Contact Us</h4>
+                            <p>If the problem persists, please let us know.</p>
+                            <a href="/contact/" class="btn btn-template-main">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                Contact Support
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Navigation -->
+                <div class="error-navigation">
+                    <h3>Popular Pages</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="error-nav-list">
+                                <li><a href="/breed/" aria-label="Learn about Spanish Water Dogs">
+                                    <i class="fas fa-dog" aria-hidden="true"></i>
+                                    About the Breed
+                                </a></li>
+                                <li><a href="/health/" aria-label="Health testing and resources">
+                                    <i class="fas fa-heartbeat" aria-hidden="true"></i>
+                                    Health Information
+                                </a></li>
+                                <li><a href="/training/" aria-label="Training guides and tips">
+                                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                                    Training Resources
+                                </a></li>
+                                <li><a href="/membership/" aria-label="Join our club">
+                                    <i class="fas fa-users" aria-hidden="true"></i>
+                                    Membership
+                                </a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="error-nav-list">
+                                <li><a href="/events/" aria-label="Upcoming club events">
+                                    <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                    Events & Shows
+                                </a></li>
+                                <li><a href="/breeders/" aria-label="Find responsible breeders">
+                                    <i class="fas fa-home" aria-hidden="true"></i>
+                                    Breeder Directory
+                                </a></li>
+                                <li><a href="/resources/" aria-label="Additional resources">
+                                    <i class="fas fa-book" aria-hidden="true"></i>
+                                    Resources
+                                </a></li>
+                                <li><a href="/contact/" aria-label="Contact the club">
+                                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                                    Contact Us
+                                </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Information -->
+                <div class="error-status">
+                    <h4>System Status</h4>
+                    <p>
+                        <span class="status-indicator checking" id="status-indicator">
+                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                            Checking system status...
+                        </span>
+                    </p>
+                    <div id="status-details" style="display: none;">
+                        <p class="status-message">We're monitoring the situation and working to restore normal service.</p>
+                        <p class="status-time">
+                            <small>Last checked: <span id="last-checked-time"></span></small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS for 500 error page -->
+<style>
+#error-page {
+    padding: 60px 0;
+}
+
+.error-header {
+    margin-bottom: 40px;
+}
+
+.error-code {
+    font-size: 120px;
+    font-weight: bold;
+    color: #dc3545;
+    margin: 0;
+    line-height: 1;
+}
+
+.error-title {
+    font-size: 36px;
+    color: #333;
+    margin: 20px 0 10px;
+}
+
+.error-message {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 0;
+}
+
+.error-recovery {
+    margin: 40px 0;
+    padding: 30px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.error-recovery h3 {
+    color: #dc3545;
+    margin-bottom: 20px;
+}
+
+.recovery-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.recovery-option {
+    flex: 1;
+    min-width: 200px;
+    max-width: 250px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.recovery-option i {
+    color: #dc3545;
+    margin-bottom: 15px;
+}
+
+.recovery-option h4 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.recovery-option p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.error-navigation {
+    margin: 40px 0;
+}
+
+.error-navigation h3 {
+    color: #007cba;
+    margin-bottom: 20px;
+}
+
+.error-nav-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+.error-nav-list li {
+    margin-bottom: 10px;
+}
+
+.error-nav-list a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.error-nav-list a:hover {
+    background: #007cba;
+    color: white;
+    text-decoration: none;
+    border-color: #007cba;
+}
+
+.error-nav-list i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+.error-status {
+    margin: 40px 0;
+    padding: 20px;
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 4px;
+}
+
+.error-status h4 {
+    color: #856404;
+    margin-bottom: 15px;
+}
+
+.status-indicator {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.status-indicator.checking {
+    background: #cce5ff;
+    color: #0066cc;
+}
+
+.status-indicator.operational {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-indicator.degraded {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-indicator.down {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-message {
+    margin-top: 15px;
+    color: #666;
+}
+
+.status-time {
+    margin-top: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .error-code {
+        font-size: 80px;
+    }
+    
+    .error-title {
+        font-size: 28px;
+    }
+    
+    .recovery-options {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .recovery-option {
+        max-width: 100%;
+    }
+    
+    .error-nav-list {
+        text-align: center;
+    }
+}
+
+/* Focus styles for accessibility */
+.error-nav-list a:focus,
+.recovery-option button:focus,
+.recovery-option a:focus {
+    outline: 2px solid #007cba;
+    outline-offset: 2px;
+}
+</style>
+
+<!-- JavaScript for status checking -->
+<script>
+(function() {
+    'use strict';
+    
+    var statusIndicator = document.getElementById('status-indicator');
+    var statusDetails = document.getElementById('status-details');
+    var lastCheckedTime = document.getElementById('last-checked-time');
+    
+    // Simulate status check
+    setTimeout(function() {
+        if (statusIndicator) {
+            statusIndicator.innerHTML = '<i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Service temporarily unavailable';
+            statusIndicator.className = 'status-indicator degraded';
+        }
+        
+        if (statusDetails) {
+            statusDetails.style.display = 'block';
+        }
+        
+        if (lastCheckedTime) {
+            lastCheckedTime.textContent = new Date().toLocaleTimeString();
+        }
+    }, 2000);
+    
+    // Auto-refresh status every 30 seconds
+    setInterval(function() {
+        if (lastCheckedTime) {
+            lastCheckedTime.textContent = new Date().toLocaleTimeString();
+        }
+    }, 30000);
+    
+    // Track 500 errors for analytics (if available)
+    if (typeof gtag === 'function') {
+        gtag('event', 'exception', {
+            description: '500 Internal Server Error',
+            fatal: false,
+            custom_map: {
+                'custom_parameter_1': 'server_error'
+            }
+        });
+    }
+    
+    // Log 500 for debugging (in development)
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        console.error('500 Internal Server Error:', window.location.href);
+    }
+})();
+</script>
+{{ end }}

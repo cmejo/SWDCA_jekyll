@@ -1,0 +1,173 @@
+{{/* Advanced SEO Optimization Features */}}
+
+{{/* DNS Prefetch for external resources */}}
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+<link rel="dns-prefetch" href="//maxcdn.bootstrapcdn.com">
+<link rel="dns-prefetch" href="//use.fontawesome.com">
+<link rel="dns-prefetch" href="//www.google-analytics.com">
+<link rel="dns-prefetch" href="//www.googletagmanager.com">
+
+{{/* Preconnect for critical external resources */}}
+<link rel="preconnect" href="//fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="//fonts.gstatic.com" crossorigin>
+
+{{/* Resource hints for performance */}}
+{{ if .IsHome }}
+<link rel="preload" href="{{ "css/style.default.css" | relURL }}" as="style">
+<link rel="preload" href="{{ "css/custom.css" | relURL }}" as="style">
+<link rel="preload" href="{{ .Site.Params.logo | relURL }}" as="image">
+{{ end }}
+
+{{/* Alternate formats and feeds */}}
+<link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} RSS Feed" href="{{ "index.xml" | absURL }}">
+<link rel="alternate" type="application/json" title="{{ .Site.Title }} JSON Feed" href="{{ "index.json" | absURL }}">
+
+{{/* Search engine verification tags */}}
+{{ with .Site.Params.google_site_verification }}
+<meta name="google-site-verification" content="{{ . }}">
+{{ end }}
+{{ with .Site.Params.bing_site_verification }}
+<meta name="msvalidate.01" content="{{ . }}">
+{{ end }}
+{{ with .Site.Params.yandex_site_verification }}
+<meta name="yandex-verification" content="{{ . }}">
+{{ end }}
+{{ with .Site.Params.pinterest_site_verification }}
+<meta name="p:domain_verify" content="{{ . }}">
+{{ end }}
+
+{{/* Enhanced mobile optimization */}}
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="{{ .Site.Title }}">
+<meta name="theme-color" content="#ffffff">
+<meta name="msapplication-TileColor" content="#ffffff">
+
+{{/* Manifest for PWA features */}}
+<link rel="manifest" href="{{ "manifest.json" | relURL }}">
+
+{{/* Enhanced favicon set */}}
+<link rel="icon" type="image/x-icon" href="{{ "img/favicon.ico" | relURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "img/favicon-32x32.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ "img/favicon-16x16.png" | relURL }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "img/apple-touch-icon.png" | relURL }}">
+<link rel="mask-icon" href="{{ "img/safari-pinned-tab.svg" | relURL }}" color="#5bbad5">
+
+{{/* Geo-location meta tags */}}
+{{ with .Site.Params.geo_region }}
+<meta name="geo.region" content="{{ . }}">
+{{ end }}
+{{ with .Site.Params.geo_placename }}
+<meta name="geo.placename" content="{{ . }}">
+{{ end }}
+
+{{/* Copyright and legal */}}
+<meta name="copyright" content="{{ .Site.Params.organization.name }}">
+<meta name="rights" content="{{ .Site.Params.copyright }}">
+
+{{/* Content classification */}}
+<meta name="classification" content="{{ .Site.Params.meta.classification }}">
+<meta name="subject" content="{{ .Site.Params.meta.subject }}">
+<meta name="abstract" content="{{ .Site.Params.defaultDescription }}">
+<meta name="topic" content="{{ .Site.Params.meta.subject }}">
+<meta name="summary" content="{{ .Site.Params.defaultDescription }}">
+
+{{/* Page-specific meta enhancements */}}
+{{ if .Params.reading_time }}
+<meta name="reading_time" content="{{ .ReadingTime }} minutes">
+{{ end }}
+
+{{ if .WordCount }}
+<meta name="word_count" content="{{ .WordCount }}">
+{{ end }}
+
+{{/* Structured data for local business (if applicable) */}}
+{{ if and .Site.Params.organization.address.street_address .IsHome }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "{{ .Site.Params.organization.name }}",
+  "description": "{{ .Site.Params.organization.description }}",
+  "url": "{{ .Site.BaseURL }}",
+  "telephone": "{{ .Site.Params.organization.telephone }}",
+  "email": "{{ .Site.Params.organization.email }}",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{ .Site.Params.organization.address.street_address }}",
+    "addressLocality": "{{ .Site.Params.organization.address.address_locality }}",
+    "addressRegion": "{{ .Site.Params.organization.address.address_region }}",
+    "postalCode": "{{ .Site.Params.organization.address.postal_code }}",
+    "addressCountry": "{{ .Site.Params.organization.address.address_country }}"
+  },
+  "sameAs": [
+    {{ range $index, $social := .Site.Params.organization.same_as }}
+    {{ if $index }},{{ end }}"{{ $social }}"
+    {{ end }}
+  ]
+}
+</script>
+{{ end }}
+
+{{/* Performance monitoring script */}}
+<script>
+  // Core Web Vitals monitoring
+  (function() {
+    'use strict';
+    
+    // Monitor Largest Contentful Paint (LCP)
+    if ('PerformanceObserver' in window) {
+      const observer = new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        const lastEntry = entries[entries.length - 1];
+        
+        // Log LCP for monitoring
+        if (lastEntry.entryType === 'largest-contentful-paint') {
+          console.log('LCP:', lastEntry.startTime);
+        }
+        
+        // Log CLS for monitoring
+        if (lastEntry.entryType === 'layout-shift' && !lastEntry.hadRecentInput) {
+          console.log('CLS:', lastEntry.value);
+        }
+      });
+      
+      observer.observe({ entryTypes: ['largest-contentful-paint', 'layout-shift'] });
+    }
+    
+    // Monitor First Input Delay (FID)
+    if ('addEventListener' in window) {
+      ['mousedown', 'keydown', 'touchstart', 'pointerdown'].forEach(function(type) {
+        addEventListener(type, function(e) {
+          if (performance.now() < 12000) {
+            console.log('FID candidate:', performance.now());
+          }
+        }, { once: true, passive: true });
+      });
+    }
+  })();
+</script>
+
+{{/* Enhanced security headers via meta tags */}}
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-XSS-Protection" content="1; mode=block">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+
+{{/* Content Security Policy (basic) */}}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' *.googleapis.com *.gstatic.com *.google-analytics.com *.googletagmanager.com; style-src 'self' 'unsafe-inline' *.googleapis.com *.gstatic.com; img-src 'self' data: *.googleapis.com *.gstatic.com; font-src 'self' *.googleapis.com *.gstatic.com; connect-src 'self' *.google-analytics.com *.googletagmanager.com;">
+
+{{/* Accessibility enhancements */}}
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+
+{{/* Performance hints */}}
+<meta http-equiv="Accept-CH" content="DPR, Viewport-Width, Width">
+
+{{/* Cache control hints */}}
+{{ if not hugo.IsServer }}
+<meta http-equiv="Cache-Control" content="public, max-age=31536000">
+{{ end }}

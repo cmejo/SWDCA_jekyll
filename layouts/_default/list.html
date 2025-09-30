@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+
+  <head>
+    {{ partial "headers.html" . }}
+    {{ partial "custom_headers.html" . }}
+  </head>
+
+  <body>
+
+    <!-- Skip navigation links for accessibility -->
+    <ul class="skip-links">
+      <li><a href="#main-content">Skip to main content</a></li>
+      <li><a href="#navigation">Skip to navigation</a></li>
+      <li><a href="#sidebar">Skip to sidebar</a></li>
+      <li><a href="#footer">Skip to footer</a></li>
+    </ul>
+
+    <div id="all">
+
+        {{ partial "top.html" . }}
+
+        {{ partial "nav.html" . }}
+
+        {{ partial "breadcrumbs.html" . }}
+
+        <div id="content">
+            <div class="container">
+                <div class="row">
+                    <!-- *** LEFT COLUMN *** -->
+
+                    <main class="col-md-9" id="blog-listing-medium" role="main" aria-label="Main content">
+                        <div id="main-content">
+                          {{ $paginator := .Paginate (where .Data.Pages "Type" "in" .Site.Params.mainSections) }}
+                          {{ range $paginator.Pages }}
+                          <article class="post">
+                              <div class="row">
+                                  <div class="col-md-4">
+                                    <div class="image">
+                                        <a href="{{ .Permalink }}" aria-label="Read more about {{ .Title }}">
+                                            {{ if .Params.banner }}
+                                            <img src="{{ .Params.banner | relURL }}" class="img-responsive" alt="{{ .Title }}" />
+                                            {{ else }}
+                                            <img src="{{ "img/placeholder.png" | relURL }}" class="img-responsive" alt="Article image for {{ .Title }}" />
+                                            {{ end }}
+                                        </a>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-8">
+                                      <h2><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+                                      <div class="clearfix">
+                                          <p class="author-category">
+                                            {{ if isset .Params "authors" }}
+                                            {{ i18n "authorBy" }} {{ range $index, $author := .Params.authors }}{{ if $index }}, {{ end }}<a href="{{ (printf "%s/%s" ("authors" | relLangURL) ($author | urlize)) }}">{{ $author }}</a>{{ end }}
+                                            {{ end }}
+                                            {{ if isset .Params "categories" }}
+                                            {{ if gt (len .Params.categories) 0 }}
+                                            in 
+                                            {{ range $index, $category := .Params.categories }}{{ if $index }}, {{ end }}
+                                                <a href="{{ "categories/" | relLangURL }}{{ . | urlize | lower }}">{{ $category }}</a>{{ end }}
+                                            {{ end }}
+                                            {{ end }}
+
+                                          </p>
+                                          {{ if isset .Params "date" }}
+
+                                          {{ $createdAt := .Date.Format .Site.Params.date_format }}
+                                          {{ range $index, $month := slice "January" "February" "March" "April" "May" "June" "July" "August" "September" "October" "November" "December" }}
+                                              {{ $createdAt = replace $createdAt $month (i18n $month) }}
+                                          {{ end }}
+
+                                          <p class="date-comments">
+                                              <a href="{{ .Permalink }}"><i class="far fa-calendar" aria-hidden="true"></i> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ $createdAt }}</time></a>
+                                          </p>
+                                          {{ end }}
+                                      </div>
+                                      {{ if not .Site.Params.recent_posts.hide_summary }}
+                                      <p class="intro">{{ .Summary }}</p>
+                                      <p class="read-more"><a href="{{ .Permalink }}" class="btn btn-template-main" aria-label="Continue reading {{ .Title }}">{{ i18n "continueReading" }}</a>
+                                      </p>
+                                      {{ end }}
+                                  </div>
+                              </div>
+                          </article>
+                          {{ end }}
+
+                          <nav aria-label="Pagination navigation">
+                            <ul class="pager">
+                                {{ if .Paginator.HasPrev }}
+                                <li class="previous"><a href="{{ .Paginator.Prev.URL | relURL }}" aria-label="Go to newer posts">&larr; {{ i18n "newer" }}</a></li>
+                                {{ else }}
+                                <li class="previous disabled"><span aria-label="No newer posts available">&larr; {{ i18n "newer" }}</span></li>
+                                {{ end }}
+
+                                {{ if .Paginator.HasNext }}
+                                <li class="next"><a href="{{ .Paginator.Next.URL | relURL }}" aria-label="Go to older posts">{{ i18n "older" }} &rarr;</a></li>
+                                {{ else }}
+                                <li class="next disabled"><span aria-label="No older posts available">{{ i18n "older" }} &rarr;</span></li>
+                                {{ end }}
+                            </ul>
+                          </nav>
+                        </div>
+                    </main>
+                    <!-- /.col-md-9 -->
+
+                    <!-- *** LEFT COLUMN END *** -->
+
+                    <!-- *** RIGHT COLUMN ***
+           _________________________________________________________ -->
+
+                    <aside class="col-md-3" id="sidebar" role="complementary" aria-label="Sidebar">
+
+                        <!-- *** MENUS AND WIDGETS *** -->
+
+                        {{ partial "sidebar.html" . }}
+
+                        <!-- *** MENUS AND FILTERS END *** -->
+
+                    </aside>
+                    <!-- /.col-md-3 -->
+
+                    <!-- *** RIGHT COLUMN END *** -->
+
+                </div>
+                <!-- /.row -->
+            </div>
+            <!-- /.container -->
+        </div>
+        <!-- /#content -->
+
+        {{ partial "footer.html" . }}
+
+    </div>
+    <!-- /#all -->
+
+    {{ partial "scripts.html" . }}
+
+  </body>
+</html>
